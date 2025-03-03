@@ -1,6 +1,6 @@
 package interfaz;
 
-// import basededatos.iAdministrador;
+//import basededatos.iAdministrador;
 
 public class Administrador {
 //	private Label _muralTweetAplicacion;

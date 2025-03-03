@@ -1,6 +1,5 @@
 /target/
 .idea/
-.vscode/
 .settings
 .project
 .classpath
@@ -10,7 +9,7 @@
 
 # The following files are generated/updated by vaadin-maven-plugin
 node_modules/
-src/main/frontend/generated/
+frontend/generated/
 pnpmfile.js
 vite.generated.ts
 
