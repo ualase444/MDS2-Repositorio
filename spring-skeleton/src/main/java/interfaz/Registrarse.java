@@ -1,0 +1,29 @@
+package interfaz;
+
+public class Registrarse {
+//	private Label _registrarse;
+//	private TextField _nick;
+//	private TextField _descripcion;
+//	private TextField _imagenDeFondo;
+//	private TextField _fotoDePerfil;
+//	private TextField _correoElectronico;
+//	private TextField _contrasena;
+//	private TextField _repetirContrasena;
+//	private Image _fotoDePerfilP;
+//	private Image _imagenDeFondoP;
+//	private Button _cancelar;
+//	private Button _registrarseB;
+//	private Label _fotoDePerfilPL;
+//	private Label _imagenDeFondoPL;
+	public Iniciar_Sesion _iniciarSesion;
+	public Encabezado_Usuario_No_Registrado _encabezadoUsuarioNoRegistrado;
+	public Codigo_de_verificacion_Registro _codigodeverificacionRegistro;
+
+	public void CodigodeverificacionRegistro() {
+		throw new UnsupportedOperationException();
+	}
+
+	public void ValidacionRegistro() {
+		throw new UnsupportedOperationException();
+	}
+}
