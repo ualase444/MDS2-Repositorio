@@ -17,7 +17,7 @@ public class Usuario_Registrado extends VistaUsuarioregistrado{
 	public Publicar_un_tweet _publicaruntweet;
 
 	MainView MainView;
-	Usuario_Registrado(MainView MainView){
+	public Usuario_Registrado(MainView MainView){
 		this.MainView = MainView;
 	}
 	

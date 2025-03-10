@@ -13,7 +13,7 @@ public class Usuario_No_Registrado extends VistaUsuarionoregistrado{
 	public Encabezado_Usuario_No_Registrado _encabezadoUsuarioNoRegistrado;
 
 	MainView MainView;
-	Usuario_No_Registrado(MainView MainView){
+	public Usuario_No_Registrado(MainView MainView){
 		this.MainView = MainView;
 	}
 	

@@ -7,7 +7,7 @@ import twitter.MainView;
 
 public class Administrador extends VistaAdministrador {
 	MainView MainView;
-	Administrador(MainView MainView) {
+	public Administrador(MainView MainView) {
 		this.MainView = MainView;
 	}
 
