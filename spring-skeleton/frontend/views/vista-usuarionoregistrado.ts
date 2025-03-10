@@ -31,9 +31,9 @@ export class VistaUsuarionoregistrado extends LitElement {
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 100%;">
   <vaadin-vertical-layout style="width: 20%;"></vaadin-vertical-layout>
-  <vaadin-vertical-layout id="listadoHashtagsContent" style="margin-top: var(--lumo-space-s); width: 25%;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="listadoHashtagsContent" style="margin-top: var(--lumo-space-s); width: 25%; align-items: center;"></vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 10%;"></vaadin-vertical-layout>
-  <vaadin-vertical-layout id="listadoUsuariosContent" style="margin-top: var(--lumo-space-s); width: 25%;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="listadoUsuariosContent" style="margin-top: var(--lumo-space-s); width: 25%; align-items: center;"></vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 20%;"></vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
