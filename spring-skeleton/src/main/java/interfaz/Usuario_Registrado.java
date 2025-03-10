@@ -1,8 +1,10 @@
 package interfaz;
 
+import vistas.VistaUsuarioregistrado;
+import twitter.MainView;
 //import basededatos.iUsuarioRegistrado;
 
-public class Usuario_Registrado {
+public class Usuario_Registrado extends VistaUsuarioregistrado{
 //	private Button _listadoDeUsuarios;
 //	private Button _listadoDeHahtags;
 //	private Button _publicarTweet;
@@ -14,6 +16,11 @@ public class Usuario_Registrado {
 	public Encabezado_Usuario_Registrado _encabezadoUsuarioRegistrado;
 	public Publicar_un_tweet _publicaruntweet;
 
+	MainView MainView;
+	Usuario_Registrado(MainView MainView){
+		this.MainView = MainView;
+	}
+	
 	public void MuraldetweetsprincipalUsuarioRegistrado() {
 		throw new UnsupportedOperationException();
 	}
