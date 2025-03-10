@@ -1,8 +1,10 @@
 package interfaz;
 
+import vistas.VistaUsuarionoregistrado;
+import twitter.MainView;
 //import basededatos.iUsuarioNoRegistrado;
 
-public class Usuario_No_Registrado {
+public class Usuario_No_Registrado extends VistaUsuarionoregistrado{
 //	private Label _listadoDeUsuarios;
 //	private Label _listadoDeHashtags;
 //	public iUsuarioNoRegistrado _iUsuarioNoRegistrado;
@@ -10,6 +12,11 @@ public class Usuario_No_Registrado {
 	public Listado_de_Usuarios _listadodeUsuarios;
 	public Encabezado_Usuario_No_Registrado _encabezadoUsuarioNoRegistrado;
 
+	MainView MainView;
+	Usuario_No_Registrado(MainView MainView){
+		this.MainView = MainView;
+	}
+	
 	public void ListadeHashtagsInicioUsuarioNoRegistrado() {
 		throw new UnsupportedOperationException();
 	}
