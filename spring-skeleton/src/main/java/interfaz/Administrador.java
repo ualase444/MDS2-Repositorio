@@ -1,8 +1,16 @@
 package interfaz;
 
+import vistas.VistaAdministrador;
+import twitter.MainView;
+
 //import basededatos.iAdministrador;
 
-public class Administrador {
+public class Administrador extends VistaAdministrador {
+	MainView MainView;
+	Administrador(MainView MainView) {
+		this.MainView = MainView;
+	}
+
 //	private Label _muralTweetAplicacion;
 //	public iAdministrador _iAdministrador;
 	public Encabezado_Administrador _encabezadoAdministrador;
