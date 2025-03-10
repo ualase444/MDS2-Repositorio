@@ -17,17 +17,17 @@ export class VistaUsuarioregistrado extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout theme="" style="width: 100%; height: 100%;">
- <vaadin-horizontal-layout theme="" style="height: 15%; width: 100%;" id="encabezadoContent"></vaadin-horizontal-layout>
- <vaadin-horizontal-layout style="width: 100%; height: 100%;">
+<vaadin-vertical-layout theme="" style="position: absolute; width: 100%; height: 100%;">
+ <vaadin-horizontal-layout theme="" style="height: 15%; width: 100%; flex-grow: 0; flex-shrink: 1;" id="encabezadoContent"></vaadin-horizontal-layout>
+ <vaadin-horizontal-layout style="width: 100%; height: 100%; flex-grow: 0; flex-shrink: 1;">
   <vaadin-vertical-layout style="width: 50%;">
-   <vaadin-horizontal-layout style="width: 100%; justify-content: center; align-items: center;" id="MuralPrincipalLabel">
+   <vaadin-horizontal-layout style="width: 100%; justify-content: center; align-items: center; flex-shrink: 1; flex-grow: 0;" id="MuralPrincipalLabel">
      MURAL PRINCIPAL 
    </vaadin-horizontal-layout>
-   <vaadin-vertical-layout style="height: 100%; width: 100%; align-items: center;" id="MuralTweetsContent"></vaadin-vertical-layout>
+   <vaadin-vertical-layout style="height: 100%; width: 100%; align-items: center; flex-grow: 0; flex-shrink: 1;" id="MuralTweetsContent"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%;">
-   <vaadin-horizontal-layout style="width: 100%;">
+   <vaadin-horizontal-layout style="width: 100%; flex-grow: 0; flex-shrink: 1;">
     <vaadin-horizontal-layout style="width: 50%; justify-content: center;">
      <vaadin-button id="listadoDeHashtagsBT" tabindex="0">
        Listado de Hashtags 

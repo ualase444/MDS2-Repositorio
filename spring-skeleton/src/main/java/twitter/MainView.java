@@ -12,6 +12,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Route;
 
 import interfaz.Administrador;
+import interfaz.Usuario_Registrado;
 
 /**
  * A sample Vaadin view class.
@@ -40,9 +41,9 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
     public MainView(@Autowired GreetService service) {
-    	Administrador admin = new Administrador(this);
+    	Usuario_Registrado user = new Usuario_Registrado(this);
 
-        add(admin);
+        add(user);
     }
 
 }

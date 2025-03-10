@@ -15,7 +15,7 @@ export class VistaUsuarionoregistrado extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout style="width: 100%; height: 100%;">
+<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%;">
  <vaadin-horizontal-layout style="width: 100%; height: 15%;" id="encabezadoContent"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 10%;"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%;">
