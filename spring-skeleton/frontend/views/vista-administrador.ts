@@ -21,8 +21,8 @@ export class VistaAdministrador extends LitElement {
   MURAL DE TWEETS 
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 100%;">
-  <vaadin-vertical-layout style="width: 50%; align-items: center;"></vaadin-vertical-layout>
-  <vaadin-vertical-layout style="width: 50%; align-items: center;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="ListaTweets1Content" style="width: 50%; align-items: center;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="ListaTweets2Content" style="width: 50%; align-items: center;"></vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
 `;
