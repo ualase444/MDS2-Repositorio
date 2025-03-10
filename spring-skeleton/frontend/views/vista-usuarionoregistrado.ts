@@ -19,17 +19,23 @@ export class VistaUsuarionoregistrado extends LitElement {
  <vaadin-horizontal-layout style="width: 100%; height: 15%;"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 10%;"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%;">
-  <vaadin-horizontal-layout style="width: 28%;"></vaadin-horizontal-layout>
-  <vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 20%;"></vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 25%; justify-content: center;">
     Listado de Hashtags 
   </vaadin-horizontal-layout>
-  <vaadin-horizontal-layout style="width: 20%;"></vaadin-horizontal-layout>
-  <vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 10%;"></vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 25%; justify-content: center;">
     Listado de usuarios 
   </vaadin-horizontal-layout>
-  <vaadin-horizontal-layout style="width: 15%;"></vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 20%;"></vaadin-horizontal-layout>
  </vaadin-horizontal-layout>
- <vaadin-horizontal-layout style="width: 100%; height: 100%; margin: var(--lumo-space-s);"></vaadin-horizontal-layout>
+ <vaadin-horizontal-layout style="width: 100%; height: 100%;">
+  <vaadin-vertical-layout style="width: 20%;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="listadoHashtagsContent" style="margin-top: var(--lumo-space-s); width: 25%;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout style="width: 10%;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="listadoUsuariosContent" style="margin-top: var(--lumo-space-s); width: 25%;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout style="width: 20%;"></vaadin-vertical-layout>
+ </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
 `;
   }
