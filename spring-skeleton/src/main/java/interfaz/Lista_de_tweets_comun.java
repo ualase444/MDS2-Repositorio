@@ -2,6 +2,8 @@ package interfaz;
 
 import java.util.Vector;
 
-public class Lista_de_tweets_comun {
+import vistas.VistaListadetweetscomun;
+
+public class Lista_de_tweets_comun extends VistaListadetweetscomun{
 	public Vector<Lista_de_tweets_comun_item> _item = new Vector<Lista_de_tweets_comun_item>();
 }

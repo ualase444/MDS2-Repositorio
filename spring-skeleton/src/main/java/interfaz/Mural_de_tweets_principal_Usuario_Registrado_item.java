@@ -1,5 +1,11 @@
 package interfaz;
 
 public class Mural_de_tweets_principal_Usuario_Registrado_item extends Lista_de_tweets_Usuario_Registrado_item {
+
 	public Mural_de_tweets_principal_Usuario_Registrado _muraldetweetsprincipalUsuarioRegistrado;
+	
+	public Mural_de_tweets_principal_Usuario_Registrado_item(Mural_de_tweets_principal_Usuario_Registrado muraldetweetsprincipalUsuarioRegistrado) {
+		super(muraldetweetsprincipalUsuarioRegistrado);
+	}
+	
 }

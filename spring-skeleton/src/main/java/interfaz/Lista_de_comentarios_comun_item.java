@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Lista_de_comentarios_comun_item {
+import vistas.VistaListadecomentarioscomun_item;
+
+public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomun_item{
 //	private Label _numMegusta;
 //	private Image _fotoDePerfil;
 //	private Label _fechaPublicacion;
@@ -9,6 +11,10 @@ public class Lista_de_comentarios_comun_item {
 	public Lista_de_comentarios_comun _listadecomentarioscomun;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 
+	public Lista_de_comentarios_comun_item(Lista_de_comentarios_comun listadecomentarioscomun) {
+		this._listadecomentarioscomun = listadecomentarioscomun;
+	}
+	
 	public void VerperfildeUsuario() {
 		throw new UnsupportedOperationException();
 	}

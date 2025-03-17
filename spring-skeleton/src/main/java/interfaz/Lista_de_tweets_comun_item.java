@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Lista_de_tweets_comun_item {
+import vistas.VistaListadetweetscomun_item;
+
+public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 //	private Button _nick;
 //	private Label _fechaDePublicacion;
 //	private Image _fotoDePerfil;
@@ -13,6 +15,10 @@ public class Lista_de_tweets_comun_item {
 	public Ver_tweet _vertweet;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 
+	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun) {
+		this._listadetweetscomun = listadetweetscomun;
+	}
+	
 	public void Vertweet() {
 		throw new UnsupportedOperationException();
 	}

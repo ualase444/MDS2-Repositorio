@@ -1,10 +1,16 @@
 package interfaz;
 
 public class Lista_de_comentarios_Administrador_item extends Lista_de_comentarios_comun_item {
-//	private Button _eliminarComentario;
+
+	//	private Button _eliminarComentario;
 //	private Image _meGusta;
 	public Lista_de_comentarios_Administrador _listadecomentariosAdministrador;
 
+	public Lista_de_comentarios_Administrador_item(Lista_de_comentarios_Administrador listadecomentariosAdministrador) {
+		super(listadecomentariosAdministrador);
+		
+	}
+	
 	public void Eliminarcomentario() {
 		throw new UnsupportedOperationException();
 	}

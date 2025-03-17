@@ -19,8 +19,7 @@ export class VistaListadecomentarioscomun extends LitElement {
     return html`
 <vaadin-vertical-layout style="position:absolute; width: 100%; height: 100%;">
  <vaadin-horizontal-layout style="width: 100%; height: 100%;">
-  <vaadin-vertical-layout style="width: 100%; height: 100%;">
-   <vista-listadecomentarioscomun_item style="width: 100%; height: 30%;"></vista-listadecomentarioscomun_item>
+  <vaadin-vertical-layout style="width: 100%; height: 100%;" id="contenido">
    <vista-listadecomentarioscomun_item style="width: 100%; height: 30%;"></vista-listadecomentarioscomun_item>
    <vista-listadecomentarioscomun_item style="width: 100%; height: 30%;"></vista-listadecomentarioscomun_item>
   </vaadin-vertical-layout>

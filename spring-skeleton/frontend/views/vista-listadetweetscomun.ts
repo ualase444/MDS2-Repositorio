@@ -19,10 +19,9 @@ export class VistaListadetweetscomun extends LitElement {
     return html`
 <vaadin-vertical-layout style="width: 100%; height: 100%;">
  <vaadin-horizontal-layout style="width: 100%; height: 100%;">
-  <vaadin-vertical-layout style="width: 100%; height: 100%;">
+  <vaadin-vertical-layout style="width: 100%; height: 100%;" id="contenido" theme="spacing-xl">
    <vista-listadetweetscomun_item style="width: 100%; height: 20%;"></vista-listadetweetscomun_item>
    <vista-listadetweetscomun_item style="height: 20%; width: 100%;"></vista-listadetweetscomun_item>
-   <vista-listadetweetscomun_item style="width: 100%; height: 30%;"></vista-listadetweetscomun_item>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>

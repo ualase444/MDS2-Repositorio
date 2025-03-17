@@ -42,9 +42,9 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
     public MainView(@Autowired GreetService service) {
-    	Lista_de_Hashtags user = new Lista_de_Hashtags();
+    	Lista_de_Hashtags lista = new Lista_de_Hashtags();
 
-        add(user);
+        add(lista);
     }
 
 }
