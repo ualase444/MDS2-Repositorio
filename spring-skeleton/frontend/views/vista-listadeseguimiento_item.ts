@@ -17,7 +17,10 @@ export class VistaListadeseguimiento_item extends LitElement {
     return html`
 <vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%;">
  <vaadin-vertical-layout id="notificacionSeguimiento" style="margin-top: var(--lumo-space-l); margin-left: var(--lumo-space-l);">
-  <label>Notificación Seguimiento</label>
+  <label>@xxxxxx te ha seguido</label>
+  <label>@xxxxxx te ha seguido</label>
+  <label>@xxxxxx te ha seguido</label>
+  <label>@xxxxxx te ha seguido</label>
  </vaadin-vertical-layout>
 </vaadin-vertical-layout>
 `;

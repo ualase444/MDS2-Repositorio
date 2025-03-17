@@ -1,6 +1,7 @@
 import { LitElement, html, css, customElement } from 'lit-element';
-import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@polymer/iron-icon/iron-icon.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-listadecomentarioscomun_item')
 export class VistaListadecomentarioscomun_item extends LitElement {
@@ -22,14 +23,14 @@ export class VistaListadecomentarioscomun_item extends LitElement {
     return html`
 <vaadin-vertical-layout style="position:absolute; width: 100%; height: 100%;">
  <vaadin-horizontal-layout id="EncabezadoTweet" style="width: 100%; margin-top: var(--lumo-space-s); flex-grow: 0; flex-shrink: 1; margin: var(--lumo-space-m);">
-  <img src="frontend/images/fotoperfil.jpg">
+  <img src="./img/fotoperfil.jpg">
   <vaadin-button style="margin-right: var(--lumo-space-xl); margin-left: var(--lumo-space-m);" tabindex="0">
     Nick 
   </vaadin-button>
   <label style="margin-right: var(--lumo-space-xl); margin-left: var(--lumo-space-s); align-self: center;">Fecha de Publicación</label>
   <vaadin-horizontal-layout style="width: 25%;"></vaadin-horizontal-layout>
-  <vaadin-button id="papeleraBT" tabindex="0">
-    Papelera 
+  <vaadin-button theme="icon" aria-label="Add new" tabindex="0">
+   <iron-icon src="https://icons.getbootstrap.com/assets/icons/trash.svg"></iron-icon>
   </vaadin-button>
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout theme="spacing" style="margin: var(--lumo-space-m); width: 100%;">
@@ -38,8 +39,8 @@ export class VistaListadecomentarioscomun_item extends LitElement {
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="margin-left: var(--lumo-space-m); width: 100%;">
   <vaadin-horizontal-layout style="width: 50%;"></vaadin-horizontal-layout>
-  <vaadin-button id="mgBT" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0">
-    MG 
+  <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0">
+   <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
   </vaadin-button>
   <label style="align-self: center;" id="numMG">numMG</label>
  </vaadin-horizontal-layout>

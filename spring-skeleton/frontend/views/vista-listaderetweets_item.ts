@@ -16,7 +16,10 @@ export class VistaListaderetweets_item extends LitElement {
     return html`
 <vaadin-vertical-layout style="position:absolute; width: 100%; height: 100%;">
  <vaadin-vertical-layout id="notificacionRetweet" style="margin-left: var(--lumo-space-l); margin-top: var(--lumo-space-l);">
-  <label>Notificación Retweet </label>
+  <label>@xxxxxx te ha retweeteado </label>
+  <label>@xxxxxx te ha retweeteado </label>
+  <label>@xxxxxx te ha retweeteado </label>
+  <label>@xxxxxx te ha retweeteado </label>
  </vaadin-vertical-layout>
 </vaadin-vertical-layout>
 `;

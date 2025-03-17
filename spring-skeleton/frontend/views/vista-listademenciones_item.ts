@@ -16,7 +16,10 @@ export class VistaListademenciones_item extends LitElement {
     return html`
 <vaadin-vertical-layout theme="" style="position: absolute; width: 100%; height: 100%;">
  <vaadin-vertical-layout id="notificacionMencion" style="margin-top: var(--lumo-space-l); margin-left: var(--lumo-space-l);">
-  <label>Notificación Mención</label>
+  <label>@xxxxxx te he mencionado en un tweet</label>
+  <label>@xxxxxx te he mencionado en un tweet</label>
+  <label>@xxxxxx te he mencionado en un tweet</label>
+  <label>@xxxxxx te he mencionado en un tweet</label>
  </vaadin-vertical-layout>
 </vaadin-vertical-layout>
 `;

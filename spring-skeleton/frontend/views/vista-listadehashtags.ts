@@ -1,6 +1,5 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
-import './vista-listadehashtags_item';
 
 @customElement('vista-listadehashtags')
 export class VistaListadehashtags extends LitElement {
@@ -16,10 +15,10 @@ export class VistaListadehashtags extends LitElement {
   render() {
     return html`
 <vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;">
- <vaadin-vertical-layout theme="spacing-xl" style="align-self: stretch; align-items: stretch; width: 100%;">
-  <vista-listadehashtags_item></vista-listadehashtags_item>
-  <vista-listadehashtags_item></vista-listadehashtags_item>
- </vaadin-vertical-layout>
+ <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
+ <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
+ <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
+ <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
 </vaadin-vertical-layout>
 `;
   }

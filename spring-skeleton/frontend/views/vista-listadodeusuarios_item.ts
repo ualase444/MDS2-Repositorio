@@ -23,9 +23,9 @@ export class VistaListadodeusuarios_item extends LitElement {
     return html`
 <vaadin-vertical-layout theme="" style="position:absolute; width: 100%; height: 100%;">
  <vaadin-horizontal-layout style="margin-top: var(--lumo-space-l); margin-left: var(--lumo-space-l);">
-  <img id="fotoDePerfil">
+  <img id="fotoDePerfil" src="./img/fotoperfil.jpg">
   <vaadin-button id="NickBT" style="margin-left: var(--lumo-space-m);" tabindex="0">
-   Nick
+    Nick 
   </vaadin-button>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>

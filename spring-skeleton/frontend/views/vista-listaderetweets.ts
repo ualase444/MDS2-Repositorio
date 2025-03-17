@@ -1,4 +1,6 @@
 import { LitElement, html, css, customElement } from 'lit-element';
+import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
+import './vista-listaderetweets_item';
 
 @customElement('vista-listaderetweets')
 export class VistaListaderetweets extends LitElement {
@@ -12,7 +14,12 @@ export class VistaListaderetweets extends LitElement {
   }
 
   render() {
-    return html``;
+    return html`
+<vaadin-vertical-layout style="position:absolute; width: 100%; height: 100%;">
+ <vista-listaderetweets_item style="height: 20%;"></vista-listaderetweets_item>
+ <vista-listaderetweets_item></vista-listaderetweets_item>
+</vaadin-vertical-layout>
+`;
   }
 
   // Remove this method to render the contents of this view inside Shadow DOM
