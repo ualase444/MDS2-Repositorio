@@ -1,4 +1,5 @@
 import { LitElement, html, css, customElement } from 'lit-element';
+import './vista-listadehashtags_item';
 
 @customElement('vista-listadehashtagsiniciousuarioregistrado_item')
 export class VistaListadehashtagsiniciousuarioregistrado_item extends LitElement {
@@ -12,7 +13,9 @@ export class VistaListadehashtagsiniciousuarioregistrado_item extends LitElement
   }
 
   render() {
-    return html``;
+    return html`
+<vista-listadehashtags_item></vista-listadehashtags_item>
+`;
   }
 
   // Remove this method to render the contents of this view inside Shadow DOM
