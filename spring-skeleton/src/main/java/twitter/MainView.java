@@ -12,6 +12,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Route;
 
 import interfaz.Administrador;
+import interfaz.Lista_de_Hashtags;
 import interfaz.Usuario_Registrado;
 
 /**
@@ -41,7 +42,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
     public MainView(@Autowired GreetService service) {
-    	Usuario_Registrado user = new Usuario_Registrado(this);
+    	Lista_de_Hashtags user = new Lista_de_Hashtags();
 
         add(user);
     }
