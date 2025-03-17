@@ -11,7 +11,5 @@ public class Lista_de_Hashtags extends VistaListadehashtags{
 	public Lista_de_Hashtags(Acceder_a_Hashtag accederaHashtag) {
 		this._accederaHashtag = accederaHashtag;
 	}
-	public Lista_de_Hashtags() {
-		
-	}
+
 }

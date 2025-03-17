@@ -17,4 +17,12 @@ public class VistaListadehashtags_item extends LitTemplate {
         // You can initialise any data required for the connected UI components here.
     }
 
+	public Button getIdHashtagBT() {
+		return idHashtagBT;
+	}
+
+	public void setIdHashtagBT(Button idHashtagBT) {
+		this.idHashtagBT = idHashtagBT;
+	}
+
 }

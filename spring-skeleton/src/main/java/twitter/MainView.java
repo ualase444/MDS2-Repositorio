@@ -13,6 +13,7 @@ import com.vaadin.flow.router.Route;
 
 import interfaz.Administrador;
 import interfaz.Lista_de_Hashtags;
+import interfaz.Lista_de_tweets_Administrador;
 import interfaz.Usuario_Registrado;
 
 /**
@@ -42,7 +43,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
     public MainView(@Autowired GreetService service) {
-    	Lista_de_Hashtags lista = new Lista_de_Hashtags();
+    	Lista_de_tweets_Administrador lista = new Lista_de_tweets_Administrador(null);
 
         add(lista);
     }
