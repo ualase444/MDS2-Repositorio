@@ -1,8 +1,6 @@
 import { LitElement, html, css, customElement } from 'lit-element';
-import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
-import './vista-listadecomentarioscomun_item';
+import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-listadecomentarioscomun')
 export class VistaListadecomentarioscomun extends LitElement {
@@ -17,14 +15,7 @@ export class VistaListadecomentarioscomun extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout style="position:absolute; width: 100%; height: 100%;">
- <vaadin-horizontal-layout style="width: 100%; height: 100%;">
-  <vaadin-vertical-layout style="width: 100%; height: 100%;" id="contenido">
-   <vista-listadecomentarioscomun_item style="width: 100%; height: 30%;"></vista-listadecomentarioscomun_item>
-   <vista-listadecomentarioscomun_item style="width: 100%; height: 30%;"></vista-listadecomentarioscomun_item>
-  </vaadin-vertical-layout>
- </vaadin-horizontal-layout>
-</vaadin-vertical-layout>
+<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;" id="contenido" theme="spacing-s"></vaadin-vertical-layout>
 `;
   }
 
