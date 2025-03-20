@@ -38,7 +38,7 @@ export class VistaCodigodeverificacion extends LitElement {
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 15%;">
    <vaadin-vertical-layout style="width: 40%;"></vaadin-vertical-layout>
-   <vaadin-button style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-xl);" tabindex="0">
+   <vaadin-button style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
     Cancelar
    </vaadin-button>
    <vaadin-button style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">

@@ -1,4 +1,9 @@
 import { LitElement, html, css, customElement } from 'lit-element';
+import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/text-field/src/vaadin-text-field.js';
+import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-cambiodecontrasena')
 export class VistaCambiodecontrasena extends LitElement {
@@ -12,7 +17,25 @@ export class VistaCambiodecontrasena extends LitElement {
   }
 
   render() {
-    return html``;
+    return html`
+<vaadin-vertical-layout style="position:absolute; width: 100%; height: 100%;">
+ <vaadin-horizontal-layout theme="" style="width: 100%; height: 30%;"></vaadin-horizontal-layout>
+ <h2 style="align-self: center; margin-top: var(--lumo-space-xl);">CAMBIO DE CONTRASEÑA</h2>
+ <vaadin-vertical-layout style="width: 100%; height: 100%;">
+  <vaadin-text-field label="" placeholder="Nueva Contraseña" style="align-self: center; width: 20%;" type="text"></vaadin-text-field>
+  <vaadin-text-field label="" placeholder="Repetir Contraseña" style="align-self: center; width: 20%; margin-top: var(--lumo-space-l);" type="text"></vaadin-text-field>
+  <vaadin-horizontal-layout style="width: 100%; height: 10%; margin-top: var(--lumo-space-xl);">
+   <vaadin-vertical-layout style="width: 40%; height: 100%;"></vaadin-vertical-layout>
+   <vaadin-button style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-m);" tabindex="0">
+    Cancelar 
+   </vaadin-button>
+   <vaadin-button tabindex="0" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-xl);">
+    Aceptar 
+   </vaadin-button>
+  </vaadin-horizontal-layout>
+ </vaadin-vertical-layout>
+</vaadin-vertical-layout>
+`;
   }
 
   // Remove this method to render the contents of this view inside Shadow DOM
