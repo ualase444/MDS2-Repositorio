@@ -14,12 +14,7 @@ export class VistaListadehashtags extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;">
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
-</vaadin-vertical-layout>
+<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;" id="contenido"></vaadin-vertical-layout>
 `;
   }
 
