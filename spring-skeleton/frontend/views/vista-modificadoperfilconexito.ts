@@ -23,14 +23,8 @@ export class VistaModificadoperfilconexito extends LitElement {
  <h4 style="align-self: center;">¡Tu perfil ha sido actualizado con éxito!</h4>
  <label style="align-self: center; width: 25%;">Tu perfil ha sido actualizado correctamente. Ahora podrás observar los cambios dentro de tu perfil </label>
  <vaadin-button style="align-self: center; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-top: var(--lumo-space-xl);" tabindex="0">
-  Aceptar
+   Aceptar 
  </vaadin-button>
-</vaadin-vertical-layout>
-`Tu perfil ha sido actualizado con éxito!</h4>
-</vaadin-vertical-layout>
-`'Tu perfil ha sido actualizado con éxito!</h4>
-</vaadin-vertical-layout>
-`'Tu perfil ha sido actualizado con éxito!</h4>
 </vaadin-vertical-layout>
 `;
   }
