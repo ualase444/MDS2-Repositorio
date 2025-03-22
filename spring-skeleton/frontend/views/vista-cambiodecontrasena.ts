@@ -27,10 +27,10 @@ export class VistaCambiodecontrasena extends LitElement {
   <vaadin-horizontal-layout style="width: 100%; height: 10%; margin-top: var(--lumo-space-xl);">
    <vaadin-vertical-layout style="width: 40%; height: 100%;"></vaadin-vertical-layout>
    <vaadin-button style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-m);" tabindex="0">
-    Cancelar 
+     Cancelar 
    </vaadin-button>
    <vaadin-button tabindex="0" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-xl);">
-    Aceptar 
+     Aceptar 
    </vaadin-button>
   </vaadin-horizontal-layout>
  </vaadin-vertical-layout>
