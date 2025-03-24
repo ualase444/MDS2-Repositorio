@@ -1,6 +1,5 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import './vista-listadehashtags_item';
 
 @customElement('vista-listadehashtagsiniciousuarionoregistrado')
 export class VistaListadehashtagsiniciousuarionoregistrado extends LitElement {
@@ -15,12 +14,16 @@ export class VistaListadehashtagsiniciousuarionoregistrado extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout style="position: absoulte; width: 100%; height: 100%;">
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
- <vista-listadehashtags_item style="height: 8%;"></vista-listadehashtags_item>
-</vaadin-vertical-layout>
+<style>
+        /* Aplicamos estilos a todos los hijos directos de #contenido.
+           Esta regla añade un border-bottom (línea) a cada hijo, excepto al último */
+        #contenido > *:not(:last-child) {
+    	  padding-bottom: 5px;
+          margin-bottom: -10px; /* Espacio externo dinámico */
+          border-bottom: 2px solid #ccc;
+        }
+      </style>
+<vaadin-vertical-layout style="position: absoulte; width: 100%; height: 100%;" id="contenido"></vaadin-vertical-layout>
 `;
   }
 

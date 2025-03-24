@@ -16,10 +16,10 @@ export class VistaListadehashtags_item extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout theme="" style="position: absolute; width: 100%; height: 100%;">
+<vaadin-vertical-layout theme="" style="width: 100%; height: 100%;">
  <vaadin-vertical-layout style="width: 100%;">
-  <vaadin-button style="color: black; margin: var(--lumo-space-m);" tabindex="0">
-   <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/hash.svg"></iron-icon>NombreHashtag
+  <vaadin-button style="color: black; margin-left: var(--lumo-space-s);" tabindex="0" id="hashtagBT">
+   <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/hash.svg"></iron-icon>NombreHashtag 
   </vaadin-button>
  </vaadin-vertical-layout>
 </vaadin-vertical-layout>
