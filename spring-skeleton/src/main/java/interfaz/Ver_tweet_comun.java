@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Ver_tweet_comun {
+import vistas.VistaVertweetcomun;
+
+public class Ver_tweet_comun extends VistaVertweetcomun{
 //	private Image _fotoDePerfil;
 //	private Button _nick;
 //	private Label _fechDePublicacion;

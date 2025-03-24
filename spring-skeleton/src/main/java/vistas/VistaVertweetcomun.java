@@ -3,13 +3,210 @@ package vistas;
 import com.vaadin.flow.component.Tag;
 import com.vaadin.flow.component.dependency.JsModule;
 import com.vaadin.flow.component.littemplate.LitTemplate;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.template.Id;
+import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.textfield.TextField;
 
 @Tag("vista-vertweetcomun")
 @JsModule("./views/vista-vertweetcomun.ts")
 public class VistaVertweetcomun extends LitTemplate {
 
-    public VistaVertweetcomun() {
+    @Id("encabezadoContent")
+	private HorizontalLayout encabezadoContent;
+	@Id("imagenUserIMG")
+	private Image imagenUserIMG;
+	@Id("nickBT")
+	private Button nickBT;
+	@Id("fechaPublicacionLabel")
+	private Label fechaPublicacionLabel;
+	@Id("papeleraBT")
+	private Button papeleraBT;
+	@Id("contenidoTweetLabel")
+	private Label contenidoTweetLabel;
+	@Id("comentariosBT")
+	private Button comentariosBT;
+	@Id("numComentariosLabel")
+	private Label numComentariosLabel;
+	@Id("retweetUserRegistradoBT")
+	private Button retweetUserRegistradoBT;
+	@Id("imagenRetweetAdminIMG")
+	private Image imagenRetweetAdminIMG;
+	@Id("retweetUserNoRegistradoBT")
+	private Button retweetUserNoRegistradoBT;
+	@Id("numbRTLabel")
+	private Label numbRTLabel;
+	@Id("meGustaUserRegistradoBT")
+	private Button meGustaUserRegistradoBT;
+	@Id("meGustaUserNoRegistradoBT")
+	private Button meGustaUserNoRegistradoBT;
+	@Id("meGustaImagenAdminIMG")
+	private Image meGustaImagenAdminIMG;
+	@Id("numMeGustaLabel")
+	private Label numMeGustaLabel;
+	@Id("textoComentarioTF")
+	private TextField textoComentarioTF;
+	@Id("URLImagenVideoTF")
+	private TextField uRLImagenVideoTF;
+	@Id("publicarComentario")
+	private Button publicarComentario;
+
+	public VistaVertweetcomun() {
         // You can initialise any data required for the connected UI components here.
     }
 
+	public HorizontalLayout getEncabezadoContent() {
+		return encabezadoContent;
+	}
+
+	public void setEncabezadoContent(HorizontalLayout encabezadoContent) {
+		this.encabezadoContent = encabezadoContent;
+	}
+
+	public Image getImagenUserIMG() {
+		return imagenUserIMG;
+	}
+
+	public void setImagenUserIMG(Image imagenUserIMG) {
+		this.imagenUserIMG = imagenUserIMG;
+	}
+
+	public Button getNickBT() {
+		return nickBT;
+	}
+
+	public void setNickBT(Button nickBT) {
+		this.nickBT = nickBT;
+	}
+
+	public Label getFechaPublicacionLabel() {
+		return fechaPublicacionLabel;
+	}
+
+	public void setFechaPublicacionLabel(Label fechaPublicacionLabel) {
+		this.fechaPublicacionLabel = fechaPublicacionLabel;
+	}
+
+	public Button getPapeleraBT() {
+		return papeleraBT;
+	}
+
+	public void setPapeleraBT(Button papeleraBT) {
+		this.papeleraBT = papeleraBT;
+	}
+
+	public Label getContenidoTweetLabel() {
+		return contenidoTweetLabel;
+	}
+
+	public void setContenidoTweetLabel(Label contenidoTweetLabel) {
+		this.contenidoTweetLabel = contenidoTweetLabel;
+	}
+
+	public Button getComentariosBT() {
+		return comentariosBT;
+	}
+
+	public void setComentariosBT(Button comentariosBT) {
+		this.comentariosBT = comentariosBT;
+	}
+
+	public Label getNumComentariosLabel() {
+		return numComentariosLabel;
+	}
+
+	public void setNumComentariosLabel(Label numComentariosLabel) {
+		this.numComentariosLabel = numComentariosLabel;
+	}
+
+	public Button getRetweetUserRegistradoBT() {
+		return retweetUserRegistradoBT;
+	}
+
+	public void setRetweetUserRegistradoBT(Button retweetUserRegistradoBT) {
+		this.retweetUserRegistradoBT = retweetUserRegistradoBT;
+	}
+
+	public Image getImagenRetweetAdminIMG() {
+		return imagenRetweetAdminIMG;
+	}
+
+	public void setImagenRetweetAdminIMG(Image imagenRetweetAdminIMG) {
+		this.imagenRetweetAdminIMG = imagenRetweetAdminIMG;
+	}
+
+	public Button getRetweetUserNoRegistradoBT() {
+		return retweetUserNoRegistradoBT;
+	}
+
+	public void setRetweetUserNoRegistradoBT(Button retweetUserNoRegistradoBT) {
+		this.retweetUserNoRegistradoBT = retweetUserNoRegistradoBT;
+	}
+
+	public Label getNumbRTLabel() {
+		return numbRTLabel;
+	}
+
+	public void setNumbRTLabel(Label numbRTLabel) {
+		this.numbRTLabel = numbRTLabel;
+	}
+
+	public Button getMeGustaUserRegistradoBT() {
+		return meGustaUserRegistradoBT;
+	}
+
+	public void setMeGustaUserRegistradoBT(Button meGustaUserRegistradoBT) {
+		this.meGustaUserRegistradoBT = meGustaUserRegistradoBT;
+	}
+
+	public Button getMeGustaUserNoRegistradoBT() {
+		return meGustaUserNoRegistradoBT;
+	}
+
+	public void setMeGustaUserNoRegistradoBT(Button meGustaUserNoRegistradoBT) {
+		this.meGustaUserNoRegistradoBT = meGustaUserNoRegistradoBT;
+	}
+
+	public Image getMeGustaImagenAdminIMG() {
+		return meGustaImagenAdminIMG;
+	}
+
+	public void setMeGustaImagenAdminIMG(Image meGustaImagenAdminIMG) {
+		this.meGustaImagenAdminIMG = meGustaImagenAdminIMG;
+	}
+
+	public Label getNumMeGustaLabel() {
+		return numMeGustaLabel;
+	}
+
+	public void setNumMeGustaLabel(Label numMeGustaLabel) {
+		this.numMeGustaLabel = numMeGustaLabel;
+	}
+
+	public TextField getTextoComentarioTF() {
+		return textoComentarioTF;
+	}
+
+	public void setTextoComentarioTF(TextField textoComentarioTF) {
+		this.textoComentarioTF = textoComentarioTF;
+	}
+
+	public TextField getuRLImagenVideoTF() {
+		return uRLImagenVideoTF;
+	}
+
+	public void setuRLImagenVideoTF(TextField uRLImagenVideoTF) {
+		this.uRLImagenVideoTF = uRLImagenVideoTF;
+	}
+
+	public Button getPublicarComentario() {
+		return publicarComentario;
+	}
+
+	public void setPublicarComentario(Button publicarComentario) {
+		this.publicarComentario = publicarComentario;
+	}
+	
 }

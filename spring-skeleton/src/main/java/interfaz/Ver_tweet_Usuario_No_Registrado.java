@@ -10,6 +10,15 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 	public API_Google _aPIGoogle;
 	public Iniciar_Sesion _iniciarSesion;
 
+	public Ver_tweet_Usuario_No_Registrado(Ver_tweet vertweet) {
+		this._vertweet = vertweet;
+		this.getPapeleraBT().setVisible(false);
+		this.getRetweetUserRegistradoBT().setVisible(false);
+		this.getImagenRetweetAdminIMG().setVisible(false);
+		this.getMeGustaUserRegistradoBT().setVisible(false);
+		this.getMeGustaImagenAdminIMG().setVisible(false);
+	}
+	
 	public void IniciarSesion() {
 		throw new UnsupportedOperationException();
 	}

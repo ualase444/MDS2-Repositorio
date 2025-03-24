@@ -34,6 +34,10 @@ import interfaz.Publicar_un_tweet;
 import interfaz.Recuperar_contrasena;
 import interfaz.Registrarse;
 import interfaz.Usuario_Registrado;
+import interfaz.Ver_tweet;
+import interfaz.Ver_tweet_Administrador;
+import interfaz.Ver_tweet_Usuario_No_Registrado;
+import interfaz.Ver_tweet_Usuario_Registrado;
 
 /**
  * A sample Vaadin view class.
@@ -63,7 +67,7 @@ public class MainView extends VerticalLayout {
      */
     public MainView(@Autowired GreetService service) {
     	
-    	Registrarse pantalla = new Registrarse();
+    	Ver_tweet_Usuario_Registrado pantalla = new Ver_tweet_Usuario_Registrado(new Ver_tweet());
         add(pantalla);
     }
 
