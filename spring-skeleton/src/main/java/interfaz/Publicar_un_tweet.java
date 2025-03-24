@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Publicar_un_tweet {
+import vistas.VistaPublicaruntweet;
+
+public class Publicar_un_tweet extends VistaPublicaruntweet{
 //	private Image _fotoDePerfil;
 //	private TextField _escribirTweet;
 //	private TextField _anadirURL;

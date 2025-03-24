@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Codigo_de_verificacion_Modificar_correo {
+import vistas.VistaCodigodeverificacionmodificarcorreo;
+
+public class Codigo_de_verificacion_Modificar_correo extends VistaCodigodeverificacionmodificarcorreo{
 //	private Label _codigoDeVerificacion;
 //	private Label _instrucciones;
 //	private TextField _codigoDeVerificacionTF;

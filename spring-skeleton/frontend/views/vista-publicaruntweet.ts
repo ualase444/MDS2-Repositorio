@@ -26,16 +26,16 @@ export class VistaPublicaruntweet extends LitElement {
    <h2 style="margin-top: var(--lumo-space-m);">Publicar un tweet</h2>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 25%; justify-content: center;">
-   <img style="width: 5%; margin-bottom: var(--lumo-space-xl); margin-right: var(--lumo-space-l); flex-shrink: 1; align-self: center;" src="https://tse2.mm.bing.net/th?id=OIP.EhKlVZLzgrF0kHjzodRdIAHaHa&amp;pid=Api&amp;P=0&amp;h=180">
-   <vaadin-text-area placeholder="¿Que te cuentas?" style="margin-top: var(--lumo-space-xs); width: 20%; height: 70%; align-self: center; margin-right: var(--lumo-space-s);"></vaadin-text-area>
+   <img style="width: 5%; margin-bottom: var(--lumo-space-xl); margin-right: var(--lumo-space-l); flex-shrink: 1; align-self: center;" src="https://tse2.mm.bing.net/th?id=OIP.EhKlVZLzgrF0kHjzodRdIAHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="imagenUser">
+   <vaadin-text-area placeholder="¿Que te cuentas?" style="margin-top: var(--lumo-space-xs); width: 20%; height: 70%; align-self: center; margin-right: var(--lumo-space-s);" id="textoTweetTextArea"></vaadin-text-area>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%;">
    <vaadin-horizontal-layout style="width: 43%;"></vaadin-horizontal-layout>
-   <vaadin-text-field placeholder="URL de Imagen o Vídeo" style="width: 20%;" type="text"></vaadin-text-field>
+   <vaadin-text-field placeholder="URL de Imagen o Vídeo" style="width: 20%;" type="text" id="URLImagenVideoTF"></vaadin-text-field>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; margin-top: var(--lumo-space-xl);">
    <vaadin-horizontal-layout style="width: 57%;"></vaadin-horizontal-layout>
-   <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0">
+   <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0" id="publicarBT">
      Publicar 
    </vaadin-button>
   </vaadin-horizontal-layout>

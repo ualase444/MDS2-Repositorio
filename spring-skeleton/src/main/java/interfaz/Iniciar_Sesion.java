@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Iniciar_Sesion {
+import vistas.VistaIniciarsesion;
+
+public class Iniciar_Sesion extends VistaIniciarsesion{
 //	private Label _iniciarSesion;
 //	private TextField _nombreUsuario;
 //	private TextField _contrasena;

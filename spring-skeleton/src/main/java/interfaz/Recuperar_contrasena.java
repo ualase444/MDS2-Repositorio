@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Recuperar_contrasena {
+import vistas.VistaRecuperarcontrasena;
+
+public class Recuperar_contrasena extends VistaRecuperarcontrasena{
 //	private Label _cambioDeContrasena;
 //	private TextField _contrasena;
 //	private Button _salir;
