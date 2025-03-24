@@ -14,6 +14,15 @@ export class VistaListadehashtags extends LitElement {
 
   render() {
     return html`
+<style>
+        /* Aplicamos estilos a todos los hijos directos de #contenido.
+           Esta regla añade un border-bottom (línea) a cada hijo, excepto al último */
+        #contenido > *:not(:last-child) {
+    	  padding-bottom: 5px;
+          margin-bottom: -10px; /* Espacio externo dinámico */
+          border-bottom: 2px solid #ccc;
+        }
+      </style>
 <vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;" id="contenido"></vaadin-vertical-layout>
 `;
   }

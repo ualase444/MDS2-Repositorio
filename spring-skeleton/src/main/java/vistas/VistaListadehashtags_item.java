@@ -10,19 +10,19 @@ import com.vaadin.flow.component.template.Id;
 @JsModule("./views/vista-listadehashtags_item.ts")
 public class VistaListadehashtags_item extends LitTemplate {
 
-	@Id("idHashtagBT")
-	private Button idHashtagBT;
+	@Id("hashtagBT")
+	private Button hashtagBT;
 
 	public VistaListadehashtags_item() {
         // You can initialise any data required for the connected UI components here.
     }
 
-	public Button getIdHashtagBT() {
-		return idHashtagBT;
+	public Button getHashtagBT() {
+		return hashtagBT;
 	}
 
-	public void setIdHashtagBT(Button idHashtagBT) {
-		this.idHashtagBT = idHashtagBT;
+	public void setHashtagBT(Button hashtagBT) {
+		this.hashtagBT = hashtagBT;
 	}
 
 }

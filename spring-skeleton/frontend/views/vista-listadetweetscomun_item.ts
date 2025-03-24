@@ -21,7 +21,7 @@ export class VistaListadetweetscomun_item extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout style="position:absolute; width: 100%; height: auto;">
+<vaadin-vertical-layout style="width: 100%;">
  <vaadin-horizontal-layout id="EncabezadoTweet" style="width: 100%; margin-top: var(--lumo-space-s); flex-grow: 0; flex-shrink: 1; margin: var(--lumo-space-m);">
   <img src="./img/fotoperfil.jpg" id="imagenPerfil">
   <vaadin-button id="nickBT" style="margin-right: var(--lumo-space-xl); margin-left: var(--lumo-space-xl);" tabindex="0">

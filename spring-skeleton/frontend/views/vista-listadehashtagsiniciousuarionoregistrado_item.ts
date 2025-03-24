@@ -14,7 +14,7 @@ export class VistaListadehashtagsiniciousuarionoregistrado_item extends LitEleme
 
   render() {
     return html`
-<vista-listadehashtags_item></vista-listadehashtags_item>
+<vista-listadehashtags_item id="hashtagItem"></vista-listadehashtags_item>
 `;
   }
 
