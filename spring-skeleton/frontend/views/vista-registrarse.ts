@@ -1,4 +1,8 @@
 import { LitElement, html, css, customElement } from 'lit-element';
+import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/text-field/src/vaadin-text-field.js';
+import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-registrarse')
 export class VistaRegistrarse extends LitElement {
@@ -12,7 +16,34 @@ export class VistaRegistrarse extends LitElement {
   }
 
   render() {
-    return html``;
+    return html`
+<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: center;">
+ <vaadin-vertical-layout theme="spacing" style="margin-top: var(--lumo-space-xl); width: 60%; height: 80%;">
+  <vaadin-horizontal-layout theme="" style="align-self: stretch; height: 15%;"></vaadin-horizontal-layout>
+  <h1 style="align-self: center; margin-bottom: var(--lumo-space-xl);">REGISTRO</h1>
+  <vaadin-horizontal-layout style="width: 100%;">
+   <vaadin-vertical-layout style="width: 50%; align-items: flex-end; height: 50%;">
+    <vaadin-text-field placeholder="Nick" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-text-field placeholder="Descripción" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-text-field placeholder="Foto de Perfil (URL)" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-text-field placeholder="Imagen de Fondo (URL)" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-text-field placeholder="Correo Electrónico" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-text-field placeholder="Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-text-field placeholder="Repetir Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+   </vaadin-vertical-layout>
+   <vaadin-vertical-layout style="width: 50%; align-items: center; height: 50%;">
+    <vaadin-vertical-layout theme="spacing-s" style="align-items: center;">
+     <img style="height: 8%;" src="https://www.pngall.com/wp-content/uploads/5/Profile-PNG-Free-Image.png">
+     <label>Foto de Perfil</label>
+     <vaadin-horizontal-layout style="height: 5%;"></vaadin-horizontal-layout>
+     <img style="height: 12%; width: 100%;" src="https://icon-library.com/images/no-image-icon/no-image-icon-13.jpg">
+     <label>Imagen de fondo</label>
+    </vaadin-vertical-layout>
+   </vaadin-vertical-layout>
+  </vaadin-horizontal-layout>
+ </vaadin-vertical-layout>
+</vaadin-vertical-layout>
+`;
   }
 
   // Remove this method to render the contents of this view inside Shadow DOM

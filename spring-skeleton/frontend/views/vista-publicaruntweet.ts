@@ -20,7 +20,7 @@ export class VistaPublicaruntweet extends LitElement {
     return html`
 <vaadin-vertical-layout style="width: 100%; height: 100%; position:absolute;">
  <vaadin-horizontal-layout theme="" id="encabezadoContent" style="height: 15%; width: 100%;"></vaadin-horizontal-layout>
- <vaadin-vertical-layout style="width: 100%; height: 100%;">
+ <vaadin-vertical-layout style="width: 100%; height: 100%; align-self: stretch;">
   <vaadin-horizontal-layout style="width: 100%; flex-direction: row; flex-wrap: wrap; height: 13%;">
    <vaadin-vertical-layout style="width: 35%;"></vaadin-vertical-layout>
    <h2 style="margin-top: var(--lumo-space-xl);">Publicar un tweet</h2>
