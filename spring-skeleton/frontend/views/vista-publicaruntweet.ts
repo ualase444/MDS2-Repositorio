@@ -23,7 +23,7 @@ export class VistaPublicaruntweet extends LitElement {
  <vaadin-vertical-layout style="width: 100%; height: 100%; align-self: stretch;">
   <vaadin-horizontal-layout style="width: 100%; flex-direction: row; flex-wrap: wrap; height: 13%;">
    <vaadin-vertical-layout style="width: 35%;"></vaadin-vertical-layout>
-   <h2 style="margin-top: var(--lumo-space-xl);">Publicar un tweet</h2>
+   <h2 style="margin-top: var(--lumo-space-m);">Publicar un tweet</h2>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 25%; justify-content: center;">
    <img style="width: 5%; margin-bottom: var(--lumo-space-xl); margin-right: var(--lumo-space-l); flex-shrink: 1; align-self: center;" src="https://tse2.mm.bing.net/th?id=OIP.EhKlVZLzgrF0kHjzodRdIAHaHa&amp;pid=Api&amp;P=0&amp;h=180">
@@ -36,7 +36,7 @@ export class VistaPublicaruntweet extends LitElement {
   <vaadin-horizontal-layout style="width: 100%; margin-top: var(--lumo-space-xl);">
    <vaadin-horizontal-layout style="width: 57%;"></vaadin-horizontal-layout>
    <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0">
-    Publicar
+     Publicar 
    </vaadin-button>
   </vaadin-horizontal-layout>
  </vaadin-vertical-layout>
