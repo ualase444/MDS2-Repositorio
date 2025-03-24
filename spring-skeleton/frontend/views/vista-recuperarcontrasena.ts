@@ -21,13 +21,13 @@ export class VistaRecuperarcontrasena extends LitElement {
  <vaadin-horizontal-layout theme="" style="width: 100%; height: 15%; align-self: stretch;"></vaadin-horizontal-layout>
  <h2 style="align-self: center;">Cambio de contraseña</h2>
  <h4 style="align-self: center;">Ingrese el correo con el que se ha registrado</h4>
- <vaadin-text-field label="" placeholder="Correo Electrónico" style="align-self: center; width: 25%;" type="text"></vaadin-text-field>
+ <vaadin-text-field label="" placeholder="Correo Electrónico" style="align-self: center; width: 25%;" type="text" id="emailTF"></vaadin-text-field>
  <vaadin-horizontal-layout style="align-self: center; flex-grow: 0; height: 10%; align-items: flex-end;">
-  <vaadin-button style="margin-right: var(--lumo-space-xl); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-   Salir 
+  <vaadin-button style="margin-right: var(--lumo-space-xl); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="salirBT">
+    Salir 
   </vaadin-button>
-  <vaadin-button style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-   Enviar link
+  <vaadin-button style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="enviarLinkBT">
+    Enviar link 
   </vaadin-button>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>

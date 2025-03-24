@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Registrarse {
+import vistas.VistaRegistrarse;
+
+public class Registrarse extends VistaRegistrarse{
 //	private Label _registrarse;
 //	private TextField _nick;
 //	private TextField _descripcion;

@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Modificado_perfil_con_exito {
+import vistas.VistaModificadoperfilconexito;
+
+public class Modificado_perfil_con_exito extends VistaModificadoperfilconexito{
 //	private Label _modificacionPerfil;
 //	private Image _tickVerde;
 //	private Label _mensajeExito;

@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Codigo_de_verificacion_Registro {
+import vistas.VistaCodigodeverificacionregistro;
+
+public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionregistro{
 //	private Label _codigoDeVerificacion;
 //	private Label _instrucciones;
 //	private TextField _codigoDeVerificacionTF;
