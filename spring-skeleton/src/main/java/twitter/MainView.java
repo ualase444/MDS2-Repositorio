@@ -15,6 +15,8 @@ import interfaz.Administrador;
 import interfaz.Lista_de_Hashtags;
 import interfaz.Lista_de_Hashtags_Inicio_Usuario_No_Registrado;
 import interfaz.Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item;
+import interfaz.Lista_de_Hashtags_Inicio_Usuario_Registrado;
+import interfaz.Lista_de_Hashtags_Inicio_Usuario_Registrado_item;
 import interfaz.Lista_de_Hashtags_item;
 import interfaz.Lista_de_comentarios_Administrador;
 import interfaz.Lista_de_comentarios_Administrador_item;
@@ -54,12 +56,12 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
     public MainView(@Autowired GreetService service) {
-    	Lista_de_Hashtags_Inicio_Usuario_No_Registrado lista = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado(null);
+    	Lista_de_Hashtags_Inicio_Usuario_Registrado lista = new Lista_de_Hashtags_Inicio_Usuario_Registrado(null);
     	
-    	Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(lista);
-    	Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(lista);
-    	Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l3 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(lista);
-    	Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l4 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(lista);
+    	Lista_de_Hashtags_Inicio_Usuario_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(lista);
+    	Lista_de_Hashtags_Inicio_Usuario_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(lista);
+    	Lista_de_Hashtags_Inicio_Usuario_Registrado_item l3 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(lista);
+    	Lista_de_Hashtags_Inicio_Usuario_Registrado_item l4 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(lista);
     	
     	lista.getContenido().as(VerticalLayout.class).add(l1);
     	lista.getContenido().as(VerticalLayout.class).add(l2);
