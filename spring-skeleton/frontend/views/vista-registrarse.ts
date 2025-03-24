@@ -3,6 +3,7 @@ import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-registrarse')
 export class VistaRegistrarse extends LitElement {
@@ -30,6 +31,9 @@ export class VistaRegistrarse extends LitElement {
     <vaadin-text-field placeholder="Correo Electrónico" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
     <vaadin-text-field placeholder="Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
     <vaadin-text-field placeholder="Repetir Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text"></vaadin-text-field>
+    <vaadin-button style="align-self: flex-end; margin-right: var(--lumo-space-xl); margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+     Cancelar
+    </vaadin-button>
    </vaadin-vertical-layout>
    <vaadin-vertical-layout style="width: 50%; align-items: center; height: 50%;">
     <vaadin-vertical-layout theme="spacing-s" style="align-items: center;">
@@ -38,6 +42,9 @@ export class VistaRegistrarse extends LitElement {
      <vaadin-horizontal-layout style="height: 5%;"></vaadin-horizontal-layout>
      <img style="height: 12%; width: 100%;" src="https://icon-library.com/images/no-image-icon/no-image-icon-13.jpg">
      <label>Imagen de fondo</label>
+     <vaadin-button style="align-self: flex-start; margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+      Registrarse
+     </vaadin-button>
     </vaadin-vertical-layout>
    </vaadin-vertical-layout>
   </vaadin-horizontal-layout>
