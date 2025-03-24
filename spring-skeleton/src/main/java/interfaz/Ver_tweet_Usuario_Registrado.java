@@ -9,6 +9,15 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	public Ver_tweet _vertweet;
 	public Retweet_Ver_tweet _retweetVertweet;
 
+	public Ver_tweet_Usuario_Registrado(Ver_tweet vertweet) {
+		this._vertweet = vertweet;
+		this.getPapeleraBT().setVisible(false);
+		this.getRetweetUserNoRegistradoBT().setVisible(false);
+		this.getImagenRetweetAdminIMG().setVisible(false);
+		this.getMeGustaUserNoRegistradoBT().setVisible(false);
+		this.getMeGustaImagenAdminIMG().setVisible(false);
+	}
+	
 	public void MegustaVertweet() {
 		throw new UnsupportedOperationException();
 	}
