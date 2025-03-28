@@ -22,15 +22,15 @@ export class VistaCambiodecontrasena extends LitElement {
  <vaadin-horizontal-layout theme="" style="width: 100%; height: 30%;"></vaadin-horizontal-layout>
  <h2 style="align-self: center; margin-top: var(--lumo-space-xl);">CAMBIO DE CONTRASEÑA</h2>
  <vaadin-vertical-layout style="width: 100%; height: 100%;">
-  <vaadin-text-field label="" placeholder="Nueva Contraseña" style="align-self: center; width: 20%;" type="text"></vaadin-text-field>
-  <vaadin-text-field label="" placeholder="Repetir Contraseña" style="align-self: center; width: 20%; margin-top: var(--lumo-space-l);" type="text"></vaadin-text-field>
+  <vaadin-text-field label="" placeholder="Nueva Contraseña" style="align-self: center; width: 20%;" type="text" id="nuevaContrasenaTextField"></vaadin-text-field>
+  <vaadin-text-field label="" placeholder="Repetir Contraseña" style="align-self: center; width: 20%; margin-top: var(--lumo-space-l);" type="text" id="repetirContrasenaTextField"></vaadin-text-field>
   <vaadin-horizontal-layout style="width: 100%; height: 10%; margin-top: var(--lumo-space-xl);">
    <vaadin-vertical-layout style="width: 40%; height: 100%;"></vaadin-vertical-layout>
-   <vaadin-button style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-m);" tabindex="0">
-    Cancelar 
+   <vaadin-button style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-m);" tabindex="0" id="cancelarBT">
+     Cancelar 
    </vaadin-button>
-   <vaadin-button tabindex="0" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-xl);">
-    Aceptar 
+   <vaadin-button tabindex="0" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-xl);" id="aceptarBT">
+     Aceptar 
    </vaadin-button>
   </vaadin-horizontal-layout>
  </vaadin-vertical-layout>

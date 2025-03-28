@@ -3,13 +3,98 @@ package vistas;
 import com.vaadin.flow.component.Tag;
 import com.vaadin.flow.component.dependency.JsModule;
 import com.vaadin.flow.component.littemplate.LitTemplate;
+import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.component.template.Id;
+import com.vaadin.flow.component.checkbox.Checkbox;
+import com.vaadin.flow.component.button.Button;
 
 @Tag("vista-iniciarsesion")
 @JsModule("./views/vista-iniciarsesion.ts")
 public class VistaIniciarsesion extends LitTemplate {
 
-    public VistaIniciarsesion() {
+    @Id("nombreUsuarioTF")
+	private TextField nombreUsuarioTF;
+	@Id("contrasenaTF")
+	private TextField contrasenaTF;
+	@Id("recordarContrasenaCheckBox")
+	private Checkbox recordarContrasenaCheckBox;
+	@Id("contrasenaOlvidadaBT")
+	private Button contrasenaOlvidadaBT;
+	@Id("accederBT")
+	private Button accederBT;
+	@Id("inicioSesionGoogleBT")
+	private Button inicioSesionGoogleBT;
+	@Id("registrateBT")
+	private Button registrateBT;
+	@Id("cancelarBT")
+	private Button cancelarBT;
+
+	public VistaIniciarsesion() {
         // You can initialise any data required for the connected UI components here.
     }
 
+	public TextField getNombreUsuarioTF() {
+		return nombreUsuarioTF;
+	}
+
+	public void setNombreUsuarioTF(TextField nombreUsuarioTF) {
+		this.nombreUsuarioTF = nombreUsuarioTF;
+	}
+
+	public TextField getContrasenaTF() {
+		return contrasenaTF;
+	}
+
+	public void setContrasenaTF(TextField contrasenaTF) {
+		this.contrasenaTF = contrasenaTF;
+	}
+
+	public Checkbox getRecordarContrasenaCheckBox() {
+		return recordarContrasenaCheckBox;
+	}
+
+	public void setRecordarContrasenaCheckBox(Checkbox recordarContrasenaCheckBox) {
+		this.recordarContrasenaCheckBox = recordarContrasenaCheckBox;
+	}
+
+	public Button getContrasenaOlvidadaBT() {
+		return contrasenaOlvidadaBT;
+	}
+
+	public void setContrasenaOlvidadaBT(Button contrasenaOlvidadaBT) {
+		this.contrasenaOlvidadaBT = contrasenaOlvidadaBT;
+	}
+
+	public Button getAccederBT() {
+		return accederBT;
+	}
+
+	public void setAccederBT(Button accederBT) {
+		this.accederBT = accederBT;
+	}
+
+	public Button getInicioSesionGoogleBT() {
+		return inicioSesionGoogleBT;
+	}
+
+	public void setInicioSesionGoogleBT(Button inicioSesionGoogleBT) {
+		this.inicioSesionGoogleBT = inicioSesionGoogleBT;
+	}
+
+	public Button getRegistrateBT() {
+		return registrateBT;
+	}
+
+	public void setRegistrateBT(Button registrateBT) {
+		this.registrateBT = registrateBT;
+	}
+
+	public Button getCancelarBT() {
+		return cancelarBT;
+	}
+
+	public void setCancelarBT(Button cancelarBT) {
+		this.cancelarBT = cancelarBT;
+	}
+	
 }

@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Cambio_de_contrasena {
+import vistas.VistaCambiodecontrasena;
+
+public class Cambio_de_contrasena extends VistaCambiodecontrasena{
 //	private Label _cambioContrasena;
 //	private Rectangle _seccionContrasenas;
 //	private TextField _contrasena;
