@@ -1,10 +1,10 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
-import '@vaadin/button/src/vaadin-button.js';
 import '@polymer/iron-icon/iron-icon.js';
+import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-vertweetcomun')
 export class VistaVertweetcomun extends LitElement {
@@ -65,9 +65,14 @@ export class VistaVertweetcomun extends LitElement {
    <vaadin-vertical-layout style="width: 100%; height: 40%;">
     <vaadin-text-field label="" placeholder="Añadir Comentario" style="width: 90%; align-self: center; margin-top: var(--lumo-space-xl);" type="text" id="textoComentarioTF"></vaadin-text-field>
     <vaadin-text-field label="" placeholder="URL de Imagen o Vídeo" style="width: 90%; align-self: center; margin-top: var(--lumo-space-m);" type="text" id="URLImagenVideoTF"></vaadin-text-field>
-    <vaadin-button style="margin-top: var(--lumo-space-l); margin-right: var(--lumo-space-xl); align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="publicarComentario">
-      Publicar Comentario 
-    </vaadin-button>
+    <vaadin-horizontal-layout theme="spacing" style="width: 100%; justify-content: flex-end;">
+     <vaadin-button style="margin-top: var(--lumo-space-l); margin-right: var(--lumo-space-xl); align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="publicarComentarioUR">
+       Publicar Comentario 
+     </vaadin-button>
+     <vaadin-button style="margin-top: var(--lumo-space-l); margin-right: var(--lumo-space-xl); align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="publicarComentarioUNR">
+       Publicar Comentario 
+     </vaadin-button>
+    </vaadin-horizontal-layout>
    </vaadin-vertical-layout>
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%; align-items: center;">

@@ -50,8 +50,10 @@ public class VistaVertweetcomun extends LitTemplate {
 	private TextField textoComentarioTF;
 	@Id("URLImagenVideoTF")
 	private TextField uRLImagenVideoTF;
-	@Id("publicarComentario")
-	private Button publicarComentario;
+	@Id("publicarComentarioUR")
+	private Button publicarComentarioUR;
+	@Id("publicarComentarioUNR")
+	private Button publicarComentarioUNR;
 
 	public VistaVertweetcomun() {
         // You can initialise any data required for the connected UI components here.
@@ -201,12 +203,20 @@ public class VistaVertweetcomun extends LitTemplate {
 		this.uRLImagenVideoTF = uRLImagenVideoTF;
 	}
 
-	public Button getPublicarComentario() {
-		return publicarComentario;
+	public Button getPublicarComentarioUR() {
+		return publicarComentarioUR;
 	}
 
-	public void setPublicarComentario(Button publicarComentario) {
-		this.publicarComentario = publicarComentario;
+	public void setPublicarComentarioUR(Button publicarComentarioUR) {
+		this.publicarComentarioUR = publicarComentarioUR;
+	}
+
+	public Button getPublicarComentarioUNR() {
+		return publicarComentarioUNR;
+	}
+
+	public void setPublicarComentarioUNR(Button publicarComentarioUNR) {
+		this.publicarComentarioUNR = publicarComentarioUNR;
 	}
 	
 }

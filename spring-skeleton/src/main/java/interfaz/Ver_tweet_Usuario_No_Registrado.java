@@ -17,6 +17,7 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 		this.getImagenRetweetAdminIMG().setVisible(false);
 		this.getMeGustaUserRegistradoBT().setVisible(false);
 		this.getMeGustaImagenAdminIMG().setVisible(false);
+		this.getPublicarComentarioUR().setVisible(false);
 	}
 	
 	public void IniciarSesion() {

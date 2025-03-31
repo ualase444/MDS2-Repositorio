@@ -14,7 +14,8 @@ public class Ver_tweet_Administrador extends Ver_tweet_comun {
 		this.getMeGustaUserNoRegistradoBT().setVisible(false);
 		this.getTextoComentarioTF().setVisible(false);
 		this.getuRLImagenVideoTF().setVisible(false);
-		this.getPublicarComentario().setVisible(false);
+		this.getPublicarComentarioUR().setVisible(false);
+		this.getPublicarComentarioUNR().setVisible(false);
 	}
 	
 	public void Eliminartweet() {
