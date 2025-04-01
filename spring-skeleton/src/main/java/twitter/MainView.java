@@ -19,12 +19,20 @@ import interfaz.Iniciar_Sesion;
 import interfaz.Lista_de_Hashtags;
 import interfaz.Lista_de_Hashtags_Inicio_Usuario_No_Registrado;
 import interfaz.Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item;
+import interfaz.Lista_de_Hashtags_Inicio_Usuario_Registrado;
+import interfaz.Lista_de_Hashtags_Inicio_Usuario_Registrado_item;
 import interfaz.Lista_de_Hashtags_item;
 import interfaz.Lista_de_comentarios_Administrador;
 import interfaz.Lista_de_comentarios_Administrador_item;
 import interfaz.Lista_de_comentarios_Usuario_No_Registrado;
 import interfaz.Lista_de_comentarios_Usuario_Registrado;
 import interfaz.Lista_de_comentarios_Usuario_Registrado_item;
+import interfaz.Lista_de_menciones;
+import interfaz.Lista_de_menciones_item;
+import interfaz.Lista_de_retweets;
+import interfaz.Lista_de_retweets_item;
+import interfaz.Lista_de_seguimiento;
+import interfaz.Lista_de_seguimiento_item;
 import interfaz.Lista_de_tweets_Administrador;
 import interfaz.Lista_de_tweets_Usuario_No_Registrado;
 import interfaz.Lista_de_tweets_Usuario_Registrado;
@@ -67,8 +75,19 @@ public class MainView extends VerticalLayout {
      */
     public MainView(@Autowired GreetService service) {
     	
-    	Ver_tweet_Usuario_Registrado pantalla = new Ver_tweet_Usuario_Registrado(new Ver_tweet());
-        add(pantalla);
+    	Lista_de_seguimiento lista = new Lista_de_seguimiento(null);
+   	 
+    	Lista_de_seguimiento_item l1 = new Lista_de_seguimiento_item(lista);
+    	Lista_de_seguimiento_item l2 = new Lista_de_seguimiento_item(lista);
+    	Lista_de_seguimiento_item l3 = new Lista_de_seguimiento_item(lista);
+    	Lista_de_seguimiento_item l4 = new Lista_de_seguimiento_item(lista);
+     	
+     	lista.getContenido().as(VerticalLayout.class).add(l1);
+     	lista.getContenido().as(VerticalLayout.class).add(l2);
+     	lista.getContenido().as(VerticalLayout.class).add(l3);
+     	lista.getContenido().as(VerticalLayout.class).add(l4);
+     	
+         add(lista);
     }
 
 }

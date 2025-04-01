@@ -1,6 +1,12 @@
 package interfaz;
 
-public class Lista_de_menciones_item {
+import vistas.VistaListademenciones_item;
+
+public class Lista_de_menciones_item extends VistaListademenciones_item{
 //	private Label _notificacionMencion;
 	public Lista_de_menciones _listademenciones;
+	
+	public Lista_de_menciones_item(Lista_de_menciones listademenciones) {
+		this._listademenciones = listademenciones;
+	}
 }
