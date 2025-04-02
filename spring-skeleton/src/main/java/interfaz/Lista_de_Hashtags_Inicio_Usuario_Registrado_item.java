@@ -1,10 +1,20 @@
 package interfaz;
 
-public class Lista_de_Hashtags_Inicio_Usuario_Registrado_item {
+import vistas.VistaListadehashtagsiniciousuarioregistrado_item;
+
+public class Lista_de_Hashtags_Inicio_Usuario_Registrado_item extends VistaListadehashtagsiniciousuarioregistrado_item{
 //	private Button _hashtag;
 	public Lista_de_Hashtags_Inicio_Usuario_Registrado _listadeHashtagsInicioUsuarioRegistrado;
 	public Acceder_a_Hashtag_Usuario_Registrado _accederaHashtagUsuarioRegistrado;
 
+	public Lista_de_Hashtags_Inicio_Usuario_Registrado_item(Lista_de_Hashtags_Inicio_Usuario_Registrado listadeHashtagsInicioUsuarioRegistrado) {
+		this._listadeHashtagsInicioUsuarioRegistrado = listadeHashtagsInicioUsuarioRegistrado;
+	}
+	
+	public Lista_de_Hashtags_Inicio_Usuario_Registrado_item(Acceder_a_Hashtag_Usuario_Registrado accederaHashtagUsuarioRegistrado) {
+		this._accederaHashtagUsuarioRegistrado = accederaHashtagUsuarioRegistrado;
+	}
+	
 	public void AccederaHashtagUsuarioRegistrado() {
 		throw new UnsupportedOperationException();
 	}

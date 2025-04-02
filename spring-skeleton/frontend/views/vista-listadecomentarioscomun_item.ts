@@ -35,11 +35,15 @@ export class VistaListadecomentarioscomun_item extends LitElement {
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout theme="spacing" style="margin: var(--lumo-space-m); width: 100%;">
   <vaadin-horizontal-layout style="width: 10%;"></vaadin-horizontal-layout>
-  <label style="width: 60%;" id="ContenidoTweet">Contenido tweet</label>
+  <label style="width: 60%;" id="contenidoComentarioLB">Contenido comentario</label>
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="margin-left: var(--lumo-space-m); width: 100%;">
   <vaadin-horizontal-layout style="width: 50%;"></vaadin-horizontal-layout>
-  <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0" id="meGustaBT">
+  <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0" id="meGusta_UNR_BT">
+   <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
+  </vaadin-button>
+  <img style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m); width: 3%; height: 3%; margin-top: var(--lumo-space-xs);" src="https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="meGustaImagenAdminIMG">
+  <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0" id="meGusta_UR_BT">
    <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
   </vaadin-button>
   <label style="align-self: center;" id="numMG">numMG</label>

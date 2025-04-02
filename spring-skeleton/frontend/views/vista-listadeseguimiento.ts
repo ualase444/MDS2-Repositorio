@@ -1,6 +1,5 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import './vista-listadeseguimiento_item';
 
 @customElement('vista-listadeseguimiento')
 export class VistaListadeseguimiento extends LitElement {
@@ -15,10 +14,16 @@ export class VistaListadeseguimiento extends LitElement {
 
   render() {
     return html`
-<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%;">
- <vista-listadeseguimiento_item style="height: 20%;"></vista-listadeseguimiento_item>
- <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-</vaadin-vertical-layout>
+<style>
+        /* Aplicamos estilos a todos los hijos directos de #contenido.
+           Esta regla añade un border-bottom (línea) a cada hijo, excepto al último */
+        #contenido > *:not(:last-child) {
+    	  padding-bottom: 5px;
+          margin-bottom: -10px; /* Espacio externo dinámico */
+          border-bottom: 2px solid #ccc;
+        }
+      </style>
+<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;" id="contenido"></vaadin-vertical-layout>
 `;
   }
 

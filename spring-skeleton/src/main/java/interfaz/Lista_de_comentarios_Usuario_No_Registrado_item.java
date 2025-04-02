@@ -11,6 +11,8 @@ public class Lista_de_comentarios_Usuario_No_Registrado_item extends Lista_de_co
 	public Lista_de_comentarios_Usuario_No_Registrado_item(Lista_de_comentarios_Usuario_No_Registrado listadecomentariosUsuarioNoRegistrado) {
 		super(listadecomentariosUsuarioNoRegistrado);
 		this.getPapeleraBT().setVisible(false);
+		this.getMeGustaImagenAdminIMG().setVisible(false);
+		this.getMeGusta_UR_BT().setVisible(false);
 	}
 	
 	public void IniciarSesion() {

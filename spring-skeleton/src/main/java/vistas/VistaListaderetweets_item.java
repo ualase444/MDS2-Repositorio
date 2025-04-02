@@ -10,19 +10,19 @@ import com.vaadin.flow.component.template.Id;
 @JsModule("./views/vista-listaderetweets_item.ts")
 public class VistaListaderetweets_item extends LitTemplate {
 
-    @Id("notificacionRetweet")
-	private Label notificacionRetweet;
+    @Id("notificacionRetweetLB")
+	private Label notificacionRetweetLB;
 
 	public VistaListaderetweets_item() {
         // You can initialise any data required for the connected UI components here.
     }
 
-	public Label getNotificacionRetweet() {
-		return notificacionRetweet;
+	public Label getNotificacionRetweetLB() {
+		return notificacionRetweetLB;
 	}
 
-	public void setNotificacionRetweet(Label notificacionRetweet) {
-		this.notificacionRetweet = notificacionRetweet;
+	public void setNotificacionRetweetLB(Label notificacionRetweetLB) {
+		this.notificacionRetweetLB = notificacionRetweetLB;
 	}
 
 }

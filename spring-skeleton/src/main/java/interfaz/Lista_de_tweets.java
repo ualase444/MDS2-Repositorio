@@ -6,7 +6,15 @@ public class Lista_de_tweets {
 	public Lista_de_tweets_Usuario_No_Registrado _listadetweetsUsuarioNoRegistrado;
 	public Lista_de_tweets_Usuario_Registrado _listadetweetsUsuarioRegistrado;
 	public Lista_de_tweets_Administrador _listadetweetsAdministrador;
-
+	
+	public Lista_de_tweets(Acceder_a_Hashtag accederaHashtag) {
+		this._accederaHashtag = accederaHashtag;
+	}
+	
+	public Lista_de_tweets(Ver_perfil_de_Usuario_NR_RE_Admin_comun verperfildeUsuarioNRREAdmincomun) {
+		this._verperfildeUsuarioNRREAdmincomun = verperfildeUsuarioNRREAdmincomun;
+	}
+	
 	public void ListadetweetsUsuarioNoRegistrado() {
 		throw new UnsupportedOperationException();
 	}
