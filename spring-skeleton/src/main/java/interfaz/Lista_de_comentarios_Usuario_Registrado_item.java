@@ -8,6 +8,8 @@ public class Lista_de_comentarios_Usuario_Registrado_item extends Lista_de_comen
 	public Lista_de_comentarios_Usuario_Registrado_item(Lista_de_comentarios_Usuario_Registrado listadecomentariosUsuarioRegistrado) {
 		super(listadecomentariosUsuarioRegistrado);
 		this.getPapeleraBT().setVisible(false);
+		this.getMeGusta_UNR_BT().setVisible(false);
+		this.getMeGustaImagenAdminIMG().setVisible(false);
 	}
 	
 	public void Megustacomentario() {

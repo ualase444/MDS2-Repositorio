@@ -25,6 +25,7 @@ import interfaz.Lista_de_Hashtags_item;
 import interfaz.Lista_de_comentarios_Administrador;
 import interfaz.Lista_de_comentarios_Administrador_item;
 import interfaz.Lista_de_comentarios_Usuario_No_Registrado;
+import interfaz.Lista_de_comentarios_Usuario_No_Registrado_item;
 import interfaz.Lista_de_comentarios_Usuario_Registrado;
 import interfaz.Lista_de_comentarios_Usuario_Registrado_item;
 import interfaz.Lista_de_menciones;
@@ -34,13 +35,22 @@ import interfaz.Lista_de_retweets_item;
 import interfaz.Lista_de_seguimiento;
 import interfaz.Lista_de_seguimiento_item;
 import interfaz.Lista_de_tweets_Administrador;
+import interfaz.Lista_de_tweets_Administrador_item;
 import interfaz.Lista_de_tweets_Usuario_No_Registrado;
+import interfaz.Lista_de_tweets_Usuario_No_Registrado_item;
 import interfaz.Lista_de_tweets_Usuario_Registrado;
 import interfaz.Lista_de_tweets_Usuario_Registrado_item;
+import interfaz.Listado_de_Usuarios;
+import interfaz.Listado_de_Usuarios_item;
 import interfaz.Modificado_perfil_con_exito;
+import interfaz.Mural_de_tweets_Administrador;
+import interfaz.Mural_de_tweets_Administrador_item;
+import interfaz.Mural_de_tweets_principal_Usuario_Registrado;
+import interfaz.Mural_de_tweets_principal_Usuario_Registrado_item;
 import interfaz.Publicar_un_tweet;
 import interfaz.Recuperar_contrasena;
 import interfaz.Registrarse;
+import interfaz.Usuario_No_Registrado;
 import interfaz.Usuario_Registrado;
 import interfaz.Ver_tweet;
 import interfaz.Ver_tweet_Administrador;
@@ -75,12 +85,12 @@ public class MainView extends VerticalLayout {
      */
     public MainView(@Autowired GreetService service) {
     	
-    	Lista_de_seguimiento lista = new Lista_de_seguimiento(null);
+    	Lista_de_comentarios_Administrador lista = new Lista_de_comentarios_Administrador(null);
    	 
-    	Lista_de_seguimiento_item l1 = new Lista_de_seguimiento_item(lista);
-    	Lista_de_seguimiento_item l2 = new Lista_de_seguimiento_item(lista);
-    	Lista_de_seguimiento_item l3 = new Lista_de_seguimiento_item(lista);
-    	Lista_de_seguimiento_item l4 = new Lista_de_seguimiento_item(lista);
+    	Lista_de_comentarios_Administrador_item l1 = new Lista_de_comentarios_Administrador_item(lista);
+    	Lista_de_comentarios_Administrador_item l2 = new Lista_de_comentarios_Administrador_item(lista);
+    	Lista_de_comentarios_Administrador_item l3 = new Lista_de_comentarios_Administrador_item(lista);
+    	Lista_de_comentarios_Administrador_item l4 = new Lista_de_comentarios_Administrador_item(lista);
      	
      	lista.getContenido().as(VerticalLayout.class).add(l1);
      	lista.getContenido().as(VerticalLayout.class).add(l2);

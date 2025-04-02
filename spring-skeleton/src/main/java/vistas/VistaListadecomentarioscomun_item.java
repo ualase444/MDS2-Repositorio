@@ -20,10 +20,14 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 	private Button nickBT;
 	@Id("papeleraBT")
 	private Button papeleraBT;
-	@Id("ContenidoTweet")
-	private Label contenidoTweet;
-	@Id("meGustaBT")
-	private Button meGustaBT;
+	@Id("contenidoComentarioLB")
+	private Label contenidoComentarioLB;
+	@Id("meGusta_UNR_BT")
+	private Button meGusta_UNR_BT;
+	@Id("meGustaImagenAdminIMG")
+	private Image meGustaImagenAdminIMG;
+	@Id("meGusta_UR_BT")
+	private Button meGusta_UR_BT;
 	@Id("numMG")
 	private Label numMG;
 
@@ -62,21 +66,37 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 	public void setPapeleraBT(Button papeleraBT) {
 		this.papeleraBT = papeleraBT;
 	}
-
-	public Label getContenidoTweet() {
-		return contenidoTweet;
+	
+	public Label getContenidoComentarioLB() {
+		return contenidoComentarioLB;
 	}
 
-	public void setContenidoTweet(Label contenidoTweet) {
-		this.contenidoTweet = contenidoTweet;
+	public void setContenidoComentarioLB(Label contenidoComentarioLB) {
+		this.contenidoComentarioLB = contenidoComentarioLB;
 	}
 
-	public Button getMeGustaBT() {
-		return meGustaBT;
+	public Button getMeGusta_UNR_BT() {
+		return meGusta_UNR_BT;
 	}
 
-	public void setMeGustaBT(Button meGustaBT) {
-		this.meGustaBT = meGustaBT;
+	public void setMeGusta_UNR_BT(Button meGusta_UNR_BT) {
+		this.meGusta_UNR_BT = meGusta_UNR_BT;
+	}
+
+	public Image getMeGustaImagenAdminIMG() {
+		return meGustaImagenAdminIMG;
+	}
+
+	public void setMeGustaImagenAdminIMG(Image meGustaImagenAdminIMG) {
+		this.meGustaImagenAdminIMG = meGustaImagenAdminIMG;
+	}
+
+	public Button getMeGusta_UR_BT() {
+		return meGusta_UR_BT;
+	}
+
+	public void setMeGusta_UR_BT(Button meGusta_UR_BT) {
+		this.meGusta_UR_BT = meGusta_UR_BT;
 	}
 
 	public Label getNumMG() {

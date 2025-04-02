@@ -8,7 +8,8 @@ public class Lista_de_comentarios_Administrador_item extends Lista_de_comentario
 
 	public Lista_de_comentarios_Administrador_item(Lista_de_comentarios_Administrador listadecomentariosAdministrador) {
 		super(listadecomentariosAdministrador);
-		
+		this.getMeGusta_UNR_BT().setVisible(false);
+		this.getMeGusta_UR_BT().setVisible(false);
 	}
 	
 	public void Eliminarcomentario() {
