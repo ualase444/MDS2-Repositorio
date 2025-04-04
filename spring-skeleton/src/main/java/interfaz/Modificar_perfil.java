@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Modificar_perfil extends Encabezado_Usuario_Registrado {
+import vistas.VistaModificarperfil;
+
+public class Modificar_perfil extends VistaModificarperfil {
 	//private Label _modificaTuPerfil;
 	//private TextField _nick;
 	//private TextField _descripcion;

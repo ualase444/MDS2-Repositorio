@@ -1,4 +1,6 @@
 package interfaz;
 
-public class Encabezado_comun {
+import vistas.VistaEncabezadocomun;
+
+public class Encabezado_comun extends VistaEncabezadocomun{
 }

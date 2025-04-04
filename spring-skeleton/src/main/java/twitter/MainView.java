@@ -15,6 +15,11 @@ import interfaz.Administrador;
 import interfaz.Cambio_de_contrasena;
 import interfaz.Codigo_de_verificacion_Modificar_correo;
 import interfaz.Codigo_de_verificacion_Registro;
+import interfaz.Encabezado_Usuario_No_Registrado;
+import interfaz.Encabezado_Usuario_Registrado;
+import interfaz.Encabezado;
+import interfaz.Encabezado_Admin_Registrado;
+import interfaz.Encabezado_Administrador;
 import interfaz.Iniciar_Sesion;
 import interfaz.Lista_de_Hashtags;
 import interfaz.Lista_de_Hashtags_Inicio_Usuario_No_Registrado;
@@ -85,19 +90,8 @@ public class MainView extends VerticalLayout {
      */
     public MainView(@Autowired GreetService service) {
     	
-    	Lista_de_comentarios_Administrador lista = new Lista_de_comentarios_Administrador(null);
-   	 
-    	Lista_de_comentarios_Administrador_item l1 = new Lista_de_comentarios_Administrador_item(lista);
-    	Lista_de_comentarios_Administrador_item l2 = new Lista_de_comentarios_Administrador_item(lista);
-    	Lista_de_comentarios_Administrador_item l3 = new Lista_de_comentarios_Administrador_item(lista);
-    	Lista_de_comentarios_Administrador_item l4 = new Lista_de_comentarios_Administrador_item(lista);
-     	
-     	lista.getContenido().as(VerticalLayout.class).add(l1);
-     	lista.getContenido().as(VerticalLayout.class).add(l2);
-     	lista.getContenido().as(VerticalLayout.class).add(l3);
-     	lista.getContenido().as(VerticalLayout.class).add(l4);
-     	
-         add(lista);
+    	Encabezado_Usuario_Registrado lista = new Encabezado_Usuario_Registrado(new Encabezado_Admin_Registrado());
+        add(lista);
     }
 
 }
