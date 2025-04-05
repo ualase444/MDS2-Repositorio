@@ -35,7 +35,7 @@ export class VistaRegistrarse extends LitElement {
     </vaadin-button>
    </vaadin-vertical-layout>
    <vaadin-vertical-layout style="width: 50%; align-items: center; height: 50%;">
-    <vaadin-vertical-layout theme="spacing-s" style="align-items: center;">
+    <vaadin-vertical-layout theme="spacing-s" style="align-items: center; flex-shrink: 0;">
      <img style="height: 8%;" src="https://www.pngall.com/wp-content/uploads/5/Profile-PNG-Free-Image.png" id="fotoDePerfilIMG">
      <label>Foto de Perfil</label>
      <vaadin-horizontal-layout style="height: 5%;"></vaadin-horizontal-layout>
