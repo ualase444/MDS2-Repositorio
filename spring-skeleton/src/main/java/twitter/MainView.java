@@ -90,8 +90,8 @@ public class MainView extends VerticalLayout {
      */
     public MainView(@Autowired GreetService service) {
     	
-    	Encabezado_Usuario_Registrado lista = new Encabezado_Usuario_Registrado(new Encabezado_Admin_Registrado());
-        add(lista);
+    	Usuario_No_Registrado pantalla = new Usuario_No_Registrado(this);
+        add(pantalla);
     }
 
 }

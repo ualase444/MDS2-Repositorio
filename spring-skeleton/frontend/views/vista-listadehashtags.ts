@@ -23,7 +23,7 @@ export class VistaListadehashtags extends LitElement {
           border-bottom: 2px solid #ccc;
         }
       </style>
-<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%; align-items: stretch;" id="contenido"></vaadin-vertical-layout>
+<vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%;" id="contenido"></vaadin-vertical-layout>
 `;
   }
 
