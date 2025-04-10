@@ -14,7 +14,7 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 	public Lista_de_comentarios _listadecomentarios;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Encabezado _encabezado;
-
+	
 	public void Listadecomentarios() {
 		throw new UnsupportedOperationException();
 	}

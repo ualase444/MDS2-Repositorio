@@ -10,6 +10,10 @@ public class Recuperar_contrasena extends VistaRecuperarcontrasena{
 	public Iniciar_Sesion _iniciarSesion;
 	public Codigo_de_verificacion _codigodeverificacion;
 
+	public Recuperar_contrasena(Iniciar_Sesion iniciarSesion) {
+		this._iniciarSesion = iniciarSesion;
+	}
+	
 	public void Codigodeverificacion() {
 		throw new UnsupportedOperationException();
 	}

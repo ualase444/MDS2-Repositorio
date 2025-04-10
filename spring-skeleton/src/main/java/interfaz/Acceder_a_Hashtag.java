@@ -6,7 +6,7 @@ public class Acceder_a_Hashtag {
 	public Lista_de_Hashtags _listadeHashtags;
 	public Lista_de_tweets _listadetweets;
 	public Encabezado _encabezado;
-
+	
 	public void ListadeHashtags() {
 		throw new UnsupportedOperationException();
 	}

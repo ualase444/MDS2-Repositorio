@@ -1,6 +1,9 @@
 package interfaz;
 
 import vistas.VistaUsuarionoregistrado;
+
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 import twitter.MainView;
 //import basededatos.iUsuarioNoRegistrado;
 
@@ -15,17 +18,37 @@ public class Usuario_No_Registrado extends VistaUsuarionoregistrado{
 	MainView MainView;
 	public Usuario_No_Registrado(MainView MainView){
 		this.MainView = MainView;
+		EncabezadoUsuarioNoRegistrado();
+		ListadeHashtagsInicioUsuarioNoRegistrado();
+		ListadodeUsuarios();
+	}
+	
+	public Usuario_No_Registrado(){
+		EncabezadoUsuarioNoRegistrado();
+		ListadeHashtagsInicioUsuarioNoRegistrado();
+		ListadodeUsuarios();
 	}
 	
 	public void ListadeHashtagsInicioUsuarioNoRegistrado() {
-		throw new UnsupportedOperationException();
+		this._listadeHashtagsInicioUsuarioNoRegistrado = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado(this);
+		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado);
+		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado);
+		this._listadeHashtagsInicioUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(l1);
+		this._listadeHashtagsInicioUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(l2);
+		this.getListadoHashtagsContent().as(VerticalLayout.class).add(this._listadeHashtagsInicioUsuarioNoRegistrado);
 	}
 
 	public void ListadodeUsuarios() {
-		throw new UnsupportedOperationException();
+		this._listadodeUsuarios = new Listado_de_Usuarios(this);
+		Listado_de_Usuarios_item l1 = new Listado_de_Usuarios_item(this._listadodeUsuarios);
+		Listado_de_Usuarios_item l2 = new Listado_de_Usuarios_item(this._listadodeUsuarios);
+		this._listadodeUsuarios.getContenido().as(VerticalLayout.class).add(l1);
+		this._listadodeUsuarios.getContenido().as(VerticalLayout.class).add(l2);
+		this.getListadoUsuariosContent().as(VerticalLayout.class).add(this._listadodeUsuarios);
 	}
 
 	public void EncabezadoUsuarioNoRegistrado() {
-		throw new UnsupportedOperationException();
+		this._encabezadoUsuarioNoRegistrado = new Encabezado_Usuario_No_Registrado(this);
+		this.getEncabezadoContent().add(this._encabezadoUsuarioNoRegistrado);
 	}
 }

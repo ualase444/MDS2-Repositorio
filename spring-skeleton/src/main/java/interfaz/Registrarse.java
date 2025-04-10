@@ -21,6 +21,14 @@ public class Registrarse extends VistaRegistrarse{
 	public Encabezado_Usuario_No_Registrado _encabezadoUsuarioNoRegistrado;
 	public Codigo_de_verificacion_Registro _codigodeverificacionRegistro;
 
+	public Registrarse(Iniciar_Sesion iniciarSesion) {
+		this._iniciarSesion = iniciarSesion;
+	}
+	
+	public Registrarse(Encabezado_Usuario_No_Registrado encabezadoUsuarioNoRegistrado) {
+		this._encabezadoUsuarioNoRegistrado = encabezadoUsuarioNoRegistrado;
+	}
+	
 	public void CodigodeverificacionRegistro() {
 		throw new UnsupportedOperationException();
 	}
