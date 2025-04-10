@@ -1,5 +1,7 @@
 package interfaz;
 
+import twitter.MainView;
+import twitter.MainView.Pantalla;
 import vistas.VistaIniciarsesion;
 
 public class Iniciar_Sesion extends VistaIniciarsesion{
@@ -24,9 +26,43 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 	public Recuperar_contrasena _recuperarcontrasena;
 	public Registrarse _registrarse;
 	public Iniciar_Sesion_Google _iniciarSesionGoogle;
-
+	
+	public Iniciar_Sesion(Encabezado_Usuario_No_Registrado encabezadoUsuarioNoRegistrado) {
+		this._encabezadoUsuarioNoRegistrado = encabezadoUsuarioNoRegistrado;
+		inicializar();
+	}
+	
+	public Iniciar_Sesion(Lista_de_tweets_Usuario_No_Registrado_item listadetweetsUsuarioNoRegistrado) {
+		this._listadetweetsUsuarioNoRegistrado = listadetweetsUsuarioNoRegistrado;
+		inicializar();
+	}
+	
+	public Iniciar_Sesion(Ver_tweet_Usuario_No_Registrado vertweetUsuarioNoRegistrado) {
+		this._vertweetUsuarioNoRegistrado = vertweetUsuarioNoRegistrado;
+		inicializar();
+	}
+	
+	public Iniciar_Sesion(Lista_de_comentarios_Usuario_No_Registrado_item listadecomentariosUsuarioNoRegistrado) {
+		this._listadecomentariosUsuarioNoRegistrado = listadecomentariosUsuarioNoRegistrado;
+		inicializar();
+	}
+	
+	public Iniciar_Sesion(Ver_perfil_de_Usuario_Usuario_No_Registrado verperfildeUsuarioUsuarioNoRegistrado) {
+		this._verperfildeUsuarioUsuarioNoRegistrado = verperfildeUsuarioUsuarioNoRegistrado;
+		inicializar();
+	}
+	
+	private void inicializar() {
+		// En esta línea iría Codigo CheckBox Recordar contraseña
+		this.getContrasenaOlvidadaBT().addClickListener(event -> Recuperarcontrasena());
+		
+	}
+	
 	public void Recuperarcontrasena() {
-		throw new UnsupportedOperationException();
+		this._recuperarcontrasena = new Recuperar_contrasena(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._recuperarcontrasena);
 	}
 
 	public void ValidacionInicioSesion() {

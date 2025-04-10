@@ -23,6 +23,12 @@ public class Usuario_No_Registrado extends VistaUsuarionoregistrado{
 		ListadodeUsuarios();
 	}
 	
+	public Usuario_No_Registrado(){
+		EncabezadoUsuarioNoRegistrado();
+		ListadeHashtagsInicioUsuarioNoRegistrado();
+		ListadodeUsuarios();
+	}
+	
 	public void ListadeHashtagsInicioUsuarioNoRegistrado() {
 		this._listadeHashtagsInicioUsuarioNoRegistrado = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado(this);
 		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado);

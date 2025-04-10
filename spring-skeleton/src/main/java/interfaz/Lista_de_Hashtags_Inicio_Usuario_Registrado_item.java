@@ -11,10 +11,6 @@ public class Lista_de_Hashtags_Inicio_Usuario_Registrado_item extends VistaLista
 		this._listadeHashtagsInicioUsuarioRegistrado = listadeHashtagsInicioUsuarioRegistrado;
 	}
 	
-	public Lista_de_Hashtags_Inicio_Usuario_Registrado_item(Acceder_a_Hashtag_Usuario_Registrado accederaHashtagUsuarioRegistrado) {
-		this._accederaHashtagUsuarioRegistrado = accederaHashtagUsuarioRegistrado;
-	}
-	
 	public void AccederaHashtagUsuarioRegistrado() {
 		throw new UnsupportedOperationException();
 	}

@@ -2,6 +2,7 @@ package twitter;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -88,10 +89,24 @@ public class MainView extends VerticalLayout {
      *            The message service. Automatically injected Spring managed
      *            bean.
      */
+	
+	Usuario_No_Registrado user = new Usuario_No_Registrado(this);
+	public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
+	
+	public enum TipoUsuario{
+		NO_REGISTRADO,
+		REGISTRADO,
+		ADMIN
+	}
+	
+	public static class Pantalla{
+		public static VerticalLayout MainView;
+		public static Component Anterior;
+	}
+	
     public MainView(@Autowired GreetService service) {
-    	
-    	Usuario_No_Registrado pantalla = new Usuario_No_Registrado(this);
-        add(pantalla);
+        add(user);
+        Pantalla.MainView = this;
     }
 
 }

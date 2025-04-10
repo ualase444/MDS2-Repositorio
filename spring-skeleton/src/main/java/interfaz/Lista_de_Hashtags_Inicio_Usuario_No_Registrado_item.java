@@ -11,10 +11,6 @@ public class Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item extends VistaLi
 		this._listadeHashtagsInicioUsuarioNoRegistrado = listadeHashtagsInicioUsuarioNoRegistrado;
 	}
 	
-	public Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(Acceder_a_Hashtag_Usuario_No_Registrado accederaHashtagUsuarioNoRegistrado) {
-		this._accederaHashtagUsuarioNoRegistrado = accederaHashtagUsuarioNoRegistrado;
-	}
-	
 	public void AccederaHashtagUsuarioNoRegistrado() {
 		throw new UnsupportedOperationException();
 	}
