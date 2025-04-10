@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaRegistrarse;
 
 public class Registrarse extends VistaRegistrarse{
@@ -23,10 +24,20 @@ public class Registrarse extends VistaRegistrarse{
 
 	public Registrarse(Iniciar_Sesion iniciarSesion) {
 		this._iniciarSesion = iniciarSesion;
+		inicializar();
 	}
 	
 	public Registrarse(Encabezado_Usuario_No_Registrado encabezadoUsuarioNoRegistrado) {
 		this._encabezadoUsuarioNoRegistrado = encabezadoUsuarioNoRegistrado;
+		inicializar();
+	}
+	
+	private void inicializar() {
+		this.getCancelarBT().addClickListener(event -> {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(Pantalla.Anterior);
+		});
+		//En esta línea iría el código del BT Registrarse (ValidacionRegistro())
 	}
 	
 	public void CodigodeverificacionRegistro() {

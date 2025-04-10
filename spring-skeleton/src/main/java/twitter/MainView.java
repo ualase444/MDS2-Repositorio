@@ -91,7 +91,6 @@ public class MainView extends VerticalLayout {
      */
 	
 	Usuario_No_Registrado user = new Usuario_No_Registrado(this);
-	public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
 	
 	public enum TipoUsuario{
 		NO_REGISTRADO,
@@ -102,6 +101,7 @@ public class MainView extends VerticalLayout {
 	public static class Pantalla{
 		public static VerticalLayout MainView;
 		public static Component Anterior;
+		public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
 	}
 	
     public MainView(@Autowired GreetService service) {

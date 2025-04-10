@@ -1,11 +1,20 @@
 package interfaz;
 
-public class Acceder_a_Hashtag {
+import twitter.MainView.Pantalla;
+import vistas.VistaAccederahashtag;
+
+public class Acceder_a_Hashtag extends VistaAccederahashtag{
 //	private Label _nombreHashtag;
 //	private Label _listadoDeHashtags;
 	public Lista_de_Hashtags _listadeHashtags;
 	public Lista_de_tweets _listadetweets;
 	public Encabezado _encabezado;
+	
+	public Acceder_a_Hashtag() {
+		Encabezado();
+		Listadetweets();
+		ListadeHashtags();
+	}
 	
 	public void ListadeHashtags() {
 		throw new UnsupportedOperationException();
@@ -16,6 +25,7 @@ public class Acceder_a_Hashtag {
 	}
 
 	public void Encabezado() {
-		throw new UnsupportedOperationException();
+		this._encabezado = new Encabezado(this);
+		this.getEncabezadoContent().add(this._encabezado.redirigirEncabezado());
 	}
 }

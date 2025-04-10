@@ -53,9 +53,16 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 	}
 	
 	private void inicializar() {
-		// En esta línea iría Codigo CheckBox Recordar contraseña
+		//En esta línea iría código CheckBox Recordar contraseña
 		this.getContrasenaOlvidadaBT().addClickListener(event -> Recuperarcontrasena());
-		
+		//En esta línea iría el código del botón Acceder (ValidacionInicioSesion())
+		//En esta línea iría el código del botón IniciarSesionGoogle()
+		this.getRegistrateBT().addClickListener(event -> Registrarse());
+		this.getCancelarBT().addClickListener(event -> {
+        	Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+    		Pantalla.MainView.removeAll();
+    		Pantalla.MainView.add(new Usuario_No_Registrado());
+		});
 	}
 	
 	public void Recuperarcontrasena() {
@@ -70,7 +77,10 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 	}
 
 	public void Registrarse() {
-		throw new UnsupportedOperationException();
+		this._registrarse = new Registrarse(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._registrarse);
 	}
 
 	public void IniciarSesionGoogle() {
