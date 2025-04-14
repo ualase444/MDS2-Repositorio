@@ -1,7 +1,5 @@
 package interfaz;
 
-import com.vaadin.flow.component.Component;
-
 import twitter.MainView.Pantalla;
 import twitter.MainView.TipoUsuario;
 import vistas.VistaEncabezadoadminregistrado;
@@ -15,7 +13,7 @@ public class Encabezado_Admin_Registrado extends VistaEncabezadoadminregistrado{
 		this._encabezado = encabezado;
 	}
 	
-	public Component redirigirEncabezado() {
+	public Encabezado_comun redirigirEncabezado() {
 		if (Pantalla.tipoUsuario == TipoUsuario.REGISTRADO) {
 			return EncabezadoUsuarioRegistrado();
 		} else {
@@ -23,12 +21,12 @@ public class Encabezado_Admin_Registrado extends VistaEncabezadoadminregistrado{
 		}
 	}
 	
-	public Component EncabezadoAdministrador() {
+	public Encabezado_comun EncabezadoAdministrador() {
 		this._encabezadoAdministrador = new Encabezado_Administrador(this);
 		return this._encabezadoAdministrador;
 	}
 
-	public Component EncabezadoUsuarioRegistrado() {
+	public Encabezado_comun EncabezadoUsuarioRegistrado() {
 		this._encabezadoUsuarioRegistrado = new Encabezado_Usuario_Registrado(this);
 		return this._encabezadoUsuarioRegistrado;
 	}

@@ -25,6 +25,7 @@ public class Acceder_a_Hashtag extends VistaAccederahashtag{
 
 	public void Listadetweets() {
 		this._listadetweets = new Lista_de_tweets(this);
+		this.getListaTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets());
 	}
 
 	public void Encabezado() {
