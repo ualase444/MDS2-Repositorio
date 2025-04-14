@@ -22,11 +22,13 @@ export class VistaAccederahashtag extends LitElement {
   <vaadin-vertical-layout style="width: 50%;">
    <vaadin-vertical-layout style="align-self: center; width: 60%; margin-top: var(--lumo-space-xl); height: 90%;">
     <h2 style="align-self: center; margin-top: var(--lumo-space-m);"># Nombre Hashtag </h2>
+    <vaadin-vertical-layout id="listaTweetsContent" style="align-self: center;"></vaadin-vertical-layout>
    </vaadin-vertical-layout>
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%;">
-   <vaadin-vertical-layout theme="spacing" style="width: 60%; height: 90%; align-self: center; margin-top: var(--lumo-space-xl);">
+   <vaadin-vertical-layout theme="spacing-xs" style="width: 60%; height: 90%; align-self: center; margin-top: var(--lumo-space-xl);">
     <h2 style="align-self: center; margin-top: var(--lumo-space-m);">Listado de Hashtags</h2>
+    <vaadin-vertical-layout id="listaHashtagsContent" style="align-self: center;"></vaadin-vertical-layout>
    </vaadin-vertical-layout>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>

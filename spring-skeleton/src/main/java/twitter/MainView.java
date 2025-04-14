@@ -12,6 +12,7 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Route;
 
+import interfaz.Acceder_a_Hashtag_Usuario_No_Registrado;
 import interfaz.Administrador;
 import interfaz.Cambio_de_contrasena;
 import interfaz.Codigo_de_verificacion_Modificar_correo;
@@ -90,7 +91,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
 	
-	Usuario_No_Registrado user = new Usuario_No_Registrado(this);
+	Acceder_a_Hashtag_Usuario_No_Registrado user = new Acceder_a_Hashtag_Usuario_No_Registrado(null);
 	
 	public enum TipoUsuario{
 		NO_REGISTRADO,

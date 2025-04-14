@@ -59,9 +59,8 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 		//En esta línea iría el código del botón IniciarSesionGoogle()
 		this.getRegistrateBT().addClickListener(event -> Registrarse());
 		this.getCancelarBT().addClickListener(event -> {
-        	Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
-    		Pantalla.MainView.removeAll();
-    		Pantalla.MainView.add(new Usuario_No_Registrado());
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(Pantalla.Anterior);
 		});
 	}
 	
@@ -78,7 +77,6 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 
 	public void Registrarse() {
 		this._registrarse = new Registrarse(this);
-		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 		Pantalla.MainView.removeAll();
 		Pantalla.MainView.add(this._registrarse);
 	}

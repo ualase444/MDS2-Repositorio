@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 import twitter.MainView.Pantalla;
 import vistas.VistaAccederahashtag;
 
@@ -17,11 +19,12 @@ public class Acceder_a_Hashtag extends VistaAccederahashtag{
 	}
 	
 	public void ListadeHashtags() {
-		throw new UnsupportedOperationException();
+		this._listadeHashtags = new Lista_de_Hashtags(this);
+		this.getListaHashtagsContent().as(VerticalLayout.class).add(this._listadeHashtags);
 	}
 
 	public void Listadetweets() {
-		throw new UnsupportedOperationException();
+		this._listadetweets = new Lista_de_tweets(this);
 	}
 
 	public void Encabezado() {
