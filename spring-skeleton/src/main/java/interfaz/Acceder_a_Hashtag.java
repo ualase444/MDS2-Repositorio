@@ -2,7 +2,6 @@ package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
-import twitter.MainView.Pantalla;
 import vistas.VistaAccederahashtag;
 
 public class Acceder_a_Hashtag extends VistaAccederahashtag{
