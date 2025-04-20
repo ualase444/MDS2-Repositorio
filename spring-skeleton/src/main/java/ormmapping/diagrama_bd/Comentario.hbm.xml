@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Licensee: Ángel(University of Almeria)
+License Type: Academic
+-->
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="diagrama_bd.Comentario" table="Comentario" lazy="false">
+		<id name="id_comentario" column="Id_comentario" type="integer" unsaved-value="0">
+			<generator class="native">
+			</generator>
+		</id>
+		<set name="ORM_Recibe_me_gusta" table="Comentario_Usuario_Registrado" lazy="true" cascade="save-update,lock">
+			<key column="ComentarioId_comentario" not-null="true"/>
+			<many-to-many column="Usuario_RegistradoUsuario_AutentificadoId_usuario" class="diagrama_bd.Usuario_Registrado">
+			</many-to-many>
+		</set>
+		<many-to-one name="pertenece" cascade="lock" column="TweetId_tweet" class="diagrama_bd.Tweet" not-null="true" lazy="proxy" access="field">
+		</many-to-one>
+		<many-to-one name="documento" cascade="lock" column="DocumentoId_documento" class="diagrama_bd.Documento" not-null="false" lazy="proxy" access="field">
+		</many-to-one>
+		<property name="contenidoComentario" column="ContenidoComentario" type="string" length="255" not-null="false" lazy="false"/>
+		<property name="fechaPublicacion" column="FechaPublicacion" type="date" not-null="false" lazy="false"/>
+		<many-to-one name="publicado_por" cascade="lock" column="Usuario_RegistradoUsuario_AutentificadoId_usuario" class="diagrama_bd.Usuario_Registrado" not-null="true" lazy="proxy" access="field">
+		</many-to-one>
+	</class>
+</hibernate-mapping>

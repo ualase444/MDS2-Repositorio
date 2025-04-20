@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+Licensee: Ángel(University of Almeria)
+License Type: Academic
+-->
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+	<class name="diagrama_bd.Tweet" table="Tweet" lazy="false">
+		<id name="id_tweet" column="Id_tweet" type="integer" unsaved-value="0">
+			<generator class="native">
+			</generator>
+		</id>
+		<many-to-one name="publicado_por" cascade="lock" column="Usuario_RegistradoUsuario_AutentificadoId_usuario" class="diagrama_bd.Usuario_Registrado" not-null="true" lazy="proxy" access="field">
+		</many-to-one>
+		<many-to-one name="documento" cascade="lock" column="DocumentoId_documento" class="diagrama_bd.Documento" not-null="false" lazy="proxy" access="field">
+		</many-to-one>
+		<many-to-one name="tweet_retweeteado" cascade="lock" column="TweetId_tweet" class="diagrama_bd.Tweet" not-null="false" lazy="proxy" access="field">
+		</many-to-one>
+		<property name="contenidoTweet" column="ContenidoTweet" type="string" length="255" not-null="false" lazy="false"/>
+		<property name="fechaPublicacion" column="FechaPublicacion" type="date" not-null="false" lazy="false"/>
+		<set name="ORM_Tiene_hashtag" table="Hashtag_Tweet" lazy="true" cascade="save-update,lock" inverse="true">
+			<key column="TweetId_tweet" not-null="true"/>
+			<many-to-many column="HashtagId_hashtag" class="diagrama_bd.Hashtag">
+			</many-to-many>
+		</set>
+		<set name="ORM_Retweets_Cita" lazy="true" cascade="save-update,lock" inverse="true">
+			<key column="TweetId_tweet" not-null="false"/>
+			<one-to-many class="diagrama_bd.Tweet"/>
+		</set>
+		<set name="ORM_Tiene" lazy="true" cascade="save-update,lock" inverse="true">
+			<key column="TweetId_tweet" not-null="true"/>
+			<one-to-many class="diagrama_bd.Comentario"/>
+		</set>
+		<set name="ORM_Menciones" table="Tweet_Usuario_Registrado" lazy="true" cascade="save-update,lock">
+			<key column="TweetId_tweet" not-null="true"/>
+			<many-to-many column="Usuario_RegistradoUsuario_AutentificadoId_usuario" class="diagrama_bd.Usuario_Registrado">
+			</many-to-many>
+		</set>
+		<set name="ORM_Retweet_hecho_por" table="Tweet_Usuario_Registrado3" lazy="true" cascade="save-update,lock">
+			<key column="TweetId_tweet" not-null="true"/>
+			<many-to-many column="Usuario_RegistradoUsuario_AutentificadoId_usuario" class="diagrama_bd.Usuario_Registrado">
+			</many-to-many>
+		</set>
+		<set name="ORM_Recibe_me_gusta" table="Tweet_Usuario_Registrado2" lazy="true" cascade="save-update,lock">
+			<key column="TweetId_tweet" not-null="true"/>
+			<many-to-many column="Usuario_RegistradoUsuario_AutentificadoId_usuario" class="diagrama_bd.Usuario_Registrado">
+			</many-to-many>
+		</set>
+	</class>
+</hibernate-mapping>
