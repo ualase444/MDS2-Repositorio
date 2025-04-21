@@ -18,18 +18,18 @@ export class VistaRetweetcomun extends LitElement {
   render() {
     return html`
 <vaadin-vertical-layout style="width: 100%; height: 100%; position:absolute;">
- <vaadin-horizontal-layout theme="spacing" style="width: 25%; justify-content: center;">
+ <vaadin-horizontal-layout theme="spacing-s" style="width: 100%; justify-content: center;">
   <label style="align-self: center; margin-left: var(--lumo-space-m);">¿Como desea hacer retweet?</label>
   <vaadin-button theme="icon" aria-label="Add new" id="cancelarBT" style="margin-left: var(--lumo-space-m); align-self: center;" tabindex="0">
    <iron-icon src="https://icons.getbootstrap.com/assets/icons/x-lg.svg"></iron-icon>
   </vaadin-button>
  </vaadin-horizontal-layout>
- <vaadin-horizontal-layout theme="spacing" style="width: 25%; margin-top: var(--lumo-space-m); justify-content: center;">
-  <vaadin-button id="simpleBT" style="margin-right: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; width: 30%;" tabindex="0">
-   Simple
+ <vaadin-horizontal-layout theme="spacing" style="width: 100%; margin-top: var(--lumo-space-m); justify-content: center;">
+  <vaadin-button id="simpleBT" style="margin-right: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+    Simple 
   </vaadin-button>
-  <vaadin-button id="citaBT" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; width: 30%;" tabindex="0">
-   Cita
+  <vaadin-button id="citaBT" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+    Cita 
   </vaadin-button>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>

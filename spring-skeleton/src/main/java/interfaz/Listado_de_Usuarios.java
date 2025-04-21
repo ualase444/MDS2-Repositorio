@@ -2,6 +2,8 @@ package interfaz;
 
 import java.util.Vector;
 
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 import vistas.VistaListadodeusuarios;
 
 public class Listado_de_Usuarios extends VistaListadodeusuarios{
@@ -13,18 +15,29 @@ public class Listado_de_Usuarios extends VistaListadodeusuarios{
 	
 	public Listado_de_Usuarios(Usuario_No_Registrado usuarioNoRegistrado) {
 		this._usuarioNoRegistrado = usuarioNoRegistrado;
+		inicializar();
 	}
 	
 	public Listado_de_Usuarios(Ver_perfil_de_Usuario_que_me_ha_Bloqueado verperfildeUsuarioquemehaBloqueado) {
 		this._verperfildeUsuarioquemehaBloqueado = verperfildeUsuarioquemehaBloqueado;
+		inicializar();
 	}
 	
 	public Listado_de_Usuarios(Ver_perfil_de_Usuario_NR_RE_comun verperfildeUsuarioNRREcomun) {
 		this._verperfildeUsuarioNRREcomun = verperfildeUsuarioNRREcomun;
+		inicializar();
 	}
 	
 	public Listado_de_Usuarios(Lista_HG_US listaHGUS) {
 		this._listaHGUS = listaHGUS;
+		inicializar();
+	}
+	
+	private void inicializar() {
+		Listado_de_Usuarios_item l1 = new Listado_de_Usuarios_item(this);
+		Listado_de_Usuarios_item l2 = new Listado_de_Usuarios_item(this);
+		this.getContenido().as(VerticalLayout.class).add(l1);
+		this.getContenido().as(VerticalLayout.class).add(l2);
 	}
 	
 }

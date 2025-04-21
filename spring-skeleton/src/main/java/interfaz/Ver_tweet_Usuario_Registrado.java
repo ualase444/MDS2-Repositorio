@@ -32,9 +32,11 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 
 	public void RetweetVertweet() {
 		Dialog dialog = new Dialog();
-	    dialog.add(new Retweet_Ver_tweet(this)); // Agrega la vista del pop-up
+	    dialog.add(new Retweet_Ver_tweet(this, dialog)); // Agrega la vista del pop-up
 	    dialog.setWidth("400px"); // Configura el ancho del pop-up
-	    dialog.setHeight("300px"); // Configura la altura del pop-up
+	    dialog.setHeight("150px"); // Configura la altura del pop-up
+	    dialog.setCloseOnOutsideClick(false); // Desactiva el cierre al hacer clic fuera del pop-up
+	    
 	    dialog.open(); // Abre el pop-up
 	}
 

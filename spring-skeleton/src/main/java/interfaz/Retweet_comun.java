@@ -1,5 +1,8 @@
 package interfaz;
 
+import com.vaadin.flow.component.dialog.Dialog;
+
+import twitter.MainView.Pantalla;
 import vistas.VistaRetweetcomun;
 
 public class Retweet_comun extends VistaRetweetcomun{
@@ -8,8 +11,15 @@ public class Retweet_comun extends VistaRetweetcomun{
 //	private Button _cancelar;
 	public Retweet_Cita _retweetCita;
 
-	public Retweet_comun() {
-		
+	public Retweet_comun(Dialog popUp) {
+		this.getCancelarBT().addClickListener(event -> {
+			popUp.close();
+		});
+		this.getSimpleBT().addClickListener(event -> Simple());
+		this.getCitaBT().addClickListener(event -> {
+			popUp.close();
+			RetweetCita();
+		});
 	}
 	
 	public void Simple() {
@@ -17,6 +27,9 @@ public class Retweet_comun extends VistaRetweetcomun{
 	}
 
 	public void RetweetCita() {
-		throw new UnsupportedOperationException();
+		this._retweetCita = new Retweet_Cita(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._retweetCita);
 	}
 }

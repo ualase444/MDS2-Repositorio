@@ -1,5 +1,8 @@
 package interfaz;
 
+import twitter.MainView;
+import twitter.MainView.Pantalla;
+
 public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_comun {
 //	private Button _perfilB;
 //	private Button _inicio;
@@ -12,25 +15,36 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 	public Encabezado_Usuario_Registrado(Usuario_Registrado usuarioRegistrado) {
 		super();
 		this._usuarioRegistrado = usuarioRegistrado;
-		eliminarElementosAdmin();
+		inicializar();
 	}
 	
 	public Encabezado_Usuario_Registrado(Encabezado_Admin_Registrado encabezadoAdminRegistrado) {
 		super();
 		this._encabezadoAdminRegistrado = encabezadoAdminRegistrado;
-		eliminarElementosAdmin();
+		inicializar();
 	}
 	
 	public Encabezado_Usuario_Registrado(Publicar_un_tweet publicaruntweet) {
 		super();
 		this._publicaruntweet = publicaruntweet;
-		eliminarElementosAdmin();
+		inicializar();
 	}
 	
 	public Encabezado_Usuario_Registrado(Retweet_Cita retweetCita) {
 		super();
 		this._retweetCita = retweetCita;
+		inicializar();
+	}
+	
+	private void inicializar() {
 		eliminarElementosAdmin();
+		this.getInicioUR_BT().addClickListener(event -> {
+			this._usuarioRegistrado = new Usuario_Registrado((MainView) Pantalla.MainView);
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(this._usuarioRegistrado);
+		});
+		this.getVerMiPerfil_BT().addClickListener(event -> Vermiperfil());
 	}
 	
 	private void eliminarElementosAdmin() {
