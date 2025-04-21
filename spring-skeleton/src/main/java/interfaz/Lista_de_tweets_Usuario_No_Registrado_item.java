@@ -1,5 +1,7 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
+
 public class Lista_de_tweets_Usuario_No_Registrado_item extends Lista_de_tweets_comun_item {
 
 	//	private Button _megustaB;
@@ -14,9 +16,15 @@ public class Lista_de_tweets_Usuario_No_Registrado_item extends Lista_de_tweets_
 		this.getRetweet_UR_BT().setVisible(false);
 		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getMeGusta_UR_BT().setVisible(false);
+		
+		this.getRetweet_UNR_BT().addClickListener(event -> IniciarSesion());
+		this.getMeGusta_UNR_BT().addClickListener(event -> IniciarSesion());
 	}
 	
 	public void IniciarSesion() {
-		throw new UnsupportedOperationException();
+		this._iniciarSesion = new Iniciar_Sesion(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._iniciarSesion);
 	}
 }

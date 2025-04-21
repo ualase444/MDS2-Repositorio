@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.dialog.Dialog;
+
 public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 //	private Button _megustaB;
 //	private Button _retweetB;
@@ -18,6 +20,10 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 		this.getMeGustaUserNoRegistradoBT().setVisible(false);
 		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
+		
+		this.getRetweetUserRegistradoBT().addClickListener(event -> RetweetVertweet());
+		this.getMeGustaUserRegistradoBT().addClickListener(event -> MegustaVertweet());
+		this.getPublicarComentarioUR().addClickListener(event -> Publicarcomentario());
 	}
 	
 	public void MegustaVertweet() {
@@ -25,7 +31,11 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	}
 
 	public void RetweetVertweet() {
-		throw new UnsupportedOperationException();
+		Dialog dialog = new Dialog();
+	    dialog.add(new Retweet_Ver_tweet(this)); // Agrega la vista del pop-up
+	    dialog.setWidth("400px"); // Configura el ancho del pop-up
+	    dialog.setHeight("300px"); // Configura la altura del pop-up
+	    dialog.open(); // Abre el pop-up
 	}
 
 	public void Publicarcomentario() {

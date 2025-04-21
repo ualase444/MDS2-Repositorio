@@ -24,6 +24,7 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 		
 		this.getRetweetUserNoRegistradoBT().addClickListener(event -> IniciarSesion());
 		this.getMeGustaUserNoRegistradoBT().addClickListener(event -> IniciarSesion());
+		this.getPublicarComentarioUNR().addClickListener(event -> IniciarSesion());
 	}
 	
 	public void IniciarSesion() {
