@@ -1,7 +1,9 @@
 import { LitElement, html, css, customElement } from 'lit-element';
-import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/button/src/vaadin-button.js';
+import '@vaadin/combo-box/src/vaadin-combo-box-dropdown.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-verperfildeusuariocomun')
 export class VistaVerperfildeusuariocomun extends LitElement {
@@ -11,6 +13,33 @@ export class VistaVerperfildeusuariocomun extends LitElement {
           display: block;
           height: 100%;
       }
+    .perfil-container {
+        position: relative;
+        width: 100%;
+      }
+
+      .fondo-perfil {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+      }
+
+      .foto-perfil {
+        position: absolute;
+        bottom: -40px;
+        left: 30px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px solid white;
+        object-fit: cover;
+      }
+
+      .espacio-foto {
+        height: 60px; /* espacio reservado para que la imagen no se traslape con el contenido */
+      }
+    `;
+  }
       `;
   }
 
@@ -18,8 +47,50 @@ export class VistaVerperfildeusuariocomun extends LitElement {
     return html`
 <vaadin-vertical-layout style="width: 100%; height: 100%; position: absolute;">
  <vaadin-horizontal-layout theme="" id="encabezadoContent" style="width: 100%; height: 15%;"></vaadin-horizontal-layout>
- <vaadin-horizontal-layout style="width: 100%; height: 100%;">
-  <vaadin-vertical-layout style="width: 50%;"></vaadin-vertical-layout>
+ <vaadin-horizontal-layout style="width: 100%; height: 100%; align-self: center; flex-grow: 0;">
+  <vaadin-vertical-layout style="width: 50%; padding: 50px; flex-grow: 1; flex-shrink: 0;">
+   <div class="perfil-container" id="CabeceraPerfilContent">
+    <img class="fondo-perfil" src="https://img.freepik.com/foto-gratis/fondo-pantalla-patron-fondo-abstracto-grunge-negro-foto-gratis_1340-33848.jpg" id="ImagenDeFondo">
+    <img class="foto-perfil" src="https://up.yimg.com/ib/th?id=OIP.JS5CWOggI4QwXvKO_iqLQAHaHa&amp;pid=Api&amp;rs=1&amp;c=1&amp;qlt=95&amp;w=117&amp;h=117" id="FotoDePerfil">
+   </div>
+   <vaadin-horizontal-layout style="width: 100%; height: 6%; margin-top: var(--lumo-space-l);">
+    <label id="nick" style="align-self: center;">NICK</label>
+    <vaadin-vertical-layout style="width: 50%;"></vaadin-vertical-layout>
+    <vaadin-button id="SeguirUsuarioButton" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+     Seguir Usuario
+    </vaadin-button>
+    <vaadin-combo-box-dropdown></vaadin-combo-box-dropdown>
+   </vaadin-horizontal-layout>
+   <label style="width: 50%; height: 10%; margin-top: var(--lumo-space-xs);">Descripción</label>
+   <label style="margin-top: var(--lumo-space-s);">Fecha de Registro</label>
+   <vaadin-horizontal-layout style="width: 100%; height: 5%; margin-top: var(--lumo-space-s);">
+    <label>Seguidores</label>
+    <label style="margin-left: var(--lumo-space-m);">numSeguidores</label>
+    <label style="margin-left: var(--lumo-space-m);">Seguidos</label>
+    <label style="margin-left: var(--lumo-space-m);">numSeguidos</label>
+   </vaadin-horizontal-layout>
+   <vaadin-horizontal-layout style="width: 100%; justify-content: center; margin-top: var(--lumo-space-m);">
+    <vaadin-button style="margin-right: var(--lumo-space-xl); width: 25%; background-color: #f0f0f0;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        padding: 8px 20px;
+        font-weight: bold;
+        color: #333;" tabindex="0">
+     Tweets
+    </vaadin-button>
+    <vaadin-button style="margin-left: var(--lumo-space-xl); width: 25%; background-color: #f0f0f0;
+        border: 1px solid #aaa;
+        border-radius: 6px;
+        box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        padding: 8px 20px;
+        font-weight: bold;
+        color: #333;" tabindex="0">
+     Me gusta
+    </vaadin-button>
+   </vaadin-horizontal-layout>
+   <vaadin-vertical-layout style="width: 100%; height: 100%;"></vaadin-vertical-layout>
+  </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%;"></vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
