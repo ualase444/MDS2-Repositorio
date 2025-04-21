@@ -8,6 +8,7 @@ import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.textfield.TextArea;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.dom.Element;
 
 @Tag("vista-retweetcita")
 @JsModule("./views/vista-retweetcita.ts")
@@ -19,10 +20,14 @@ public class VistaRetweetcita extends LitTemplate {
 	private Image fotoPerfil_IMG;
 	@Id("textoTweet_TA")
 	private TextArea textoTweet_TA;
-	@Id("publicarBT")
-	private Button publicarBT;
 	@Id("URLImagenVideo_TA")
 	private TextArea uRLImagenVideo_TA;
+	@Id("tweetRetweeteadoContent")
+	private Element tweetRetweeteadoContent;
+	@Id("publicarBT")
+	private Button publicarBT;
+	@Id("cancelarBT")
+	private Button cancelarBT;
 
 	public VistaRetweetcita() {
         // You can initialise any data required for the connected UI components here.
@@ -66,6 +71,22 @@ public class VistaRetweetcita extends LitTemplate {
 
 	public void setuRLImagenVideo_TA(TextArea uRLImagenVideo_TA) {
 		this.uRLImagenVideo_TA = uRLImagenVideo_TA;
+	}
+
+	public Element getTweetRetweeteadoContent() {
+		return tweetRetweeteadoContent;
+	}
+
+	public void setTweetRetweeteadoContent(Element tweetRetweeteadoContent) {
+		this.tweetRetweeteadoContent = tweetRetweeteadoContent;
+	}
+
+	public Button getCancelarBT() {
+		return cancelarBT;
+	}
+
+	public void setCancelarBT(Button cancelarBT) {
+		this.cancelarBT = cancelarBT;
 	}
 
 }

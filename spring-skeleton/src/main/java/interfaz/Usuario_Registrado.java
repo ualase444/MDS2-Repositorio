@@ -1,8 +1,12 @@
 package interfaz;
 
 import vistas.VistaUsuarioregistrado;
+
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 import twitter.MainView;
 //import basededatos.iUsuarioRegistrado;
+import twitter.MainView.Pantalla;
 
 public class Usuario_Registrado extends VistaUsuarioregistrado{
 //	private Button _listadoDeUsuarios;
@@ -19,29 +23,42 @@ public class Usuario_Registrado extends VistaUsuarioregistrado{
 	MainView MainView;
 	public Usuario_Registrado(MainView MainView){
 		this.MainView = MainView;
+		EncabezadoUsuarioRegistrado();
+		ListaHGUS();
+		this.getListadoDeHashtagsBT().addClickListener(event -> ListadodeHashtag());
+		this.getListadoDeUsuariosBT().addClickListener(event -> Listadodeusuarios());
+		this.getPublicarTweetBT().addClickListener(event -> Publicaruntweet());
 	}
 	
 	public void MuraldetweetsprincipalUsuarioRegistrado() {
-		throw new UnsupportedOperationException();
+		this._muraldetweetsprincipalUsuarioRegistrado = new Mural_de_tweets_principal_Usuario_Registrado(null, this);
+		this.getMuralTweetsContent().as(VerticalLayout.class).add(this._muraldetweetsprincipalUsuarioRegistrado);
 	}
 
 	public void ListaHGUS() {
-		throw new UnsupportedOperationException();
+		this._listaHGUS = new Lista_HG_US(this);
+		this.getListadoHG_US_Content().as(VerticalLayout.class).add(this._listaHGUS.redirigirLista(0));
 	}
 
 	public void ListadodeHashtag() {
-		throw new UnsupportedOperationException();
+		this.getListadoHG_US_Content().removeAllChildren();
+		this.getListadoHG_US_Content().as(VerticalLayout.class).add(this._listaHGUS.redirigirLista(0));
 	}
 
 	public void Listadodeusuarios() {
-		throw new UnsupportedOperationException();
+		this.getListadoHG_US_Content().removeAllChildren();
+		this.getListadoHG_US_Content().as(VerticalLayout.class).add(this._listaHGUS.redirigirLista(1));
 	}
 
 	public void EncabezadoUsuarioRegistrado() {
-		throw new UnsupportedOperationException();
+		this._encabezadoUsuarioRegistrado = new Encabezado_Usuario_Registrado(this);
+		this.getEncabezadoContent().add(this._encabezadoUsuarioRegistrado);
 	}
 
 	public void Publicaruntweet() {
-		throw new UnsupportedOperationException();
+		this._publicaruntweet = new Publicar_un_tweet(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._publicaruntweet);
 	}
 }

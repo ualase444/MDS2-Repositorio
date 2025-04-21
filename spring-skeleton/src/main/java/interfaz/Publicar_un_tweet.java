@@ -14,10 +14,16 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 
 	public Publicar_un_tweet(Usuario_Registrado usuarioRegistrado) {
 		this._usuarioRegistrado = usuarioRegistrado;
+		inicializar();
 	}
 	
 	public Publicar_un_tweet(Ver_mi_perfil vermiperfil) {
 		this._vermiperfil = vermiperfil;
+		inicializar();
+	}
+	
+	private void inicializar() {
+		EncabezadoUsuarioRegistrado();
 	}
 	
 	public void Publicartweet() {
@@ -25,6 +31,7 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 	}
 
 	public void EncabezadoUsuarioRegistrado() {
-		throw new UnsupportedOperationException();
+		this._encabezadoUsuarioRegistrado = new Encabezado_Usuario_Registrado(this);
+		this.getEncabezadoContent().add(this._encabezadoUsuarioRegistrado);
 	}
 }

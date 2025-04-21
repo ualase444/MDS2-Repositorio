@@ -1,8 +1,8 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/text-area/src/vaadin-text-area.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 
 @customElement('vista-retweetcita')
 export class VistaRetweetcita extends LitElement {
@@ -31,14 +31,18 @@ export class VistaRetweetcita extends LitElement {
    </vaadin-vertical-layout>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; justify-content: center;">
-   <vaadin-vertical-layout style="width: 30%;"></vaadin-vertical-layout>
+   <vaadin-vertical-layout style="width: 30%;" id="tweetRetweeteadoContent"></vaadin-vertical-layout>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%;">
    <vaadin-horizontal-layout style="width: 43%; height: 100%;"></vaadin-horizontal-layout>
    <vaadin-text-area placeholder="URL de Imagen o Vídeo" id="URLImagenVideo_TA" style="width: 20%; height: 80%;"></vaadin-text-area>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; margin-top: var(--lumo-space-xl);">
-   <vaadin-horizontal-layout style="width: 57%;"></vaadin-horizontal-layout>
+   <vaadin-horizontal-layout style="width: 35%;"></vaadin-horizontal-layout>
+   <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0" id="cancelarBT">
+    Cancelar
+   </vaadin-button>
+   <vaadin-horizontal-layout style="width: 15%;"></vaadin-horizontal-layout>
    <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0" id="publicarBT">
      Publicar 
    </vaadin-button>

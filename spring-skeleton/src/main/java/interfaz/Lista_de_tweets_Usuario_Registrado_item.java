@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.dialog.Dialog;
+
 public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_comun_item {
 
 	//	private Button _darMegusta;
@@ -13,6 +15,9 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 		this.getImagenRetweetAdminIMG().setVisible(false);
 		this.getMeGusta_UNR_BT().setVisible(false);
 		this.getMeGustaImagenAdminIMG().setVisible(false);
+		
+		this.getMeGusta_UR_BT().addClickListener(event -> Megusta());
+		this.getRetweet_UR_BT().addClickListener(event -> RetweetListadetweets());
 	}
 	
 	public void Megusta() {
@@ -20,6 +25,12 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 	}
 
 	public void RetweetListadetweets() {
-		throw new UnsupportedOperationException();
+		Dialog dialog = new Dialog();
+	    dialog.add(new Retweet_Lista_de_tweets(this, dialog)); // Agrega la vista del pop-up
+	    dialog.setWidth("400px"); // Configura el ancho del pop-up
+	    dialog.setHeight("150px"); // Configura la altura del pop-up
+	    dialog.setCloseOnOutsideClick(false); // Desactiva el cierre al hacer clic fuera del pop-up
+	    
+	    dialog.open(); // Abre el pop-up
 	}
 }

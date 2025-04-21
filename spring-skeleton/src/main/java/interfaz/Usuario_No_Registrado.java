@@ -40,10 +40,6 @@ public class Usuario_No_Registrado extends VistaUsuarionoregistrado{
 
 	public void ListadodeUsuarios() {
 		this._listadodeUsuarios = new Listado_de_Usuarios(this);
-		Listado_de_Usuarios_item l1 = new Listado_de_Usuarios_item(this._listadodeUsuarios);
-		Listado_de_Usuarios_item l2 = new Listado_de_Usuarios_item(this._listadodeUsuarios);
-		this._listadodeUsuarios.getContenido().as(VerticalLayout.class).add(l1);
-		this._listadodeUsuarios.getContenido().as(VerticalLayout.class).add(l2);
 		this.getListadoUsuariosContent().as(VerticalLayout.class).add(this._listadodeUsuarios);
 	}
 
