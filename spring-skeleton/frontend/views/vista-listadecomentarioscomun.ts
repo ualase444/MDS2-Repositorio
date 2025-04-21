@@ -24,7 +24,7 @@ export class VistaListadecomentarioscomun extends LitElement {
           border-bottom: 2px solid #ccc;
         }
       </style>
-<vaadin-vertical-layout style="position: absolute; width: 100%; align-items: stretch; flex-grow: 0; flex-shrink: 1; align-self: stretch; height: 100%;" id="contenido"></vaadin-vertical-layout>
+<vaadin-vertical-layout style="position: absolute; width: 100%; flex-grow: 0; flex-shrink: 1; align-self: stretch; height: 100%;" id="contenido"></vaadin-vertical-layout>
 `;
   }
 

@@ -1,6 +1,10 @@
 package interfaz;
 
-public class Encabezado {
+import twitter.MainView.Pantalla;
+import twitter.MainView.TipoUsuario;
+import vistas.VistaEncabezado;
+
+public class Encabezado extends VistaEncabezado{
 	public Acceder_a_Hashtag _accederaHashtag;
 	public Ver_tweet_comun _vertweetcomun;
 	public Ver_perfil_de_Usuario_comun _verperfildeUsuariocomun;
@@ -19,11 +23,21 @@ public class Encabezado {
 		this._verperfildeUsuariocomun = verperfildeUsuariocomun;
 	}
 	
-	public void EncabezadoUsuarioNoRegistrado() {
-		throw new UnsupportedOperationException();
+	public Encabezado_comun redirigirEncabezado() {
+		if (Pantalla.tipoUsuario == TipoUsuario.NO_REGISTRADO) {
+			return EncabezadoUsuarioNoRegistrado();
+		} else {
+			return EncabezadoAdminRegistrado();
+		}
+	}
+	
+	public Encabezado_comun EncabezadoUsuarioNoRegistrado() {
+		this._encabezadoUsuarioNoRegistrado = new Encabezado_Usuario_No_Registrado(this);
+		return this._encabezadoUsuarioNoRegistrado;
 	}
 
-	public void EncabezadoAdminRegistrado() {
-		throw new UnsupportedOperationException();
+	public Encabezado_comun EncabezadoAdminRegistrado() {
+		this._encabezadoAdminRegistrado = new Encabezado_Admin_Registrado(this);
+		return this._encabezadoAdminRegistrado.redirigirEncabezado();
 	}
 }

@@ -1,5 +1,8 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
+import twitter.MainView.TipoUsuario;
+
 public class Lista_de_tweets {
 	public Acceder_a_Hashtag _accederaHashtag;
 	public Ver_perfil_de_Usuario_NR_RE_Admin_comun _verperfildeUsuarioNRREAdmincomun;
@@ -15,15 +18,27 @@ public class Lista_de_tweets {
 		this._verperfildeUsuarioNRREAdmincomun = verperfildeUsuarioNRREAdmincomun;
 	}
 	
-	public void ListadetweetsUsuarioNoRegistrado() {
-		throw new UnsupportedOperationException();
+	public Lista_de_tweets_comun redirigir_Lista_Tweets() {
+		if(Pantalla.tipoUsuario == TipoUsuario.REGISTRADO) {
+			return ListadetweetsUsuarioRegistrado();
+		} else if(Pantalla.tipoUsuario == TipoUsuario.ADMIN) {
+			return ListadetweetsAdministrador();
+		} else
+			return ListadetweetsUsuarioNoRegistrado();
+	}
+	
+	public Lista_de_tweets_comun ListadetweetsUsuarioNoRegistrado() {
+		this._listadetweetsUsuarioNoRegistrado = new Lista_de_tweets_Usuario_No_Registrado(this);
+		return this._listadetweetsUsuarioNoRegistrado;
 	}
 
-	public void ListadetweetsUsuarioRegistrado() {
-		throw new UnsupportedOperationException();
+	public Lista_de_tweets_comun ListadetweetsUsuarioRegistrado() {
+		this._listadetweetsUsuarioRegistrado = new Lista_de_tweets_Usuario_Registrado(this);
+		return this._listadetweetsUsuarioRegistrado;
 	}
 
-	public void ListadetweetsAdministrador() {
-		throw new UnsupportedOperationException();
+	public Lista_de_tweets_comun ListadetweetsAdministrador() {
+		this._listadetweetsAdministrador = new Lista_de_tweets_Administrador(this);
+		return this._listadetweetsAdministrador;
 	}
 }

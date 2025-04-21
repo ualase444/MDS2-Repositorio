@@ -9,6 +9,7 @@ import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.textfield.TextField;
+import com.vaadin.flow.dom.Element;
 
 @Tag("vista-vertweetcomun")
 @JsModule("./views/vista-vertweetcomun.ts")
@@ -54,6 +55,8 @@ public class VistaVertweetcomun extends LitTemplate {
 	private Button publicarComentarioUR;
 	@Id("publicarComentarioUNR")
 	private Button publicarComentarioUNR;
+	@Id("comentariosContent")
+	private Element comentariosContent;
 
 	public VistaVertweetcomun() {
         // You can initialise any data required for the connected UI components here.
@@ -217,6 +220,14 @@ public class VistaVertweetcomun extends LitTemplate {
 
 	public void setPublicarComentarioUNR(Button publicarComentarioUNR) {
 		this.publicarComentarioUNR = publicarComentarioUNR;
+	}
+
+	public Element getComentariosContent() {
+		return comentariosContent;
+	}
+
+	public void setComentariosContent(Element comentariosContent) {
+		this.comentariosContent = comentariosContent;
 	}
 	
 }

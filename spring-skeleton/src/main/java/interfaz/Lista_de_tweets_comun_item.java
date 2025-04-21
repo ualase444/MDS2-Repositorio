@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaListadetweetscomun_item;
 
 public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
@@ -17,10 +18,14 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 
 	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun) {
 		this._listadetweetscomun = listadetweetscomun;
+		this.getComentariosBT().addClickListener(event -> Vertweet());
 	}
 	
 	public void Vertweet() {
-		throw new UnsupportedOperationException();
+		this._vertweet = new Ver_tweet(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._vertweet.redirigir_Ver_Tweet());
 	}
 
 	public void VerperfildeUsuario() {

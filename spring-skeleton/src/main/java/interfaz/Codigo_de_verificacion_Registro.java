@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaCodigodeverificacionregistro;
 
 public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionregistro{
@@ -13,6 +14,16 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 	public Registrarse _registrarse;
 	public Correo _correo;
 
+	public Codigo_de_verificacion_Registro(Registrarse registrarse) {
+		this._registrarse = registrarse;
+		//Aquí iría el código del botón Reenviar código
+		this.getCancelarBT().addClickListener(event -> {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(Pantalla.Anterior);
+		});
+		//Aquí iría el código del BT Siguiente (ValidacionverificacionRegistro())
+	}
+	
 	public void ValidacionverificacionRegistro() {
 		throw new UnsupportedOperationException();
 	}
