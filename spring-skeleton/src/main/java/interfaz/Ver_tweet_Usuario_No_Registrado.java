@@ -1,5 +1,7 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
+
 public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 //	private Button _anadirComentario;
 //	private Button _publicarComentario;
@@ -11,6 +13,7 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 	public Iniciar_Sesion _iniciarSesion;
 
 	public Ver_tweet_Usuario_No_Registrado(Ver_tweet vertweet) {
+		super();
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);
 		this.getRetweetUserRegistradoBT().setVisible(false);
@@ -18,9 +21,15 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 		this.getMeGustaUserRegistradoBT().setVisible(false);
 		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUR().setVisible(false);
+		
+		this.getRetweetUserNoRegistradoBT().addClickListener(event -> IniciarSesion());
+		this.getMeGustaUserNoRegistradoBT().addClickListener(event -> IniciarSesion());
 	}
 	
 	public void IniciarSesion() {
-		throw new UnsupportedOperationException();
+		this._iniciarSesion = new Iniciar_Sesion(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._iniciarSesion);
 	}
 }

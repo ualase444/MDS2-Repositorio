@@ -2,12 +2,24 @@ package interfaz;
 
 import java.util.Vector;
 
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 public class Lista_de_comentarios_Usuario_Registrado extends Lista_de_comentarios_comun {
 	public Lista_de_comentarios _listadecomentarios;
 	public Vector<Lista_de_comentarios_Usuario_Registrado_item> _item = new Vector<Lista_de_comentarios_Usuario_Registrado_item>();
 	
 	public Lista_de_comentarios_Usuario_Registrado(Lista_de_comentarios listadecomentarios) {
 		this._listadecomentarios = listadecomentarios;
+		
+		Lista_de_comentarios_Usuario_Registrado_item l1 = new Lista_de_comentarios_Usuario_Registrado_item(this);
+		Lista_de_comentarios_Usuario_Registrado_item l2 = new Lista_de_comentarios_Usuario_Registrado_item(this);
+		Lista_de_comentarios_Usuario_Registrado_item l3 = new Lista_de_comentarios_Usuario_Registrado_item(this);
+		Lista_de_comentarios_Usuario_Registrado_item l4 = new Lista_de_comentarios_Usuario_Registrado_item(this);
+		
+		this.getContenido().as(VerticalLayout.class).add(l1);
+		this.getContenido().as(VerticalLayout.class).add(l2);
+		this.getContenido().as(VerticalLayout.class).add(l3);
+		this.getContenido().as(VerticalLayout.class).add(l4);
 	}
 	
 }

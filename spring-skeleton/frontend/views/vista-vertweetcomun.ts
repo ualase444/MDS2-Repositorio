@@ -77,7 +77,7 @@ export class VistaVertweetcomun extends LitElement {
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%; align-items: center;">
    <h3 style="align-self: center; margin-top: var(--lumo-space-xl);">Sección de comentarios</h3>
-   <vaadin-vertical-layout style="width: 70%; height: 100%;"></vaadin-vertical-layout>
+   <vaadin-vertical-layout style="width: 70%; height: 100%; align-items: center;" id="comentariosContent"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>

@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 import vistas.VistaVertweetcomun;
 
 public class Ver_tweet_comun extends VistaVertweetcomun{
@@ -15,8 +17,14 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Encabezado _encabezado;
 	
+	public Ver_tweet_comun() {
+		Encabezado();
+		Listadecomentarios();
+	}
+	
 	public void Listadecomentarios() {
-		throw new UnsupportedOperationException();
+		this._listadecomentarios = new Lista_de_comentarios(this);
+		this.getComentariosContent().as(VerticalLayout.class).add(this._listadecomentarios.redirigir_Lista_Comentarios());
 	}
 
 	public void VerperfildeUsuario() {
@@ -24,6 +32,7 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 	}
 
 	public void Encabezado() {
-		throw new UnsupportedOperationException();
+		this._encabezado = new Encabezado(this);
+		this.getEncabezadoContent().add(this._encabezado.redirigirEncabezado());
 	}
 }

@@ -10,6 +10,7 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	public Retweet_Ver_tweet _retweetVertweet;
 
 	public Ver_tweet_Usuario_Registrado(Ver_tweet vertweet) {
+		super();
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);
 		this.getRetweetUserNoRegistradoBT().setVisible(false);

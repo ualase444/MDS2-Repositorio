@@ -7,6 +7,7 @@ public class Ver_tweet_Administrador extends Ver_tweet_comun {
 	public Ver_tweet _vertweet;
 
 	public Ver_tweet_Administrador(Ver_tweet vertweet) {
+		super();
 		this._vertweet = vertweet;
 		this.getRetweetUserRegistradoBT().setVisible(false);
 		this.getRetweetUserNoRegistradoBT().setVisible(false);
