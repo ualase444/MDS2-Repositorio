@@ -4,9 +4,7 @@ import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import './vista-listadodeusuarios_item';
-import './vista-listadeseguimiento_item';
 import './vista-encabezadocomun';
-import './vista-listadetweetscomun_item';
 
 @customElement('vista-verperfildeusuariocomun')
 export class VistaVerperfildeusuariocomun extends LitElement {
@@ -63,19 +61,25 @@ export class VistaVerperfildeusuariocomun extends LitElement {
       Seguir Usuario 
     </vaadin-button>
     <vaadin-button id="BloquearUsuarioButton" style="background-color: white; color: red; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-     Bloquear Usuario
+      Bloquear Usuario 
+    </vaadin-button>
+    <vaadin-button id="SeguirUsuarioButtonNR" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+      Seguir Usuario 
+    </vaadin-button>
+    <vaadin-button id="BloquearUsuarioButtonNR" style="background-color: white; color: red; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+      Bloquear Usuario 
     </vaadin-button>
     <vaadin-button id="BanearUsuarioButton" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-     Banear Usuario
+      Banear Usuario 
     </vaadin-button>
     <vaadin-button id="BanearUsuarioButton" style="background-color: white; color: red; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-     Eliminar Usuario
+      Eliminar Usuario 
     </vaadin-button>
     <vaadin-button id="BanearUsuarioButton" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-     Modificar Perfil
+      Modificar Perfil 
     </vaadin-button>
     <vaadin-button id="BanearUsuarioButton" style="background-color: white; color: red; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-     Eliminar Perfil
+      Eliminar Perfil 
     </vaadin-button>
    </vaadin-horizontal-layout>
    <label style="width: 50%; height: 10%; margin-top: var(--lumo-space-xs);">Descripción</label>
@@ -106,9 +110,7 @@ export class VistaVerperfildeusuariocomun extends LitElement {
       Me gusta 
     </vaadin-button>
    </vaadin-horizontal-layout>
-   <vaadin-vertical-layout style="width: 100%; height: 100%;">
-    <vista-listadetweetscomun_item></vista-listadetweetscomun_item>
-   </vaadin-vertical-layout>
+   <vaadin-vertical-layout style="width: 100%; height: 100%;"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%;">
    <h3 style="align-self: center; margin-top: var(--lumo-space-xl);">Listado de Usuarios</h3>
@@ -128,7 +130,7 @@ export class VistaVerperfildeusuariocomun extends LitElement {
         padding: 8px 20px;
         font-weight: bold;
         color: #333;" tabindex="0">
-     Menciones
+      Menciones 
     </vaadin-button>
     <vaadin-button style="margin-right: var(--lumo-space-xl); width: 25%; background-color: #f0f0f0;
         border: 1px solid #aaa;
@@ -137,7 +139,7 @@ export class VistaVerperfildeusuariocomun extends LitElement {
         padding: 8px 20px;
         font-weight: bold;
         color: #333;" tabindex="0">
-     Seguimiento
+      Seguimiento 
     </vaadin-button>
     <vaadin-button style="margin-right: var(--lumo-space-xl); width: 25%; background-color: #f0f0f0;
         border: 1px solid #aaa;
@@ -146,17 +148,10 @@ export class VistaVerperfildeusuariocomun extends LitElement {
         padding: 8px 20px;
         font-weight: bold;
         color: #333;" tabindex="0">
-     Retweets
+      Retweets 
     </vaadin-button>
    </vaadin-horizontal-layout>
-   <vaadin-vertical-layout style="width: 100%; height: auto; align-items: center; margin-top: var(--lumo-space-l);">
-    <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-    <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-    <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-    <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-    <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-    <vista-listadeseguimiento_item></vista-listadeseguimiento_item>
-   </vaadin-vertical-layout>
+   <vaadin-vertical-layout style="width: 100%; height: auto; align-items: center; margin-top: var(--lumo-space-l);"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
