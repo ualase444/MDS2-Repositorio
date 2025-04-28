@@ -11,8 +11,8 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	public Ver_tweet _vertweet;
 	public Retweet_Ver_tweet _retweetVertweet;
 
-	public Ver_tweet_Usuario_Registrado(Ver_tweet vertweet) {
-		super();
+	public Ver_tweet_Usuario_Registrado(Ver_tweet vertweet, diagrama_bd.Tweet t) {
+		super(t);
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);
 		this.getRetweetUserNoRegistradoBT().setVisible(false);

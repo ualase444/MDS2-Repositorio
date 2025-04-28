@@ -23,17 +23,17 @@ public class Ver_tweet {
 	}
 	
 	public Ver_tweet_comun VertweetUsuarioNoRegistrado() {
-		this._vertweetUsuarioNoRegistrado = new Ver_tweet_Usuario_No_Registrado(this);
+		this._vertweetUsuarioNoRegistrado = new Ver_tweet_Usuario_No_Registrado(this, this._listadetweetscomun.t);
 		return this._vertweetUsuarioNoRegistrado;
 	}
 
 	public Ver_tweet_comun VertweetUsuarioRegistrado() {
-		this._vertweetUsuarioRegistrado = new Ver_tweet_Usuario_Registrado(this);
+		this._vertweetUsuarioRegistrado = new Ver_tweet_Usuario_Registrado(this, this._listadetweetscomun.t);
 		return this._vertweetUsuarioRegistrado;
 	}
 
 	public Ver_tweet_comun VertweetAdministrador() {
-		this._vertweetAdministrador = new Ver_tweet_Administrador(this);
+		this._vertweetAdministrador = new Ver_tweet_Administrador(this, this._listadetweetscomun.t);
 		return this._vertweetAdministrador;
 	}
 }

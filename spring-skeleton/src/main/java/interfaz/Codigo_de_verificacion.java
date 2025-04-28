@@ -1,6 +1,8 @@
 package interfaz;
 
-public class Codigo_de_verificacion {
+import vistas.VistaCodigodeverificacion;
+
+public class Codigo_de_verificacion extends VistaCodigodeverificacion{
 //	private Label _codigoDeVerficicacion;
 //	private Label _instrucciones;
 //	private Label _preguntarCodigo;
@@ -12,6 +14,10 @@ public class Codigo_de_verificacion {
 	public Correo _correo;
 	public Cambio_de_contrasena _cambiodecontrasena;
 
+	public Codigo_de_verificacion(Recuperar_contrasena recuperarcontrasena) {
+		this._recuperarcontrasena = recuperarcontrasena;
+	}
+	
 	public void Validacionverificacion() {
 		throw new UnsupportedOperationException();
 	}

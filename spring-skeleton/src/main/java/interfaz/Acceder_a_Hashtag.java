@@ -11,7 +11,9 @@ public class Acceder_a_Hashtag extends VistaAccederahashtag{
 	public Lista_de_tweets _listadetweets;
 	public Encabezado _encabezado;
 	
+	Hashtag h;
 	public Acceder_a_Hashtag(Hashtag h) {
+		this.h = h;
 		Encabezado();
 		Listadetweets();
 		ListadeHashtags();

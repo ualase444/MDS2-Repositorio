@@ -17,7 +17,7 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Encabezado _encabezado;
 	
-	public Ver_tweet_comun() {
+	public Ver_tweet_comun(diagrama_bd.Tweet t) {
 		Encabezado();
 		Listadecomentarios();
 	}

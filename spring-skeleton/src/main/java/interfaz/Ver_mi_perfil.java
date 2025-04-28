@@ -15,6 +15,14 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	public Modificar_perfil _modificarperfil;
 	public Publicar_un_tweet _publicaruntweet;
 
+	public Ver_mi_perfil(Encabezado_Usuario_Registrado encabezadoUsuarioRegistrado) {
+		this._encabezadoUsuarioRegistrado = encabezadoUsuarioRegistrado;
+	}
+	
+	public Ver_mi_perfil(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin) {
+		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
+	}
+	
 	public void Eliminarperfil() {
 		throw new UnsupportedOperationException();
 	}
