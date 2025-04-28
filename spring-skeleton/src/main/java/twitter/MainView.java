@@ -91,7 +91,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
 	
-	Acceder_a_Hashtag_Usuario_No_Registrado user = new Acceder_a_Hashtag_Usuario_No_Registrado(null);
+	Acceder_a_Hashtag_Usuario_No_Registrado user = new Acceder_a_Hashtag_Usuario_No_Registrado(null, null);
 	
 	public enum TipoUsuario{
 		NO_REGISTRADO,
@@ -102,6 +102,10 @@ public class MainView extends VerticalLayout {
 	public static class Pantalla{
 		public static VerticalLayout MainView;
 		public static Component Anterior;
+	}
+	
+	public static class Usuario{
+		public static diagrama_bd.Usuario_Autentificado u;
 		public static TipoUsuario tipoUsuario = TipoUsuario.REGISTRADO;
 	}
 	

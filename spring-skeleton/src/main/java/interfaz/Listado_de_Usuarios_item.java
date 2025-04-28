@@ -8,7 +8,7 @@ public class Listado_de_Usuarios_item extends VistaListadodeusuarios_item{
 	public Listado_de_Usuarios _listadodeUsuarios;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 
-	public Listado_de_Usuarios_item(Listado_de_Usuarios listadodeUsuarios) {
+	public Listado_de_Usuarios_item(Listado_de_Usuarios listadodeUsuarios, diagrama_bd.Usuario_Registrado u) {
 		this._listadodeUsuarios = listadodeUsuarios;
 	}
 	

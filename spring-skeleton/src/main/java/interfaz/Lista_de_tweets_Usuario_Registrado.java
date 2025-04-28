@@ -11,10 +11,10 @@ public class Lista_de_tweets_Usuario_Registrado extends Lista_de_tweets_comun {
 	public Lista_de_tweets_Usuario_Registrado(Lista_de_tweets listadetweets) {
 		this._listadetweets = listadetweets;
 		
-		Lista_de_tweets_Usuario_Registrado_item l1 = new Lista_de_tweets_Usuario_Registrado_item(this);
-		Lista_de_tweets_Usuario_Registrado_item l2 = new Lista_de_tweets_Usuario_Registrado_item(this);
-		Lista_de_tweets_Usuario_Registrado_item l3 = new Lista_de_tweets_Usuario_Registrado_item(this);
-		Lista_de_tweets_Usuario_Registrado_item l4 = new Lista_de_tweets_Usuario_Registrado_item(this);
+		Lista_de_tweets_Usuario_Registrado_item l1 = new Lista_de_tweets_Usuario_Registrado_item(this, null);
+		Lista_de_tweets_Usuario_Registrado_item l2 = new Lista_de_tweets_Usuario_Registrado_item(this, null);
+		Lista_de_tweets_Usuario_Registrado_item l3 = new Lista_de_tweets_Usuario_Registrado_item(this, null);
+		Lista_de_tweets_Usuario_Registrado_item l4 = new Lista_de_tweets_Usuario_Registrado_item(this, null);
 		
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);

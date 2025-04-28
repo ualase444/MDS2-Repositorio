@@ -6,7 +6,7 @@ public class Lista_de_menciones_item extends VistaListademenciones_item{
 //	private Label _notificacionMencion;
 	public Lista_de_menciones _listademenciones;
 	
-	public Lista_de_menciones_item(Lista_de_menciones listademenciones) {
+	public Lista_de_menciones_item(Lista_de_menciones listademenciones, diagrama_bd.Usuario_Registrado u) {
 		this._listademenciones = listademenciones;
 	}
 }

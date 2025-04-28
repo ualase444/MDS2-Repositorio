@@ -12,10 +12,10 @@ public class Lista_de_comentarios_Usuario_No_Registrado extends Lista_de_comenta
 	public Lista_de_comentarios_Usuario_No_Registrado(Lista_de_comentarios listadecomentario) {
 		this._listadecomentarios = listadecomentario;
 		
-		Lista_de_comentarios_Usuario_No_Registrado_item l1 = new Lista_de_comentarios_Usuario_No_Registrado_item(this);
-		Lista_de_comentarios_Usuario_No_Registrado_item l2 = new Lista_de_comentarios_Usuario_No_Registrado_item(this);
-		Lista_de_comentarios_Usuario_No_Registrado_item l3 = new Lista_de_comentarios_Usuario_No_Registrado_item(this);
-		Lista_de_comentarios_Usuario_No_Registrado_item l4 = new Lista_de_comentarios_Usuario_No_Registrado_item(this);
+		Lista_de_comentarios_Usuario_No_Registrado_item l1 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
+		Lista_de_comentarios_Usuario_No_Registrado_item l2 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
+		Lista_de_comentarios_Usuario_No_Registrado_item l3 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
+		Lista_de_comentarios_Usuario_No_Registrado_item l4 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
 		
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);

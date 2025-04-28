@@ -12,8 +12,8 @@ public class Lista_de_Hashtags extends VistaListadehashtags{
 	
 	public Lista_de_Hashtags(Acceder_a_Hashtag accederaHashtag) {
 		this._accederaHashtag = accederaHashtag;
-		Lista_de_Hashtags_item l1 = new Lista_de_Hashtags_item(this);
-		Lista_de_Hashtags_item l2 = new Lista_de_Hashtags_item(this);
+		Lista_de_Hashtags_item l1 = new Lista_de_Hashtags_item(this, null);
+		Lista_de_Hashtags_item l2 = new Lista_de_Hashtags_item(this, null);
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);
 	}

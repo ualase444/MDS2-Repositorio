@@ -13,10 +13,10 @@ public class Mural_de_tweets_principal_Usuario_Registrado extends Lista_de_tweet
 		super(listadetweets);
 		this._usuarioRegistrado = usuarioRegistrado;
 		
-		Mural_de_tweets_principal_Usuario_Registrado_item l1 = new Mural_de_tweets_principal_Usuario_Registrado_item(this);
-		Mural_de_tweets_principal_Usuario_Registrado_item l2 = new Mural_de_tweets_principal_Usuario_Registrado_item(this);
-		Mural_de_tweets_principal_Usuario_Registrado_item l3 = new Mural_de_tweets_principal_Usuario_Registrado_item(this);
-		Mural_de_tweets_principal_Usuario_Registrado_item l4 = new Mural_de_tweets_principal_Usuario_Registrado_item(this);
+		Mural_de_tweets_principal_Usuario_Registrado_item l1 = new Mural_de_tweets_principal_Usuario_Registrado_item(this, null);
+		Mural_de_tweets_principal_Usuario_Registrado_item l2 = new Mural_de_tweets_principal_Usuario_Registrado_item(this, null);
+		Mural_de_tweets_principal_Usuario_Registrado_item l3 = new Mural_de_tweets_principal_Usuario_Registrado_item(this, null);
+		Mural_de_tweets_principal_Usuario_Registrado_item l4 = new Mural_de_tweets_principal_Usuario_Registrado_item(this, null);
 		
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);

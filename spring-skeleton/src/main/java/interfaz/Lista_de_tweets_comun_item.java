@@ -16,7 +16,7 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 	public Ver_tweet _vertweet;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 
-	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun) {
+	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun, diagrama_bd.Tweet t) {
 		this._listadetweetscomun = listadetweetscomun;
 		this.getComentariosBT().addClickListener(event -> Vertweet());
 	}

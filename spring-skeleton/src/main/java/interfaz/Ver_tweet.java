@@ -1,7 +1,7 @@
 package interfaz;
 
-import twitter.MainView.Pantalla;
 import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
 
 public class Ver_tweet {
 	public Lista_de_tweets_comun_item _listadetweetscomun;
@@ -14,9 +14,9 @@ public class Ver_tweet {
 	}
 	
 	public Ver_tweet_comun redirigir_Ver_Tweet() {
-		if(Pantalla.tipoUsuario == TipoUsuario.ADMIN) {
+		if(Usuario.tipoUsuario == TipoUsuario.ADMIN) {
 			return VertweetAdministrador();
-		} else if(Pantalla.tipoUsuario == TipoUsuario.REGISTRADO) {
+		} else if(Usuario.tipoUsuario == TipoUsuario.REGISTRADO) {
 			return VertweetUsuarioRegistrado();
 		} else
 			return VertweetUsuarioNoRegistrado();
