@@ -3,6 +3,7 @@ import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-codigodeverificacion')
 export class VistaCodigodeverificacion extends LitElement {
@@ -29,17 +30,17 @@ export class VistaCodigodeverificacion extends LitElement {
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 15%;">
    <vaadin-vertical-layout style="width: 40%"></vaadin-vertical-layout>
-   <vaadin-button style="margin-top: var(--lumo-space-s); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center;" tabindex="0" id="reenviarCodigoBT">
-     Reenviar código 
+   <vaadin-button id="reenviarCodigoBT" style="margin-top: var(--lumo-space-s); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center;" tabindex="0">
+    Reenviar código
    </vaadin-button>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 15%;">
    <vaadin-vertical-layout style="width: 40%"></vaadin-vertical-layout>
-   <vaadin-button style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0" id="cancelarBT">
-     Cancelar 
+   <vaadin-button id="cancelarBT" style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
+    Cancelar
    </vaadin-button>
-   <vaadin-button style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0" id="siguienteBT">
-     Siguiente 
+   <vaadin-button id="siguienteBT" style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
+    Siguiente
    </vaadin-button>
   </vaadin-horizontal-layout>
  </vaadin-vertical-layout>
