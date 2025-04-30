@@ -81,9 +81,9 @@ export class VistaVerperfildeusuariocomun extends LitElement {
    <label style="width: 50%; height: 10%; margin-top: var(--lumo-space-xs);" id="descripcion_LB">Descripción</label>
    <label style="margin-top: var(--lumo-space-s);" id="fechaRegistro_LB">Fecha de Registro</label>
    <vaadin-horizontal-layout style="width: 100%; height: 5%; margin-top: var(--lumo-space-s);">
-    <label>Seguidores</label>
+    <label id="seguidoresTexto_LB">Seguidores</label>
     <label style="margin-left: var(--lumo-space-m);" id="numSeguidores_LB">numSeguidores</label>
-    <label style="margin-left: var(--lumo-space-m);">Seguidos</label>
+    <label style="margin-left: var(--lumo-space-m);" id="seguidosTexto_LB">Seguidos</label>
     <label style="margin-left: var(--lumo-space-m);" id="numSeguidos_LB">numSeguidos</label>
    </vaadin-horizontal-layout>
    <vaadin-horizontal-layout style="width: 100%; justify-content: center; margin-top: var(--lumo-space-m);">
@@ -108,10 +108,10 @@ export class VistaVerperfildeusuariocomun extends LitElement {
    </vaadin-horizontal-layout>
    <vaadin-vertical-layout style="width: 100%; height: 100%;" id="listadoTweetsContent"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
-  <vaadin-vertical-layout style="width: 50%;">
+  <vaadin-vertical-layout style="width: 50%;" id="contenidoListados_LAYOUT">
    <h3 style="align-self: center; margin-top: var(--lumo-space-xl);">Listado de Usuarios</h3>
    <vaadin-vertical-layout style="align-self: center; width: 100%; height: auto; align-items: center;" id="listadoUsuariosContent"></vaadin-vertical-layout>
-   <h3 style="align-self: center; margin-top: var(--lumo-space-xl);">NOTIFICACIONES</h3>
+   <h3 style="align-self: center; margin-top: var(--lumo-space-xl);" id="notificacionesTexto_H3">NOTIFICACIONES</h3>
    <vaadin-horizontal-layout style="width: 100%; justify-content: center; margin-left: var(--lumo-space-l);">
     <vaadin-button style="margin-right: var(--lumo-space-xl); width: 25%; background-color: #f0f0f0;
         border: 1px solid #aaa;
