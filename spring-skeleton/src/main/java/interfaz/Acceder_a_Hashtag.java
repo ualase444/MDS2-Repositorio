@@ -1,8 +1,8 @@
 package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-
 import vistas.VistaAccederahashtag;
+import diagrama_bd.Hashtag;
 
 public class Acceder_a_Hashtag extends VistaAccederahashtag{
 //	private Label _nombreHashtag;
@@ -11,7 +11,9 @@ public class Acceder_a_Hashtag extends VistaAccederahashtag{
 	public Lista_de_tweets _listadetweets;
 	public Encabezado _encabezado;
 	
-	public Acceder_a_Hashtag() {
+	Hashtag h;
+	public Acceder_a_Hashtag(Hashtag h) {
+		this.h = h;
 		Encabezado();
 		Listadetweets();
 		ListadeHashtags();

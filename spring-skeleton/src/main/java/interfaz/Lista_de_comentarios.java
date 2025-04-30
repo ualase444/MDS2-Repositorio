@@ -1,7 +1,7 @@
 package interfaz;
 
-import twitter.MainView.Pantalla;
 import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
 
 public class Lista_de_comentarios {
 	public Ver_tweet_comun _vertweetcomun;
@@ -14,9 +14,9 @@ public class Lista_de_comentarios {
 	}
 	
 	public Lista_de_comentarios_comun redirigir_Lista_Comentarios() {
-		if (Pantalla.tipoUsuario == TipoUsuario.REGISTRADO) {
+		if (Usuario.tipoUsuario == TipoUsuario.REGISTRADO) {
 			return ListadecomentariosUsuarioRegistrado();
-		} else if (Pantalla.tipoUsuario == TipoUsuario.ADMIN) {
+		} else if (Usuario.tipoUsuario == TipoUsuario.ADMIN) {
 			return ListadecomentariosAdministrador();
 		} else
 			return ListadecomentariosUsuarioNoRegistrado();

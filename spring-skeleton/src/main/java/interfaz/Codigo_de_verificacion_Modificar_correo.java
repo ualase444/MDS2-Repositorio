@@ -13,6 +13,10 @@ public class Codigo_de_verificacion_Modificar_correo extends VistaCodigodeverifi
 	public Modificar_perfil _modificarperfil;
 	public Modificado_perfil_con_exito _modificadoperfilconexito;
 
+	public Codigo_de_verificacion_Modificar_correo(Modificar_perfil modificarperfil) {
+		this._modificarperfil = modificarperfil;
+	}
+	
 	public void Validarcambiodecorreo() {
 		throw new UnsupportedOperationException();
 	}

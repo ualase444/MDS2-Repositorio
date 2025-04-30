@@ -4,8 +4,8 @@ public class Mural_de_tweets_principal_Usuario_Registrado_item extends Lista_de_
 
 	public Mural_de_tweets_principal_Usuario_Registrado _muraldetweetsprincipalUsuarioRegistrado;
 	
-	public Mural_de_tweets_principal_Usuario_Registrado_item(Mural_de_tweets_principal_Usuario_Registrado muraldetweetsprincipalUsuarioRegistrado) {
-		super(muraldetweetsprincipalUsuarioRegistrado);
+	public Mural_de_tweets_principal_Usuario_Registrado_item(Mural_de_tweets_principal_Usuario_Registrado muraldetweetsprincipalUsuarioRegistrado, diagrama_bd.Tweet t) {
+		super(muraldetweetsprincipalUsuarioRegistrado, t);
 	}
 	
 }

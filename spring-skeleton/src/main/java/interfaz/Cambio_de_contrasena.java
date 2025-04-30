@@ -12,6 +12,10 @@ public class Cambio_de_contrasena extends VistaCambiodecontrasena{
 	public Codigo_de_verificacion _codigodeverificacion;
 	public Contrasena_cambiada_con_exito _contrasenacambiadaconexito;
 
+	public Cambio_de_contrasena(Codigo_de_verificacion codigodeverificacion) {
+		this._codigodeverificacion = codigodeverificacion;
+	}
+	
 	public void ValidacionCambiocontrasena() {
 		throw new UnsupportedOperationException();
 	}

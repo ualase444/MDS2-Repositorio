@@ -13,8 +13,8 @@ public class Lista_de_Hashtags_Inicio_Usuario_Registrado extends VistaListadehas
 	public Lista_de_Hashtags_Inicio_Usuario_Registrado(Lista_HG_US listaHGUS) {
 		this._listaHGUS = listaHGUS;
 		
-		Lista_de_Hashtags_Inicio_Usuario_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(this);
-		Lista_de_Hashtags_Inicio_Usuario_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(this);
+		Lista_de_Hashtags_Inicio_Usuario_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(this, null);
+		Lista_de_Hashtags_Inicio_Usuario_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_Registrado_item(this, null);
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);
 	}

@@ -11,10 +11,10 @@ public class Lista_de_comentarios_Administrador extends Lista_de_comentarios_com
 	public Lista_de_comentarios_Administrador(Lista_de_comentarios listadecomentarios) {
 		this._listadecomentarios = listadecomentarios;
 		
-		Lista_de_comentarios_Administrador_item l1 = new Lista_de_comentarios_Administrador_item(this);
-		Lista_de_comentarios_Administrador_item l2 = new Lista_de_comentarios_Administrador_item(this);
-		Lista_de_comentarios_Administrador_item l3 = new Lista_de_comentarios_Administrador_item(this);
-		Lista_de_comentarios_Administrador_item l4 = new Lista_de_comentarios_Administrador_item(this);
+		Lista_de_comentarios_Administrador_item l1 = new Lista_de_comentarios_Administrador_item(this, null);
+		Lista_de_comentarios_Administrador_item l2 = new Lista_de_comentarios_Administrador_item(this, null);
+		Lista_de_comentarios_Administrador_item l3 = new Lista_de_comentarios_Administrador_item(this, null);
+		Lista_de_comentarios_Administrador_item l4 = new Lista_de_comentarios_Administrador_item(this, null);
 		
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);
