@@ -3,6 +3,7 @@ import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/text-area/src/vaadin-text-area.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-retweetcita')
 export class VistaRetweetcita extends LitElement {
@@ -39,12 +40,12 @@ export class VistaRetweetcita extends LitElement {
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; margin-top: var(--lumo-space-xl);">
    <vaadin-horizontal-layout style="width: 35%;"></vaadin-horizontal-layout>
-   <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0" id="cancelarBT">
-    Cancelar
+   <vaadin-button id="cancelarBT" style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0">
+    Cancelar 
    </vaadin-button>
    <vaadin-horizontal-layout style="width: 15%;"></vaadin-horizontal-layout>
-   <vaadin-button style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0" id="publicarBT">
-     Publicar 
+   <vaadin-button id="publicarBT" style="align-self: flex-end; background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; " tabindex="0">
+    Publicar
    </vaadin-button>
   </vaadin-horizontal-layout>
  </vaadin-vertical-layout>
