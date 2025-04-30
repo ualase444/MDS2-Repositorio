@@ -7,6 +7,17 @@ public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_N
 
 	public Ver_perfil_de_Usuario_Administrador(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin) {
 		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
+		
+		this.getContenidoListados_LAYOUT().setVisible(false);
+		this.getSeguirUsuario_BT().setVisible(false);
+		this.getSeguirUsuario_NR_BT().setVisible(false);
+		this.getBloquearUsuario_BT().setVisible(false);
+		this.getBloquearUsuario_NR_BT().setVisible(false);
+		this.getModificarPerfil_BT().setVisible(false);
+		this.getEliminarPerfil_BT().setVisible(false);
+		
+		this.getBanearUsuario_BT().addClickListener(event -> Banearusuario());
+		this.getEliminarUsuario_BT().addClickListener(event -> Eliminarusuario());
 	}
 	
 	public void Banearusuario() {

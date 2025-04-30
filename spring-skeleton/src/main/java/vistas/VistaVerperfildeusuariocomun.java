@@ -9,6 +9,7 @@ import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.dom.Element;
+import com.vaadin.flow.component.html.H3;
 
 @Tag("vista-verperfildeusuariocomun")
 @JsModule("./views/vista-verperfildeusuariocomun.ts")
@@ -62,6 +63,14 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 	private Element notificacionesContent;
 	@Id("listadoTweetsContent")
 	private Element listadoTweetsContent;
+	@Id("seguidoresTexto_LB")
+	private Label seguidoresTexto_LB;
+	@Id("seguidosTexto_LB")
+	private Label seguidosTexto_LB;
+	@Id("contenidoListados_LAYOUT")
+	private Element contenidoListados_LAYOUT;
+	@Id("notificacionesTexto_H3")
+	private H3 notificacionesTexto_H3;
 
 	public VistaVerperfildeusuariocomun() {
         // You can initialise any data required for the connected UI components here.
@@ -257,6 +266,38 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 
 	public void setListadoTweetsContent(Element listadoTweetsContent) {
 		this.listadoTweetsContent = listadoTweetsContent;
+	}
+
+	public Label getSeguidoresTexto_LB() {
+		return seguidoresTexto_LB;
+	}
+
+	public void setSeguidoresTexto_LB(Label seguidoresTexto_LB) {
+		this.seguidoresTexto_LB = seguidoresTexto_LB;
+	}
+
+	public Label getSeguidosTexto_LB() {
+		return seguidosTexto_LB;
+	}
+
+	public void setSeguidosTexto_LB(Label seguidosTexto_LB) {
+		this.seguidosTexto_LB = seguidosTexto_LB;
+	}
+
+	public Element getContenidoListados_LAYOUT() {
+		return contenidoListados_LAYOUT;
+	}
+
+	public void setContenidoListados_LAYOUT(Element contenidoListados_LAYOUT) {
+		this.contenidoListados_LAYOUT = contenidoListados_LAYOUT;
+	}
+
+	public H3 getNotificacionesTexto_H3() {
+		return notificacionesTexto_H3;
+	}
+
+	public void setNotificacionesTexto_H3(H3 notificacionesTexto_H3) {
+		this.notificacionesTexto_H3 = notificacionesTexto_H3;
 	}
 
 }
