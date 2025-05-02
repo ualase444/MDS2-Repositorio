@@ -2,6 +2,8 @@ package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
+import diagrama_bd.Usuario_Autentificado;
+
 public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuario_comun {
 //	private Button _listadoDeTweetsPropiosB;
 //	private Button _listadoDeTweetsMegustaB;
@@ -13,7 +15,8 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuar
 //	private Label _numSeguidos;
 	public Lista_de_tweets _listadetweets;
 
-	public Ver_perfil_de_Usuario_NR_RE_Admin_comun(){
+	public Ver_perfil_de_Usuario_NR_RE_Admin_comun(Usuario_Autentificado u){
+		super(u);
 		this._listadetweets = new Lista_de_tweets(this);
 		Listadetweets();
 		this.getTweets_BT().addClickListener(event -> Tweets());

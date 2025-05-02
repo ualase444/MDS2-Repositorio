@@ -1,6 +1,7 @@
 package interfaz;
 
 import vistas.VistaVerperfildeusuariocomun;
+import diagrama_bd.Usuario_Autentificado;
 
 public class Ver_perfil_de_Usuario_comun extends VistaVerperfildeusuariocomun{
 //	private Image _imageDeFondo;
@@ -8,7 +9,9 @@ public class Ver_perfil_de_Usuario_comun extends VistaVerperfildeusuariocomun{
 //	private Label _nick;
 	public Encabezado _encabezado;
 
-	public Ver_perfil_de_Usuario_comun() {
+	public Usuario_Autentificado u;
+	public Ver_perfil_de_Usuario_comun(Usuario_Autentificado u) {
+		this.u = u;
 		Encabezado();
 	}
 	

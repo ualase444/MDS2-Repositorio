@@ -1,11 +1,14 @@
 package interfaz;
 
+import diagrama_bd.Usuario_Autentificado;
+
 public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 //	private Button _banearUsuario;
 //	private Button _eliminarUsuario;
 	public Ver_perfil_de_Usuario_NR_RE_Admin _verperfildeUsuarioNRREAdmin;
 
-	public Ver_perfil_de_Usuario_Administrador(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin) {
+	public Ver_perfil_de_Usuario_Administrador(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, Usuario_Autentificado u) {
+		super(u);
 		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
 		
 		this.getContenidoListados_LAYOUT().setVisible(false);

@@ -59,6 +59,8 @@ import interfaz.Recuperar_contrasena;
 import interfaz.Registrarse;
 import interfaz.Usuario_No_Registrado;
 import interfaz.Usuario_Registrado;
+import interfaz.Ver_perfil_de_Usuario_Administrador;
+import interfaz.Ver_perfil_de_Usuario_que_me_ha_Bloqueado;
 import interfaz.Ver_tweet;
 import interfaz.Ver_tweet_Administrador;
 import interfaz.Ver_tweet_Usuario_No_Registrado;
@@ -91,7 +93,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
 	
-	Acceder_a_Hashtag_Usuario_No_Registrado user = new Acceder_a_Hashtag_Usuario_No_Registrado(null, null);
+	Usuario_No_Registrado user = new Usuario_No_Registrado(this);
 	
 	public enum TipoUsuario{
 		NO_REGISTRADO,
@@ -106,7 +108,7 @@ public class MainView extends VerticalLayout {
 	
 	public static class Usuario{
 		public static diagrama_bd.Usuario_Autentificado u;
-		public static TipoUsuario tipoUsuario = TipoUsuario.REGISTRADO;
+		public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
 	}
 	
     public MainView(@Autowired GreetService service) {

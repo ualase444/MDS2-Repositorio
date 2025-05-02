@@ -2,13 +2,15 @@ package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
+import diagrama_bd.Usuario_Autentificado;
+
 public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usuario_comun {
 //	private Button _bloquearUsuario;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Listado_de_Usuarios _listadodeUsuarios;
 
-	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado(Ver_perfil_de_Usuario verperfildeUsuario) {
-		super();
+	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado(Ver_perfil_de_Usuario verperfildeUsuario, Usuario_Autentificado u) {
+		super(u);
 		this._verperfildeUsuario = verperfildeUsuario;
 		this.getBanearUsuario_BT().setVisible(false);
 		this.getBloquearUsuario_NR_BT().setVisible(false);

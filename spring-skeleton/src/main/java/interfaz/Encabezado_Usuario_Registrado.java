@@ -2,6 +2,7 @@ package interfaz;
 
 import twitter.MainView;
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 
 public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_comun {
 //	private Button _perfilB;
@@ -11,7 +12,8 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 	public Publicar_un_tweet _publicaruntweet;
 	public Retweet_Cita _retweetCita;
 	public Ver_mi_perfil _vermiperfil;
-
+	public Modificar_perfil _modificarperfil;
+	
 	public Encabezado_Usuario_Registrado(Usuario_Registrado usuarioRegistrado) {
 		super();
 		this._usuarioRegistrado = usuarioRegistrado;
@@ -36,6 +38,12 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 		inicializar();
 	}
 	
+	public Encabezado_Usuario_Registrado(Modificar_perfil modificarperfil) {
+		super();
+		this._modificarperfil = modificarperfil;
+		inicializar();
+	}
+	
 	private void inicializar() {
 		eliminarElementosAdmin();
 		this.getInicioUR_BT().addClickListener(event -> {
@@ -52,6 +60,9 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 	}
 	
 	public void Vermiperfil() {
-		throw new UnsupportedOperationException();
+		this._vermiperfil = new Ver_mi_perfil(this, Usuario.u);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._vermiperfil);
 	}
 }
