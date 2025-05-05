@@ -34,8 +34,8 @@ public class Listado_de_Usuarios extends VistaListadodeusuarios{
 	}
 	
 	private void inicializar() {
-		Listado_de_Usuarios_item l1 = new Listado_de_Usuarios_item(this);
-		Listado_de_Usuarios_item l2 = new Listado_de_Usuarios_item(this);
+		Listado_de_Usuarios_item l1 = new Listado_de_Usuarios_item(this, null);
+		Listado_de_Usuarios_item l2 = new Listado_de_Usuarios_item(this, null);
 		this.getContenido().as(VerticalLayout.class).add(l1);
 		this.getContenido().as(VerticalLayout.class).add(l2);
 	}

@@ -1,7 +1,7 @@
 package interfaz;
 
-import twitter.MainView.Pantalla;
 import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
 import vistas.VistaEncabezado;
 
 public class Encabezado extends VistaEncabezado{
@@ -24,7 +24,7 @@ public class Encabezado extends VistaEncabezado{
 	}
 	
 	public Encabezado_comun redirigirEncabezado() {
-		if (Pantalla.tipoUsuario == TipoUsuario.NO_REGISTRADO) {
+		if (Usuario.tipoUsuario == TipoUsuario.NO_REGISTRADO) {
 			return EncabezadoUsuarioNoRegistrado();
 		} else {
 			return EncabezadoAdminRegistrado();

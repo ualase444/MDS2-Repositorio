@@ -31,8 +31,8 @@ public class Usuario_No_Registrado extends VistaUsuarionoregistrado{
 	
 	public void ListadeHashtagsInicioUsuarioNoRegistrado() {
 		this._listadeHashtagsInicioUsuarioNoRegistrado = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado(this);
-		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado);
-		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado);
+		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l1 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado, null);
+		Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item l2 = new Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(this._listadeHashtagsInicioUsuarioNoRegistrado, null);
 		this._listadeHashtagsInicioUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(l1);
 		this._listadeHashtagsInicioUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(l2);
 		this.getListadoHashtagsContent().as(VerticalLayout.class).add(this._listadeHashtagsInicioUsuarioNoRegistrado);

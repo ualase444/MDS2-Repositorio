@@ -1,6 +1,7 @@
 package interfaz;
 
 import vistas.VistaListadecomentarioscomun_item;
+import diagrama_bd.Comentario;
 
 public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomun_item{
 //	private Label _numMegusta;
@@ -11,8 +12,10 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 	public Lista_de_comentarios_comun _listadecomentarioscomun;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 
-	public Lista_de_comentarios_comun_item(Lista_de_comentarios_comun listadecomentarioscomun) {
+	public Comentario c;
+	public Lista_de_comentarios_comun_item(Lista_de_comentarios_comun listadecomentarioscomun, Comentario c) {
 		this._listadecomentarioscomun = listadecomentarioscomun;
+		this.c = c;
 	}
 	
 	public void VerperfildeUsuario() {

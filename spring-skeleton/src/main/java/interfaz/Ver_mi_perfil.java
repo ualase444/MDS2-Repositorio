@@ -1,5 +1,8 @@
 package interfaz;
 
+import diagrama_bd.Usuario_Autentificado;
+import twitter.MainView.Pantalla;
+
 public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 //	private Button _publicarTweet;
 //	private Button _listadoDeMenciones;
@@ -15,6 +18,34 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	public Modificar_perfil _modificarperfil;
 	public Publicar_un_tweet _publicaruntweet;
 
+	public Ver_mi_perfil(Encabezado_Usuario_Registrado encabezadoUsuarioRegistrado, Usuario_Autentificado u) {
+		super(u);
+		this._encabezadoUsuarioRegistrado = encabezadoUsuarioRegistrado;
+		inicializar();
+	}
+	
+	public Ver_mi_perfil(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, Usuario_Autentificado u) {
+		super(u);
+		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
+		inicializar();
+	}
+	
+	private void inicializar(){
+		this.getSeguirUsuario_BT().setVisible(false);
+		this.getSeguirUsuario_NR_BT().setVisible(false);
+		this.getBloquearUsuario_BT().setVisible(false);
+		this.getBloquearUsuario_NR_BT().setVisible(false);
+		this.getBanearUsuario_BT().setVisible(false);
+		this.getEliminarUsuario_BT().setVisible(false);
+		
+		Listadenotificaciones();
+		this.getModificarPerfil_BT().addClickListener(event -> Modificarperfil());
+		this.getEliminarPerfil_BT().addClickListener(event -> Eliminarperfil());
+		this.getMenciones_BT().addClickListener(event -> Listadodemenciones());
+		this.getSeguimiento_BT().addClickListener(event -> Listadodeseguimiento());
+		this.getRetweets_BT().addClickListener(event -> Listadoderetweets());
+	}
+	
 	public void Eliminarperfil() {
 		throw new UnsupportedOperationException();
 	}
@@ -36,7 +67,10 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	}
 
 	public void Modificarperfil() {
-		throw new UnsupportedOperationException();
+		this._modificarperfil = new Modificar_perfil(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._modificarperfil);
 	}
 
 	public void Publicaruntweet() {

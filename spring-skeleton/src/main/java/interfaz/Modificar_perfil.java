@@ -21,6 +21,13 @@ public class Modificar_perfil extends VistaModificarperfil {
 	public Codigo_de_verificacion_Modificar_correo _codigodeverificacionModificarcorreo;
 	public Encabezado_Usuario_Registrado _encabezadoUsuarioRegistrado;
 
+	public Modificar_perfil(Ver_mi_perfil vermiperfil) {
+		this._vermiperfil = vermiperfil;
+		
+		EncabezadoUsuarioRegistrado();
+		this.getGuardarCambios_BT().addClickListener(event -> Validarcambiodedatos());
+	}
+	
 	public void Modificadoperfilconexito() {
 		throw new UnsupportedOperationException();
 	}
@@ -34,6 +41,7 @@ public class Modificar_perfil extends VistaModificarperfil {
 	}
 
 	public void EncabezadoUsuarioRegistrado() {
-		throw new UnsupportedOperationException();
+		this._encabezadoUsuarioRegistrado = new Encabezado_Usuario_Registrado(this);
+		this.getEncabezadoContent().add(this._encabezadoUsuarioRegistrado);
 	}
 }

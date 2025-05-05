@@ -1,7 +1,7 @@
 package interfaz;
 
-import twitter.MainView.Pantalla;
 import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
 
 public class Lista_de_tweets {
 	public Acceder_a_Hashtag _accederaHashtag;
@@ -19,9 +19,9 @@ public class Lista_de_tweets {
 	}
 	
 	public Lista_de_tweets_comun redirigir_Lista_Tweets() {
-		if(Pantalla.tipoUsuario == TipoUsuario.REGISTRADO) {
+		if(Usuario.tipoUsuario == TipoUsuario.REGISTRADO) {
 			return ListadetweetsUsuarioRegistrado();
-		} else if(Pantalla.tipoUsuario == TipoUsuario.ADMIN) {
+		} else if(Usuario.tipoUsuario == TipoUsuario.ADMIN) {
 			return ListadetweetsAdministrador();
 		} else
 			return ListadetweetsUsuarioNoRegistrado();

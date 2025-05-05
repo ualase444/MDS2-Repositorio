@@ -12,8 +12,8 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 	public API_Google _aPIGoogle;
 	public Iniciar_Sesion _iniciarSesion;
 
-	public Ver_tweet_Usuario_No_Registrado(Ver_tweet vertweet) {
-		super();
+	public Ver_tweet_Usuario_No_Registrado(Ver_tweet vertweet, diagrama_bd.Tweet t) {
+		super(t);
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);
 		this.getRetweetUserRegistradoBT().setVisible(false);
