@@ -1,9 +1,9 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
-import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-registrarse')
 export class VistaRegistrarse extends LitElement {
@@ -30,6 +30,23 @@ export class VistaRegistrarse extends LitElement {
     <vaadin-text-field placeholder="Correo Electrónico" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="emailTF"></vaadin-text-field>
     <vaadin-text-field placeholder="Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="contrasenaTF"></vaadin-text-field>
     <vaadin-text-field placeholder="Repetir Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="repetirContrasenaTF"></vaadin-text-field>
+    <vaadin-vertical-layout theme="spacing" id="LayoutErrores" style="width: 100%;">
+     <vaadin-horizontal-layout id="LayoutPrimerError" style="width: 100%;">
+      <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
+      <img style="width: 10%; align-self: center;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+      <label style="align-self: center; color: red;">Rellene todos los campos</label>
+     </vaadin-horizontal-layout>
+     <vaadin-horizontal-layout style="width: 100%;" id="LayoutSegundoError">
+      <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
+      <img style="width: 10%; align-self: center;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+      <label style="align-self: center; color: red;">Las contraseñas no coinciden</label>
+     </vaadin-horizontal-layout>
+     <vaadin-horizontal-layout style="width: 100%;" id="LayoutTercerError">
+      <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
+      <img style="width: 10%; align-self: center;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+      <label style="align-self: center; color: red;">La contraseña debe tener de 8 a 14 caracteres, debe contener al menos una letra mayúscula y debe contener al menos un caracter especial</label>
+     </vaadin-horizontal-layout>
+    </vaadin-vertical-layout>
     <vaadin-button style="align-self: flex-end; margin-right: var(--lumo-space-xl); margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="cancelarBT">
       Cancelar 
     </vaadin-button>
