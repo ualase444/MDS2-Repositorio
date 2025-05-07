@@ -24,6 +24,11 @@ export class VistaCodigodeverificacionmodificarcorreo extends LitElement {
  <label style="width: 20%; align-self: center;">Introduzca el código de verificación que le hemos enviado al nuevo correo que ha utilizado al modificar su perfil</label>
  <vaadin-text-field label="" placeholder="Código de Verificación" style="width: 20%; margin-top: var(--lumo-space-l); align-self: center;" type="text" id="codigoVerificacionTextField"></vaadin-text-field>
  <vaadin-vertical-layout style="width: 100%; height: 100%;">
+  <vaadin-horizontal-layout id="mensajeError_LY" style="width: 100%;">
+   <vaadin-horizontal-layout style="width: 38%;"></vaadin-horizontal-layout>
+   <img style="width: 4%;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+   <label style="align-self: center; color:red;">El código de verificación es incorrecto</label>
+  </vaadin-horizontal-layout>
   <vaadin-horizontal-layout theme="" style="width: 100%;">
    <vaadin-vertical-layout style="width: 40%;"></vaadin-vertical-layout>
    <label style="margin-top: var(--lumo-space-m);">¿No has recibido el código?</label>

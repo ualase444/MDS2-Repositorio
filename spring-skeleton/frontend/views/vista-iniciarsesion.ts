@@ -30,6 +30,11 @@ export class VistaIniciarsesion extends LitElement {
   <vaadin-text-field placeholder="  Contraseña" id="contrasenaTF" style="width: 30%; align-self: center; margin-top: var(--lumo-space-m);" type="text">
    <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
   </vaadin-text-field>
+  <vaadin-horizontal-layout id="mensajeError_LY" style="width: 100%;">
+   <vaadin-horizontal-layout style="width: 35%;"></vaadin-horizontal-layout>
+   <img style="width: 4%;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+   <label style="align-self: center; color:red;">Al menos una de las creedenciales es incorrecta</label>
+  </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%;">
    <vaadin-vertical-layout style="width: 35%;"></vaadin-vertical-layout>
    <vaadin-checkbox id="recordarContrasenaCheckBox" style="margin-top: var(--lumo-space-s); align-self: center; padding: var(--lumo-space-xs); " type="checkbox" value="on">

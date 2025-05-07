@@ -7,6 +7,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
 @Tag("vista-iniciarsesion")
 @JsModule("./views/vista-iniciarsesion.ts")
@@ -28,6 +29,8 @@ public class VistaIniciarsesion extends LitTemplate {
 	private Button registrateBT;
 	@Id("cancelarBT")
 	private Button cancelarBT;
+	@Id("mensajeError_LY")
+	private HorizontalLayout mensajeError_LY;
 
 	public VistaIniciarsesion() {
         // You can initialise any data required for the connected UI components here.
@@ -95,6 +98,14 @@ public class VistaIniciarsesion extends LitTemplate {
 
 	public void setCancelarBT(Button cancelarBT) {
 		this.cancelarBT = cancelarBT;
+	}
+
+	public HorizontalLayout getMensajeError_LY() {
+		return mensajeError_LY;
+	}
+
+	public void setMensajeError_LY(HorizontalLayout mensajeError_LY) {
+		this.mensajeError_LY = mensajeError_LY;
 	}
 	
 }
