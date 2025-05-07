@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaCodigodeverificacion;
 
 public class Codigo_de_verificacion extends VistaCodigodeverificacion{
@@ -16,6 +17,13 @@ public class Codigo_de_verificacion extends VistaCodigodeverificacion{
 
 	public Codigo_de_verificacion(Recuperar_contrasena recuperarcontrasena) {
 		this._recuperarcontrasena = recuperarcontrasena;
+		this.getMensajeError_LY().setVisible(false);
+		//Aquí iría el código del botón Reenviar código
+		this.getCancelar_BT().addClickListener(event -> {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(Pantalla.Anterior);
+		});
+		this.getSiguiente_BT().addClickListener(event -> Validacionverificacion());
 	}
 	
 	public void Validacionverificacion() {

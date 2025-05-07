@@ -53,6 +53,7 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 	}
 	
 	private void inicializar() {
+		this.getMensajeError_LY().setVisible(false);
 		//En esta línea iría código CheckBox Recordar contraseña
 		this.getContrasenaOlvidadaBT().addClickListener(event -> Recuperarcontrasena());
 		//En esta línea iría el código del botón Acceder (ValidacionInicioSesion())

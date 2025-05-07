@@ -7,6 +7,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
 @Tag("vista-registrarse")
 @JsModule("./views/vista-registrarse.ts")
@@ -34,6 +35,12 @@ public class VistaRegistrarse extends LitTemplate {
 	private Button cancelarBT;
 	@Id("registrarseBT")
 	private Button registrarseBT;
+	@Id("errorRelleneTodosLosCampos_LY")
+	private HorizontalLayout errorRelleneTodosLosCampos_LY;
+	@Id("errorLasContrasenasNoCoinciden_LY")
+	private HorizontalLayout errorLasContrasenasNoCoinciden_LY;
+	@Id("errorFormatoContrasena_LY")
+	private HorizontalLayout errorFormatoContrasena_LY;
 
 	public VistaRegistrarse() {
         // You can initialise any data required for the connected UI components here.
@@ -125,6 +132,30 @@ public class VistaRegistrarse extends LitTemplate {
 
 	public void setRegistrarseBT(Button registrarseBT) {
 		this.registrarseBT = registrarseBT;
+	}
+
+	public HorizontalLayout getErrorRelleneTodosLosCampos_LY() {
+		return errorRelleneTodosLosCampos_LY;
+	}
+
+	public void setErrorRelleneTodosLosCampos_LY(HorizontalLayout errorRelleneTodosLosCampos_LY) {
+		this.errorRelleneTodosLosCampos_LY = errorRelleneTodosLosCampos_LY;
+	}
+
+	public HorizontalLayout getErrorLasContrasenasNoCoinciden_LY() {
+		return errorLasContrasenasNoCoinciden_LY;
+	}
+
+	public void setErrorLasContrasenasNoCoinciden_LY(HorizontalLayout errorLasContrasenasNoCoinciden_LY) {
+		this.errorLasContrasenasNoCoinciden_LY = errorLasContrasenasNoCoinciden_LY;
+	}
+
+	public HorizontalLayout getErrorFormatoContrasena_LY() {
+		return errorFormatoContrasena_LY;
+	}
+
+	public void setErrorFormatoContrasena_LY(HorizontalLayout errorFormatoContrasena_LY) {
+		this.errorFormatoContrasena_LY = errorFormatoContrasena_LY;
 	}
 	
 }

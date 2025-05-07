@@ -32,7 +32,7 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		this.getSeguimiento_BT().setVisible(false);
 		this.getRetweets_BT().setVisible(false);
 		this.getNotificacionesContent().setVisible(false);
-		
+		this.getPublicarTweet_LY().setVisible(false);
 		
 		ListadodeUsuarios();
 		this.getBloquearUsuario_BT().addClickListener(event -> BloquearUsuarioquemehabloqueado());

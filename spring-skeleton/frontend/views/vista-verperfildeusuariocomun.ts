@@ -142,6 +142,14 @@ export class VistaVerperfildeusuariocomun extends LitElement {
     </vaadin-button>
    </vaadin-horizontal-layout>
    <vaadin-vertical-layout style="width: 100%; height: auto; align-items: center; margin-top: var(--lumo-space-l);" id="notificacionesContent"></vaadin-vertical-layout>
+   <vaadin-horizontal-layout id="publicarTweet_LY" style="width: 100%; margin-top: var(--lumo-space-m); justify-content: flex-end; padding-right: var(--lumo-space-xl);">
+    <vaadin-vertical-layout style="align-items: center;" id="publicarTweetLabel">
+      Publicar tweet 
+     <vaadin-button theme="icon" aria-label="Add new" id="publicarTweet_BT" tabindex="0">
+      <iron-icon icon="lumo:plus"></iron-icon>
+     </vaadin-button>
+    </vaadin-vertical-layout>
+   </vaadin-horizontal-layout>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>

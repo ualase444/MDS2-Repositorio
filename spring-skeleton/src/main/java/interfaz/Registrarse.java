@@ -33,6 +33,9 @@ public class Registrarse extends VistaRegistrarse{
 	}
 	
 	private void inicializar() {
+		this.getErrorRelleneTodosLosCampos_LY().setVisible(false);
+		this.getErrorFormatoContrasena_LY().setVisible(false);
+		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);

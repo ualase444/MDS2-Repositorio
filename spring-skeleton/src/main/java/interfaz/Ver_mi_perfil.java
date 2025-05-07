@@ -1,6 +1,6 @@
 package interfaz;
 
-import diagrama_bd.Usuario_Autentificado;
+import diagrama_bd.Usuario_Registrado;
 import twitter.MainView.Pantalla;
 
 public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
@@ -18,13 +18,13 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	public Modificar_perfil _modificarperfil;
 	public Publicar_un_tweet _publicaruntweet;
 
-	public Ver_mi_perfil(Encabezado_Usuario_Registrado encabezadoUsuarioRegistrado, Usuario_Autentificado u) {
+	public Ver_mi_perfil(Encabezado_Usuario_Registrado encabezadoUsuarioRegistrado, Usuario_Registrado u) {
 		super(u);
 		this._encabezadoUsuarioRegistrado = encabezadoUsuarioRegistrado;
 		inicializar();
 	}
 	
-	public Ver_mi_perfil(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, Usuario_Autentificado u) {
+	public Ver_mi_perfil(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, Usuario_Registrado u) {
 		super(u);
 		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
 		inicializar();
@@ -44,6 +44,7 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 		this.getMenciones_BT().addClickListener(event -> Listadodemenciones());
 		this.getSeguimiento_BT().addClickListener(event -> Listadodeseguimiento());
 		this.getRetweets_BT().addClickListener(event -> Listadoderetweets());
+		this.getPublicarTweet_BT().addClickListener(event -> Publicaruntweet());
 	}
 	
 	public void Eliminarperfil() {
@@ -74,6 +75,9 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	}
 
 	public void Publicaruntweet() {
-		throw new UnsupportedOperationException();
+		this._publicaruntweet = new Publicar_un_tweet(this);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._publicaruntweet);
 	}
 }

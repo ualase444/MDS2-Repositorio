@@ -6,6 +6,7 @@ import com.vaadin.flow.component.littemplate.LitTemplate;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
 @Tag("vista-codigodeverificacionregistro")
 @JsModule("./views/vista-codigodeverificacionregistro.ts")
@@ -19,6 +20,8 @@ public class VistaCodigodeverificacionregistro extends LitTemplate {
 	private Button cancelarBT;
 	@Id("siguienteBT")
 	private Button siguienteBT;
+	@Id("mensajeError_LY")
+	private HorizontalLayout mensajeError_LY;
 
 	public VistaCodigodeverificacionregistro() {
         // You can initialise any data required for the connected UI components here.
@@ -54,6 +57,14 @@ public class VistaCodigodeverificacionregistro extends LitTemplate {
 
 	public void setSiguienteBT(Button siguienteBT) {
 		this.siguienteBT = siguienteBT;
+	}
+
+	public HorizontalLayout getMensajeError_LY() {
+		return mensajeError_LY;
+	}
+
+	public void setMensajeError_LY(HorizontalLayout mensajeError_LY) {
+		this.mensajeError_LY = mensajeError_LY;
 	}
     
 }

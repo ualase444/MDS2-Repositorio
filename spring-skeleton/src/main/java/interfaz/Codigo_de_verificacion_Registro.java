@@ -16,12 +16,13 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 
 	public Codigo_de_verificacion_Registro(Registrarse registrarse) {
 		this._registrarse = registrarse;
+		this.getMensajeError_LY().setVisible(false);
 		//Aquí iría el código del botón Reenviar código
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);
 		});
-		//Aquí iría el código del BT Siguiente (ValidacionverificacionRegistro())
+		this.getSiguienteBT().addClickListener(event -> ValidacionverificacionRegistro());
 	}
 	
 	public void ValidacionverificacionRegistro() {
