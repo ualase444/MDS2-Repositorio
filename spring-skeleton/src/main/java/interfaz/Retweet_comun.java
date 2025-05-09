@@ -15,7 +15,10 @@ public class Retweet_comun extends VistaRetweetcomun{
 		this.getCancelarBT().addClickListener(event -> {
 			popUp.close();
 		});
-		this.getSimpleBT().addClickListener(event -> Simple());
+		this.getSimpleBT().addClickListener(event -> {
+			popUp.close();
+			Simple();
+		});
 		this.getCitaBT().addClickListener(event -> {
 			popUp.close();
 			RetweetCita();

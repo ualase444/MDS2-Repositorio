@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.Component;
+
 public class Lista_de_notificaciones {
 	public Ver_mi_perfil _vermiperfil;
 	public Lista_de_menciones _listademenciones;
@@ -10,19 +12,27 @@ public class Lista_de_notificaciones {
 		this._vermiperfil = vermiperfil;
 	}
 	
-	public void redirigirLista(int numLista) {
-		
+	public Component redirigirLista(int numLista) {
+		if(numLista == 0) {
+			return Listademenciones();
+		} else if (numLista == 1) {
+			return Listadeseguimiento();
+		} else 
+			return Listaderetweets();	
 	}
 	
-	public void Listademenciones() {
-		throw new UnsupportedOperationException();
+	public Lista_de_menciones Listademenciones() {
+		this._listademenciones = new Lista_de_menciones(this);
+		return this._listademenciones;
 	}
 
-	public void Listaderetweets() {
-		throw new UnsupportedOperationException();
+	public Lista_de_retweets Listaderetweets() {
+		this._listaderetweets = new Lista_de_retweets(this);
+		return this._listaderetweets;
 	}
 
-	public void Listadeseguimiento() {
-		throw new UnsupportedOperationException();
+	public Lista_de_seguimiento Listadeseguimiento() {
+		this._listadeseguimiento = new Lista_de_seguimiento(this);
+		return this._listadeseguimiento;
 	}
 }

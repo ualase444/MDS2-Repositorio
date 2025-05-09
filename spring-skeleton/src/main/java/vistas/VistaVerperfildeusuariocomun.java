@@ -75,6 +75,8 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 	private HorizontalLayout publicarTweet_LY;
 	@Id("publicarTweet_BT")
 	private Button publicarTweet_BT;
+	@Id("listadoUsuariosTexto_H3")
+	private H3 listadoUsuariosTexto_H3;
 
 	public VistaVerperfildeusuariocomun() {
         // You can initialise any data required for the connected UI components here.
@@ -318,6 +320,14 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 
 	public void setPublicarTweet_BT(Button publicarTweet_BT) {
 		this.publicarTweet_BT = publicarTweet_BT;
+	}
+
+	public H3 getListadoUsuariosTexto_H3() {
+		return listadoUsuariosTexto_H3;
+	}
+
+	public void setListadoUsuariosTexto_H3(H3 listadoUsuariosTexto_H3) {
+		this.listadoUsuariosTexto_H3 = listadoUsuariosTexto_H3;
 	}
 
 }

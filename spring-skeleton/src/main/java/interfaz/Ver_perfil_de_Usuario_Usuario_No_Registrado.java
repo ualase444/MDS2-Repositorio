@@ -18,7 +18,7 @@ public class Ver_perfil_de_Usuario_Usuario_No_Registrado extends Ver_perfil_de_U
 		this.getBloquearUsuario_BT().setVisible(false);
 		
 		this.getSeguirUsuario_NR_BT().addClickListener(event -> IniciarSesion());
-		this.getBloquearUsuario_BT().addClickListener(event -> IniciarSesion());
+		this.getBloquearUsuario_NR_BT().addClickListener(event -> IniciarSesion());
 	}
 	
 	public void IniciarSesion() {

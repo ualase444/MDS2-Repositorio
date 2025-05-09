@@ -43,14 +43,14 @@ export class VistaVerperfildeusuariocomun extends LitElement {
   render() {
     return html`
 <vaadin-vertical-layout style="width: 100%; height: 100%; position: absolute;">
- <vaadin-horizontal-layout theme="" id="encabezadoContent" style="width: 100%; height: 15%;"></vaadin-horizontal-layout>
+ <vaadin-horizontal-layout theme="" id="encabezadoContent" style="width: 100%; height: 15%; margin-bottom: var(--lumo-space-xl);"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 100%; align-self: center; flex-grow: 0;">
-  <vaadin-vertical-layout style="width: 50%; padding: 50px; flex-grow: 1; flex-shrink: 0;">
+  <vaadin-vertical-layout style="width: 50%; padding: 50px; flex-grow: 1; flex-shrink: 0; height: 85%;">
+   <img class="fondo-perfil" src="https://img.freepik.com/foto-gratis/fondo-pantalla-patron-fondo-abstracto-grunge-negro-foto-gratis_1340-33848.jpg" id="imagenDeFondo_IMG" style="width: 100%; height: 20%;">
    <div class="perfil-container" id="CabeceraPerfilContent">
-    <img class="fondo-perfil" src="https://img.freepik.com/foto-gratis/fondo-pantalla-patron-fondo-abstracto-grunge-negro-foto-gratis_1340-33848.jpg" id="imagenDeFondo_IMG">
-    <img class="foto-perfil" src="https://up.yimg.com/ib/th?id=OIP.JS5CWOggI4QwXvKO_iqLQAHaHa&amp;pid=Api&amp;rs=1&amp;c=1&amp;qlt=95&amp;w=117&amp;h=117" id="fotoDePerfil_IMG">
+    <img class="foto-perfil" src="https://up.yimg.com/ib/th?id=OIP.JS5CWOggI4QwXvKO_iqLQAHaHa&amp;pid=Api&amp;rs=1&amp;c=1&amp;qlt=95&amp;w=117&amp;h=117" id="fotoDePerfil_IMG" style="width: 80px; height: 80px;">
    </div>
-   <vaadin-horizontal-layout style="width: 100%; height: 6%; margin-top: var(--lumo-space-l);">
+   <vaadin-horizontal-layout style="width: 100%; height: 6%; margin-top: var(--lumo-space-xs);">
     <label id="nick_LB" style="align-self: center;">NICK</label>
     <vaadin-vertical-layout style="width: 50%;"></vaadin-vertical-layout>
     <vaadin-button id="seguirUsuario_BT" style="background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
@@ -108,8 +108,8 @@ export class VistaVerperfildeusuariocomun extends LitElement {
    </vaadin-horizontal-layout>
    <vaadin-vertical-layout style="width: 100%; height: 100%;" id="listadoTweetsContent"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
-  <vaadin-vertical-layout style="width: 50%;" id="contenidoListados_LAYOUT">
-   <h3 style="align-self: center; margin-top: var(--lumo-space-xl);">Listado de Usuarios</h3>
+  <vaadin-vertical-layout style="width: 50%; height: 85%;" id="contenidoListados_LAYOUT">
+   <h3 style="align-self: center; margin-top: var(--lumo-space-xl);" id="listadoUsuariosTexto_H3">Listado de Usuarios</h3>
    <vaadin-vertical-layout style="align-self: center; width: 100%; height: auto; align-items: center;" id="listadoUsuariosContent"></vaadin-vertical-layout>
    <h3 style="align-self: center; margin-top: var(--lumo-space-xl);" id="notificacionesTexto_H3">NOTIFICACIONES</h3>
    <vaadin-horizontal-layout style="width: 100%; justify-content: center; margin-left: var(--lumo-space-l);">
@@ -142,8 +142,8 @@ export class VistaVerperfildeusuariocomun extends LitElement {
     </vaadin-button>
    </vaadin-horizontal-layout>
    <vaadin-vertical-layout style="width: 100%; height: auto; align-items: center; margin-top: var(--lumo-space-l);" id="notificacionesContent"></vaadin-vertical-layout>
-   <vaadin-horizontal-layout id="publicarTweet_LY" style="width: 100%; margin-top: var(--lumo-space-m); justify-content: flex-end; padding-right: var(--lumo-space-xl);">
-    <vaadin-vertical-layout style="align-items: center;" id="publicarTweetLabel">
+   <vaadin-horizontal-layout id="publicarTweet_LY" style="width: 100%; margin-top: var(--lumo-space-m); justify-content: flex-end; padding-right: var(--lumo-space-xl); height: 100%;">
+    <vaadin-vertical-layout style="align-items: center; align-self: flex-end;" id="publicarTweetLabel">
       Publicar tweet 
      <vaadin-button theme="icon" aria-label="Add new" id="publicarTweet_BT" tabindex="0">
       <iron-icon icon="lumo:plus"></iron-icon>
