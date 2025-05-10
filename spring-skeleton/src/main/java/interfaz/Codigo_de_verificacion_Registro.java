@@ -20,10 +20,10 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 		this._registrarse = registrarse;
 		this.getMensajeError_LY().setVisible(false);
 		this._correo = new Correo(this, registrarse.getEmailTF().getValue());
-		//Aquí iría el código del botón Reenviar código
+		
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(Pantalla.Anterior);
+			Pantalla.MainView.add(this._registrarse);
 		});
 		this.getReenviarCodigoBT().addClickListener(event -> {
 			this._correo = null;

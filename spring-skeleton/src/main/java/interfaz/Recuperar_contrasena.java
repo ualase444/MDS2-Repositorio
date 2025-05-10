@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaRecuperarcontrasena;
 
 public class Recuperar_contrasena extends VistaRecuperarcontrasena{
@@ -12,13 +13,24 @@ public class Recuperar_contrasena extends VistaRecuperarcontrasena{
 
 	public Recuperar_contrasena(Iniciar_Sesion iniciarSesion) {
 		this._iniciarSesion = iniciarSesion;
+		this.getMensajeError_Layout().setVisible(false);
+		this.getSalirBT().addClickListener(event -> {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(Pantalla.Anterior);
+		});
+		this.getEnviarLinkBT().addClickListener(event -> ValidacionCorreoenBBDD());
 	}
 	
 	public void Codigodeverificacion() {
-		throw new UnsupportedOperationException();
+		this._codigodeverificacion = new Codigo_de_verificacion(this);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._codigodeverificacion);
 	}
 
 	public void ValidacionCorreoenBBDD() {
-		throw new UnsupportedOperationException();
+		/*
+		 * Ver si el correo introducido está en la base de datos
+		 * si lo está, pasar de pantalla: Codigodeverificacion()
+		 */
 	}
 }

@@ -56,8 +56,8 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 		this.getMensajeError_LY().setVisible(false);
 		//En esta línea iría código CheckBox Recordar contraseña
 		this.getContrasenaOlvidadaBT().addClickListener(event -> Recuperarcontrasena());
-		//En esta línea iría el código del botón Acceder (ValidacionInicioSesion())
-		//En esta línea iría el código del botón IniciarSesionGoogle()
+		this.getAccederBT().addClickListener(event -> ValidacionInicioSesion());
+		this.getInicioSesionGoogleBT().addClickListener(event -> IniciarSesionGoogle());
 		this.getRegistrateBT().addClickListener(event -> Registrarse());
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
@@ -73,6 +73,11 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 	}
 
 	public void ValidacionInicioSesion() {
+		this.getMensajeError_LY().setVisible(false);
+		/*
+		 * Hay que verificar si las credenciales son correctas en la base de datos
+		 * y si son correctas, posteriormente actualizar el valor de static Usuario
+		 */
 		throw new UnsupportedOperationException();
 	}
 

@@ -33,6 +33,16 @@ export class VistaCambiodecontrasena extends LitElement {
      Aceptar 
    </vaadin-button>
   </vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 100%;" id="errorFormatoContrasena_LY">
+   <vaadin-vertical-layout style="width: 30%;"></vaadin-vertical-layout>
+   <img style="width: 60px; align-self: center; height: 60px;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+   <label style="align-self: center; color: red; width: 35%;">La contraseña no cumple con algunas de las siguientes restricciones: - Debe contener de 8 a 14 caracteres. - Debe contener al menos una letra mayúscula. - Debe contener al menos un carácter especial</label>
+  </vaadin-horizontal-layout>
+  <vaadin-horizontal-layout style="width: 100%;" id="errorLasContrasenasNoCoinciden_LY">
+   <vaadin-vertical-layout style="width: 35%;"></vaadin-vertical-layout>
+   <img style="width: 60px; align-self: center; height: 60px;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
+   <label style="align-self: center; color: red;">Las contraseñas no coinciden</label>
+  </vaadin-horizontal-layout>
  </vaadin-vertical-layout>
 </vaadin-vertical-layout>
 `;
