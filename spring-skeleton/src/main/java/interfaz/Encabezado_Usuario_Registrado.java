@@ -60,7 +60,7 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 	}
 	
 	public void Vermiperfil() {
-		this._vermiperfil = new Ver_mi_perfil(this, Usuario.u);
+		this._vermiperfil = new Ver_mi_perfil(this, Usuario.user);
 		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 		Pantalla.MainView.removeAll();
 		Pantalla.MainView.add(this._vermiperfil);

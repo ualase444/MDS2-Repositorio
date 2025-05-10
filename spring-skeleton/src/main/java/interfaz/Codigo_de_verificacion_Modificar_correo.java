@@ -16,7 +16,8 @@ public class Codigo_de_verificacion_Modificar_correo extends VistaCodigodeverifi
 
 	public Codigo_de_verificacion_Modificar_correo(Modificar_perfil modificarperfil) {
 		this._modificarperfil = modificarperfil;
-		
+		this.getMensajeError_LY().setVisible(false);
+		//Aquí iría el código del botón Reenviar código
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);

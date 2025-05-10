@@ -22,7 +22,7 @@ export class VistaCodigodeverificacion extends LitElement {
  <vaadin-horizontal-layout theme="" style="width: 100%; height: 15%;"></vaadin-horizontal-layout>
  <h2 style="align-self: center; margin-top: var(--lumo-space-xl);">Código de Verificación</h2>
  <label style="width: 20%; align-self: center;">Introduzca el código de verificación que le hemos enviado al correo que ha utilizado para la recuperación de contraseña</label>
- <vaadin-text-field label="" placeholder="Código de Verificación" id="codigoDeVerificacionTextField" style="align-self: center; margin-top: var(--lumo-space-l); width: 20%;" type="text"></vaadin-text-field>
+ <vaadin-text-field label="" placeholder="Código de Verificación" id="codigoDeVerificacion_TF" style="align-self: center; margin-top: var(--lumo-space-l); width: 20%;" type="text"></vaadin-text-field>
  <vaadin-vertical-layout style="width: 100%; height: 100%;">
   <vaadin-horizontal-layout id="mensajeError_LY" style="width: 100%;">
    <vaadin-horizontal-layout style="width: 38%;"></vaadin-horizontal-layout>
@@ -35,16 +35,16 @@ export class VistaCodigodeverificacion extends LitElement {
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 15%;">
    <vaadin-vertical-layout style="width: 40%"></vaadin-vertical-layout>
-   <vaadin-button id="reenviarCodigoBT" style="margin-top: var(--lumo-space-s); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center;" tabindex="0">
+   <vaadin-button id="reenviarCodigo_BT" style="margin-top: var(--lumo-space-s); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center;" tabindex="0">
      Reenviar código 
    </vaadin-button>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 15%;">
    <vaadin-vertical-layout style="width: 40%"></vaadin-vertical-layout>
-   <vaadin-button id="cancelarBT" style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
+   <vaadin-button id="cancelar_BT" style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
      Cancelar 
    </vaadin-button>
-   <vaadin-button id="siguienteBT" style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
+   <vaadin-button id="siguiente_BT" style="margin-top: var(--lumo-space-m); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; align-self: center; margin-left: var(--lumo-space-l);" tabindex="0">
      Siguiente 
    </vaadin-button>
   </vaadin-horizontal-layout>

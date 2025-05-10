@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaCodigodeverificacion;
 
 public class Codigo_de_verificacion extends VistaCodigodeverificacion{
@@ -16,13 +17,30 @@ public class Codigo_de_verificacion extends VistaCodigodeverificacion{
 
 	public Codigo_de_verificacion(Recuperar_contrasena recuperarcontrasena) {
 		this._recuperarcontrasena = recuperarcontrasena;
+		this.getMensajeError_LY().setVisible(false);
+		this._correo = new Correo(this, recuperarcontrasena.getEmailTF().getValue());
+		this.getCancelar_BT().addClickListener(event -> {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(this._recuperarcontrasena);
+		});
+		this.getReenviarCodigo_BT().addClickListener(event -> {
+			this._correo = null;
+			this._correo = new Correo(this, recuperarcontrasena.getEmailTF().getValue());
+		});
+		this.getSiguiente_BT().addClickListener(event -> Validacionverificacion());
 	}
 	
 	public void Validacionverificacion() {
-		throw new UnsupportedOperationException();
+		this.getMensajeError_LY().setVisible(false);
+		if (this.getCodigoDeVerificacion_TF().getValue().equals(this._correo.getCodigo())) {
+			Cambiodecontrasena();
+		} else
+			this.getMensajeError_LY().setVisible(true);
 	}
 
 	public void Cambiodecontrasena() {
-		throw new UnsupportedOperationException();
+		this._cambiodecontrasena = new Cambio_de_contrasena(this);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._cambiodecontrasena);
 	}
 }

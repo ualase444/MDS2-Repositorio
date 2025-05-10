@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.notification.Notification;
+
 import twitter.MainView.Pantalla;
 import vistas.VistaCodigodeverificacionregistro;
 
@@ -16,15 +18,27 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 
 	public Codigo_de_verificacion_Registro(Registrarse registrarse) {
 		this._registrarse = registrarse;
-		//Aquí iría el código del botón Reenviar código
+		this.getMensajeError_LY().setVisible(false);
+		this._correo = new Correo(this, registrarse.getEmailTF().getValue());
+		
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(Pantalla.Anterior);
+			Pantalla.MainView.add(this._registrarse);
 		});
-		//Aquí iría el código del BT Siguiente (ValidacionverificacionRegistro())
+		this.getReenviarCodigoBT().addClickListener(event -> {
+			this._correo = null;
+			this._correo = new Correo(this, registrarse.getEmailTF().getValue());
+		});
+		this.getSiguienteBT().addClickListener(event -> ValidacionverificacionRegistro());
 	}
 	
 	public void ValidacionverificacionRegistro() {
-		throw new UnsupportedOperationException();
+		if (this.getCodigoDeVerificacionTextField().getValue().equals(this._correo.getCodigo())) {
+			/*
+			 * Hacer interacción con la base de datos para añadir el usuario
+			 * y actualizar los parámetros de la clase static Usuario
+			 */
+		} else
+			this.getMensajeError_LY().setVisible(true);
 	}
 }

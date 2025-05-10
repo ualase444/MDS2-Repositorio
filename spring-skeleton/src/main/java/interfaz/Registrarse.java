@@ -1,5 +1,12 @@
 package interfaz;
 
+import java.security.SecureRandom;
+import jakarta.mail.*;
+import jakarta.mail.internet.*;
+import java.util.Properties;
+
+import com.vaadin.flow.component.notification.Notification;
+
 import twitter.MainView.Pantalla;
 import vistas.VistaRegistrarse;
 
@@ -21,7 +28,7 @@ public class Registrarse extends VistaRegistrarse{
 	public Iniciar_Sesion _iniciarSesion;
 	public Encabezado_Usuario_No_Registrado _encabezadoUsuarioNoRegistrado;
 	public Codigo_de_verificacion_Registro _codigodeverificacionRegistro;
-
+	
 	public Registrarse(Iniciar_Sesion iniciarSesion) {
 		this._iniciarSesion = iniciarSesion;
 		inicializar();
@@ -33,18 +40,41 @@ public class Registrarse extends VistaRegistrarse{
 	}
 	
 	private void inicializar() {
+		this.getErrorRelleneTodosLosCampos_LY().setVisible(false);
+		this.getErrorFormatoContrasena_LY().setVisible(false);
+		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);
 		});
-		//En esta línea iría el código del BT Registrarse (ValidacionRegistro())
+		this.getRegistrarseBT().addClickListener(event -> ValidacionRegistro());
 	}
 	
 	public void CodigodeverificacionRegistro() {
-		throw new UnsupportedOperationException();
+		this._codigodeverificacionRegistro = new Codigo_de_verificacion_Registro(this);
+		//Falta añadir el código que envíe el codigo de verificación al correo
+		String email = this.getEmailTF().getValue();
+		String regex = "^[a-z0-9\\._-]+@[a-z0-9-.]+\\.[a-zA-Z]{2,}$";
+		if (email.matches(regex)) {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(this._codigodeverificacionRegistro);
+		} else
+			Notification.show("Por favor, ingresa un correo válido.");
 	}
 
 	public void ValidacionRegistro() {
-		throw new UnsupportedOperationException();
+		this.getErrorRelleneTodosLosCampos_LY().setVisible(false);
+		this.getErrorFormatoContrasena_LY().setVisible(false);
+		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
+		String regex = "^(?=.*[A-Z])(?=.*[¡!¿?@#$%^_\\+=;`<>&]).{8,14}$";
+		if (this.getNickTF().getValue().trim().isEmpty() || this.getDescripcionTF().getValue().trim().isEmpty() || this.getuRLFotoDePerfilTF().getValue().trim().isEmpty()
+				|| this.getuRLImagenDeFondoTF().getValue().trim().isEmpty() || this.getEmailTF().getValue().trim().isEmpty() || this.getContrasenaTF().getValue().trim().isEmpty() || this.getRepetirContrasenaTF().getValue().trim().isEmpty()) {
+			this.getErrorRelleneTodosLosCampos_LY().setVisible(true);
+		} else if (!this.getContrasenaTF().getValue().matches(regex)) {
+			this.getErrorFormatoContrasena_LY().setVisible(true);
+		} else if (!this.getContrasenaTF().getValue().equals(this.getRepetirContrasenaTF().getValue())) {
+			this.getErrorLasContrasenasNoCoinciden_LY().setVisible(true);
+		} else
+			CodigodeverificacionRegistro();	
 	}
 }

@@ -60,7 +60,9 @@ import interfaz.Registrarse;
 import interfaz.Usuario_No_Registrado;
 import interfaz.Usuario_Registrado;
 import interfaz.Ver_perfil_de_Usuario_Administrador;
+import interfaz.Ver_perfil_de_Usuario_Usuario_No_Registrado;
 import interfaz.Ver_perfil_de_Usuario_que_me_ha_Bloqueado;
+import interfaz.Ver_perfil_de_usuario_que_no_me_ha_bloqueado_y_tengo_bloqueado;
 import interfaz.Ver_tweet;
 import interfaz.Ver_tweet_Administrador;
 import interfaz.Ver_tweet_Usuario_No_Registrado;
@@ -93,7 +95,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
 	
-	Usuario_No_Registrado user = new Usuario_No_Registrado(this);
+	Ver_perfil_de_Usuario_Usuario_No_Registrado user = new Ver_perfil_de_Usuario_Usuario_No_Registrado(null, null);
 	
 	public enum TipoUsuario{
 		NO_REGISTRADO,
@@ -107,7 +109,8 @@ public class MainView extends VerticalLayout {
 	}
 	
 	public static class Usuario{
-		public static diagrama_bd.Usuario_Autentificado u;
+		public static diagrama_bd.Usuario_Registrado user;
+		public static diagrama_bd.Administrador admin;
 		public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
 	}
 	

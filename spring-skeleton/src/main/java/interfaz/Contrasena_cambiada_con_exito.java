@@ -1,5 +1,6 @@
 package interfaz;
 
+import twitter.MainView.Pantalla;
 import vistas.VistaContrasenacambiadaconexito;
 
 public class Contrasena_cambiada_con_exito extends VistaContrasenacambiadaconexito {
@@ -12,6 +13,10 @@ public class Contrasena_cambiada_con_exito extends VistaContrasenacambiadaconexi
 	
 	public Contrasena_cambiada_con_exito(Cambio_de_contrasena cambiodecontrasena) {
 		this._cambiodecontrasena = cambiodecontrasena;
+		this.getAceptar_BT().addClickListener(event -> {
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(Pantalla.Anterior);
+		});
 	}
 	
 }
