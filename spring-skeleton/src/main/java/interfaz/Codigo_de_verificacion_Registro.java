@@ -25,6 +25,10 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);
 		});
+		this.getReenviarCodigoBT().addClickListener(event -> {
+			this._correo = null;
+			this._correo = new Correo(this, registrarse.getEmailTF().getValue());
+		});
 		this.getSiguienteBT().addClickListener(event -> ValidacionverificacionRegistro());
 	}
 	
