@@ -29,7 +29,6 @@ public class Registrarse extends VistaRegistrarse{
 	public Encabezado_Usuario_No_Registrado _encabezadoUsuarioNoRegistrado;
 	public Codigo_de_verificacion_Registro _codigodeverificacionRegistro;
 	
-	protected String codigo;
 	public Registrarse(Iniciar_Sesion iniciarSesion) {
 		this._iniciarSesion = iniciarSesion;
 		inicializar();
@@ -57,9 +56,6 @@ public class Registrarse extends VistaRegistrarse{
 		String email = this.getEmailTF().getValue();
 		String regex = "^[a-z0-9\\._-]+@[a-z0-9-.]+\\.[a-zA-Z]{2,}$";
 		if (email.matches(regex)) {
-			this.codigo = generarCodigo();
-			enviarCorreo(email, codigo);
-			Notification.show("Código enviado a " + email); // Muestra el mensaje
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(this._codigodeverificacionRegistro);
 		} else
@@ -81,48 +77,4 @@ public class Registrarse extends VistaRegistrarse{
 		} else
 			CodigodeverificacionRegistro();	
 	}
-	
-	private String generarCodigo() {
-	    String caracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%";
-	    SecureRandom random = new SecureRandom();
-	    StringBuilder codigo = new StringBuilder();
-	    
-	    for (int i = 0; i < 6; i++) { // Código de 6 caracteres
-	        int index = random.nextInt(caracteres.length());
-	        codigo.append(caracteres.charAt(index));
-	    }
-	    
-	    return codigo.toString();
-	}
-	
-	private void enviarCorreo(String destinatario, String codigo) {
-	    final String remitente = "tuemail@gmail.com"; // Coloca tu correo
-	    final String contraseña = "tu_contraseña";    // ⚠ NO compartas tu contraseña en código público
-
-	    Properties prop = new Properties();
-	    prop.put("mail.smtp.host", "smtp.gmail.com"); // Servidor SMTP de Gmail
-	    prop.put("mail.smtp.port", "587");
-	    prop.put("mail.smtp.auth", "true");
-	    prop.put("mail.smtp.starttls.enable", "true");
-	    
-	    Session session = Session.getInstance(prop, new Authenticator() {
-	        protected PasswordAuthentication getPasswordAuthentication() {
-	            return new PasswordAuthentication(remitente, contraseña);
-	        }
-	    });
-
-	    try {
-	        Message mensaje = new MimeMessage(session);
-	        mensaje.setFrom(new InternetAddress(remitente));
-	        mensaje.setRecipients(Message.RecipientType.TO, InternetAddress.parse(destinatario));
-	        mensaje.setSubject("Código de Verificación");
-	        mensaje.setText("Tu código de verificación es: " + codigo);
-
-	        Transport.send(mensaje);
-	        System.out.println("Correo enviado con éxito.");
-	    } catch (MessagingException e) {
-	        e.printStackTrace();
-	    }
-	}
-	
 }
