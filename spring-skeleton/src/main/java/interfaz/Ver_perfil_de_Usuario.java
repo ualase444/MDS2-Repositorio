@@ -1,5 +1,7 @@
 package interfaz;
 
+import twitter.MainView.Usuario;
+
 public class Ver_perfil_de_Usuario {
 	public Lista_de_tweets_comun_item _listadetweetscomun;
 	public Lista_de_comentarios_comun_item _listadecomentarioscomun;
@@ -8,11 +10,41 @@ public class Ver_perfil_de_Usuario {
 	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado _verperfildeUsuarioquemehaBloqueado;
 	public Ver_perfil_de_Usuario_NR_RE_Admin _verperfildeUsuarioNRREAdmin;
 
-	public void VerperfildeUsuarioquemehaBloqueado() {
-		throw new UnsupportedOperationException();
+	public diagrama_bd.Usuario_Registrado u;
+	public Ver_perfil_de_Usuario(Lista_de_tweets_comun_item listadetweetscomun, diagrama_bd.Usuario_Registrado u) {
+		this._listadetweetscomun = listadetweetscomun;
+		this.u = u;
+	}
+	
+	public Ver_perfil_de_Usuario(Lista_de_comentarios_comun_item listadecomentarioscomun, diagrama_bd.Usuario_Registrado u) {
+		this._listadecomentarioscomun = listadecomentarioscomun;
+		this.u = u;
+	}
+	
+	public Ver_perfil_de_Usuario(Ver_tweet_comun vertweetcomun, diagrama_bd.Usuario_Registrado u) {
+		this._vertweetcomun = vertweetcomun;
+		this.u = u;
+	}
+	
+	public Ver_perfil_de_Usuario(Listado_de_Usuarios_item listadodeUsuarios, diagrama_bd.Usuario_Registrado u) {
+		this._listadodeUsuarios = listadodeUsuarios;
+		this.u = u;
+	}
+	
+	public Ver_perfil_de_Usuario_comun redirigirVerPerfilUsuario() {
+		if (Usuario.user != null && this.u.bloqueados.contains(Usuario.user)) {
+			return VerperfildeUsuarioquemehaBloqueado();
+		} else
+			return VerperfildeUsuarioNRREAdmin();
+	}
+	
+	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado VerperfildeUsuarioquemehaBloqueado() {
+		this._verperfildeUsuarioquemehaBloqueado = new Ver_perfil_de_Usuario_que_me_ha_Bloqueado(this, this.u);
+		return this._verperfildeUsuarioquemehaBloqueado;
 	}
 
-	public void VerperfildeUsuarioNRREAdmin() {
-		throw new UnsupportedOperationException();
+	public Ver_perfil_de_Usuario_NR_RE_Admin_comun VerperfildeUsuarioNRREAdmin() {
+		this._verperfildeUsuarioNRREAdmin = new Ver_perfil_de_Usuario_NR_RE_Admin(this, this.u);
+		return this._verperfildeUsuarioNRREAdmin.redirigirVerPerfilUsuario();
 	}
 }
