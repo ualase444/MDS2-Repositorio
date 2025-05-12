@@ -51,12 +51,11 @@ public class Registrarse extends VistaRegistrarse{
 	}
 	
 	public void CodigodeverificacionRegistro() {
-		this._codigodeverificacionRegistro = new Codigo_de_verificacion_Registro(this);
-		//Falta añadir el código que envíe el codigo de verificación al correo
 		String email = this.getEmailTF().getValue();
 		String regex = "^[a-z0-9\\._-]+@[a-z0-9-.]+\\.[a-zA-Z]{2,}$";
 		if (email.matches(regex)) {
 			Pantalla.MainView.removeAll();
+			this._codigodeverificacionRegistro = new Codigo_de_verificacion_Registro(this);
 			Pantalla.MainView.add(this._codigodeverificacionRegistro);
 		} else
 			Notification.show("Por favor, ingresa un correo válido.");

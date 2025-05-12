@@ -55,8 +55,8 @@ public class Correo {
 	}
 	
 	private void enviarCorreo(String destinatario, String codigo) {
-	    final String remitente = "tuemail@gmail.com"; // Coloca tu correo
-	    final String contraseña = "tu_contraseña";    // ⚠ NO compartas tu contraseña en código público
+	    final String remitente = "tate111104@gmail.com"; // Coloca tu correo
+	    final String contraseña = "nhvflcjrelbnnbng";    // ⚠ NO compartas tu contraseña en código público
 
 	    Properties prop = new Properties();
 	    prop.put("mail.smtp.host", "smtp.gmail.com"); // Servidor SMTP de Gmail
