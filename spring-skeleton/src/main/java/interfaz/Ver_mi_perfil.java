@@ -9,7 +9,6 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent.JustifyContentMode;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
-import diagrama_bd.Usuario_Registrado;
 import twitter.MainView.Pantalla;
 
 public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
@@ -27,13 +26,13 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	public Modificar_perfil _modificarperfil;
 	public Publicar_un_tweet _publicaruntweet;
 
-	public Ver_mi_perfil(Encabezado_Usuario_Registrado encabezadoUsuarioRegistrado, Usuario_Registrado u) {
+	public Ver_mi_perfil(Encabezado_Usuario_Registrado encabezadoUsuarioRegistrado, diagrama_bd.Usuario_Registrado u) {
 		super(u);
 		this._encabezadoUsuarioRegistrado = encabezadoUsuarioRegistrado;
 		inicializar();
 	}
 	
-	public Ver_mi_perfil(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, Usuario_Registrado u) {
+	public Ver_mi_perfil(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, diagrama_bd.Usuario_Registrado u) {
 		super(u);
 		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
 		inicializar();

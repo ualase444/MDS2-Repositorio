@@ -1,20 +1,41 @@
 package interfaz;
 
+import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
+
 public class Ver_perfil_de_Usuario_NR_RE_Admin {
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Ver_perfil_de_Usuario_Administrador _verperfildeUsuarioAdministrador;
 	public Ver_perfil_de_Usuario_NR_RE _verperfildeUsuarioNRRE;
 	public Ver_mi_perfil _vermiperfil;
 
-	public void VerperfildeUsuarioAdministrador() {
-		throw new UnsupportedOperationException();
+	public diagrama_bd.Usuario_Registrado u;
+	public Ver_perfil_de_Usuario_NR_RE_Admin(Ver_perfil_de_Usuario verperfildeUsuario, diagrama_bd.Usuario_Registrado u) {
+		this._verperfildeUsuario = verperfildeUsuario;
+		this.u = u;
+	}
+	
+	public Ver_perfil_de_Usuario_NR_RE_Admin_comun redirigirVerPerfilUsuario() {
+		if(Usuario.tipoUsuario == TipoUsuario.ADMIN) {
+			return VerperfildeUsuarioAdministrador();
+		} else if (Usuario.user.equals(this.u)) {
+			return Vermiperfil();
+		} else
+			return VerperfildeUsuarioNRRE();
+	}
+	
+	public Ver_perfil_de_Usuario_Administrador VerperfildeUsuarioAdministrador() {
+		this._verperfildeUsuarioAdministrador = new Ver_perfil_de_Usuario_Administrador(this, this.u);
+		return this._verperfildeUsuarioAdministrador;
 	}
 
-	public void VerperfildeUsuarioNRRE() {
-		throw new UnsupportedOperationException();
+	public Ver_perfil_de_Usuario_NR_RE_comun VerperfildeUsuarioNRRE() {
+		this._verperfildeUsuarioNRRE = new Ver_perfil_de_Usuario_NR_RE(this, this.u);
+		return this._verperfildeUsuarioNRRE.redirigirVerPerfilUsuario();
 	}
 
-	public void Vermiperfil() {
-		throw new UnsupportedOperationException();
+	public Ver_mi_perfil Vermiperfil() {
+		this._vermiperfil = new Ver_mi_perfil(this, Usuario.user);
+		return this._vermiperfil;
 	}
 }

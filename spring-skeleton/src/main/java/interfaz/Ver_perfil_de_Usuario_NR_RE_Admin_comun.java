@@ -15,7 +15,7 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuar
 //	private Label _numSeguidos;
 	public Lista_de_tweets _listadetweets;
 
-	public Ver_perfil_de_Usuario_NR_RE_Admin_comun(Usuario_Autentificado u){
+	public Ver_perfil_de_Usuario_NR_RE_Admin_comun(diagrama_bd.Usuario_Registrado u){
 		super(u);
 		this._listadetweets = new Lista_de_tweets(this);
 		Listadetweets();

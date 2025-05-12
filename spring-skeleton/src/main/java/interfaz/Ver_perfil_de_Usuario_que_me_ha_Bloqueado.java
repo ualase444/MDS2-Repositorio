@@ -9,7 +9,7 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Listado_de_Usuarios _listadodeUsuarios;
 
-	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado(Ver_perfil_de_Usuario verperfildeUsuario, Usuario_Autentificado u) {
+	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado(Ver_perfil_de_Usuario verperfildeUsuario, diagrama_bd.Usuario_Registrado u) {
 		super(u);
 		this._verperfildeUsuario = verperfildeUsuario;
 		this.getBanearUsuario_BT().setVisible(false);
