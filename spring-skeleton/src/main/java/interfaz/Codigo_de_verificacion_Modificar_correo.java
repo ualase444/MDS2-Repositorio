@@ -13,23 +13,30 @@ public class Codigo_de_verificacion_Modificar_correo extends VistaCodigodeverifi
 //	private Button _siguiente;
 	public Modificar_perfil _modificarperfil;
 	public Modificado_perfil_con_exito _modificadoperfilconexito;
-
+	public Correo _correo;
+	
 	public Codigo_de_verificacion_Modificar_correo(Modificar_perfil modificarperfil) {
 		this._modificarperfil = modificarperfil;
 		this.getMensajeError_LY().setVisible(false);
-		//Aquí iría el código del botón Reenviar código
+		this._correo = new Correo(this, _modificarperfil.getEmail_TF().getValue());
+		
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);
+		});
+		this.getReenviarCodigoBT().addClickListener(event -> {
+			this._correo = null;
+			this._correo = new Correo(this, _modificarperfil.getEmail_TF().getValue());
 		});
 		this.getSiguienteBT().addClickListener(event -> Validarcambiodecorreo());
 	}
 	
 	public void Validarcambiodecorreo() {
-		/*
-		 * Primero habría que validar el codigo y si está bien pasar de pantalla
-		 */
-		Modificadoperfilconexito();
+		this.getMensajeError_LY().setVisible(false);
+		if (this.getCodigoVerificacionTextField().getValue().equals(this._correo.getCodigo())) {
+			Modificadoperfilconexito();
+		} else
+			this.getMensajeError_LY().setVisible(true);
 	}
 
 	public void Modificadoperfilconexito() {

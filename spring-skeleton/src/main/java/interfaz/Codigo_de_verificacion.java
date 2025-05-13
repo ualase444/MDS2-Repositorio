@@ -18,7 +18,7 @@ public class Codigo_de_verificacion extends VistaCodigodeverificacion{
 	public Codigo_de_verificacion(Recuperar_contrasena recuperarcontrasena) {
 		this._recuperarcontrasena = recuperarcontrasena;
 		this.getMensajeError_LY().setVisible(false);
-		this._correo = new Correo(this, recuperarcontrasena.getEmailTF().getValue());
+		this._correo = new Correo(this, this._recuperarcontrasena.getEmailTF().getValue());
 		this.getCancelar_BT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(this._recuperarcontrasena);

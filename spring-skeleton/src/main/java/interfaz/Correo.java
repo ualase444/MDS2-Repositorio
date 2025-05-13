@@ -17,7 +17,8 @@ import jakarta.mail.internet.MimeMessage;
 public class Correo {
 	public Codigo_de_verificacion _codigodeverificacion;
 	public Codigo_de_verificacion_Registro _codigodeverificacionRegistro;
-
+	public Codigo_de_verificacion_Modificar_correo _codigodeverificacionmodificarcorreo;
+	
 	private String codigo;
 	public Correo(Codigo_de_verificacion codigodeverificacion, String email) {
 		this._codigodeverificacion = codigodeverificacion;
@@ -29,6 +30,11 @@ public class Correo {
 		ValidacionverificacionRegistro(email);
 	}
 	
+	public Correo(Codigo_de_verificacion_Modificar_correo codigodeverificacionmodificarcorreo, String email) {
+		this._codigodeverificacionmodificarcorreo = codigodeverificacionmodificarcorreo;
+		Validarcambiodecorreo(email);
+	}
+	
 	public void ValidacionverificacionRegistro(String email) {
 		this.codigo = generarCodigo();
 		enviarCorreo(email, codigo);
@@ -36,6 +42,12 @@ public class Correo {
 	}
 
 	public void Validacionverificacion(String email) {
+		this.codigo = generarCodigo();
+		enviarCorreo(email, codigo);
+		Notification.show("Código enviado a " + email); // Muestra el mensaje
+	}
+	
+	public void Validarcambiodecorreo(String email) {
 		this.codigo = generarCodigo();
 		enviarCorreo(email, codigo);
 		Notification.show("Código enviado a " + email); // Muestra el mensaje
