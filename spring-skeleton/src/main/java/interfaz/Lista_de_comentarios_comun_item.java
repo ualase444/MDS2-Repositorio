@@ -1,7 +1,7 @@
 package interfaz;
 
+import diagrama_BD.Comentario;
 import vistas.VistaListadecomentarioscomun_item;
-import diagrama_bd.Comentario;
 
 public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomun_item{
 //	private Label _numMegusta;

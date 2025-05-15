@@ -11,8 +11,8 @@ public class DropMDS12425PFMurilloSuanesDatabaseSchema {
 			System.out.println("Are you sure to drop table(s)? (Y/N)");
 			java.io.BufferedReader reader = new java.io.BufferedReader(new java.io.InputStreamReader(System.in));
 			if (reader.readLine().trim().toUpperCase().equals("Y")) {
-				ORMDatabaseInitiator.dropSchema(diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance());
-				diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+				ORMDatabaseInitiator.dropSchema(diagrama_BD.MDS12425PFMurilloSuanesPersistentManager.instance());
+				diagrama_BD.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 			}
 			
 		}

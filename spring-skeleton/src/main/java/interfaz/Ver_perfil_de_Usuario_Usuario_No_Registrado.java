@@ -9,7 +9,7 @@ public class Ver_perfil_de_Usuario_Usuario_No_Registrado extends Ver_perfil_de_U
 	public API_Google _aPIGoogle;
 	public Iniciar_Sesion _iniciarSesion;
 
-	public Ver_perfil_de_Usuario_Usuario_No_Registrado(Ver_perfil_de_Usuario_NR_RE verperfildeUsuarioNRRE, diagrama_bd.Usuario_Registrado u) {
+	public Ver_perfil_de_Usuario_Usuario_No_Registrado(Ver_perfil_de_Usuario_NR_RE verperfildeUsuarioNRRE, diagrama_BD.Usuario_Registrado u) {
 		super(u);
 		this._verperfildeUsuarioNRRE = verperfildeUsuarioNRRE;
 		
