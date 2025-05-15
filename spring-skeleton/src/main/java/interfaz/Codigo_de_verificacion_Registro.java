@@ -19,7 +19,7 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 	public Codigo_de_verificacion_Registro(Registrarse registrarse) {
 		this._registrarse = registrarse;
 		this.getMensajeError_LY().setVisible(false);
-		this._correo = new Correo(this, registrarse.getEmailTF().getValue());
+		this._correo = new Correo(this, this._registrarse.getEmailTF().getValue());
 		
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
