@@ -11,18 +11,11 @@ License Type: Academic
    	<!-- properties -->
 		<property name="dialect">org.hibernate.dialect.MySQL5InnoDBDialect</property>
 		<property name="connection.driver_class">com.mysql.cj.jdbc.Driver</property>
-		<property name="connection.url">jdbc:mysql://localhost:3307/bd_mds2_twitter</property>
+		<property name="connection.url">jdbc:mysql://localhost:3306/bd_mds2_twitter</property>
 		<property name="connection.username">root</property>
-		<property name="connection.password"></property>
+		<property name="connection.password">root</property>
 		<property name="show_sql">false</property>
 		<property name="query.substitutions">true 1, false 0, yes 'Y', no 'N'</property>
 		<!-- mapping files -->
-		<mapping resource="ormmapping/diagrama_bd/Comentario.hbm.xml" />
-		<mapping resource="ormmapping/diagrama_bd/Documento.hbm.xml" />
-		<mapping resource="ormmapping/diagrama_bd/Hashtag.hbm.xml" />
-		<mapping resource="ormmapping/diagrama_bd/PropiedadesBaneo.hbm.xml" />
-		<mapping resource="ormmapping/diagrama_bd/Retweet.hbm.xml" />
-		<mapping resource="ormmapping/diagrama_bd/Tweet.hbm.xml" />
-		<mapping resource="ormmapping/diagrama_bd/Usuario_Autentificado.hbm.xml" />
 	</session-factory>
 </hibernate-configuration>

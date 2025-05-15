@@ -1,6 +1,6 @@
 package interfaz;
 
-import diagrama_bd.Hashtag;
+import diagrama_BD.Hashtag;
 
 public class Acceder_a_Hashtag_Usuario_No_Registrado extends Acceder_a_Hashtag {
 	public Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item _listadeHashtagsInicioUsuarioNoRegistrado;

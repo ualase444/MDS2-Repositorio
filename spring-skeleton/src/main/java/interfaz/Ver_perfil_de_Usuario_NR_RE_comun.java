@@ -2,7 +2,7 @@ package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
-import diagrama_bd.Usuario_Registrado;
+import diagrama_BD.Usuario_Registrado;
 
 public class Ver_perfil_de_Usuario_NR_RE_comun extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 //	private Label _listadoDeUsuarios;

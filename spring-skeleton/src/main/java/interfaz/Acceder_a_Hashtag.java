@@ -1,8 +1,9 @@
 package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
+import diagrama_BD.Hashtag;
 import vistas.VistaAccederahashtag;
-import diagrama_bd.Hashtag;
 
 public class Acceder_a_Hashtag extends VistaAccederahashtag{
 //	private Label _nombreHashtag;

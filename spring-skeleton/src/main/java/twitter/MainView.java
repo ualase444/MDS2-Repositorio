@@ -109,8 +109,8 @@ public class MainView extends VerticalLayout {
 	}
 	
 	public static class Usuario{
-		public static diagrama_bd.Usuario_Registrado user;
-		public static diagrama_bd.Administrador admin;
+		public static diagrama_BD.Usuario_Registrado user;
+		public static diagrama_BD.Administrador admin;
 		public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
 	}
 	
