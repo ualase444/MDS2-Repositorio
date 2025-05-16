@@ -8,6 +8,8 @@ import diagrama_BD.BD_Usuario_Registrado;
 
 import java.util.Date;
 
+import org.orm.PersistentException;
+
 import diagrama_BD.BD_Administrador;
 import interfaz.Usuario_No_Registrado;
 // import interfaz.Usuario_Registrado;
@@ -45,8 +47,14 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		throw new UnsupportedOperationException();
 	}
 
-	public diagrama_BD.Usuario_Registrado validacionCorreo(String aCorreoElectronico) {
-		throw new UnsupportedOperationException();
+	public diagrama_BD.Usuario_Registrado validacionCorreo(String correoElectronico) {
+		try {
+			return this._bd_userR.validacionCorreo(correoElectronico);
+		} catch (PersistentException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		return null;
 	}
 
 	public diagrama_BD.Usuario_Registrado validacionContrasena(String aContrasena) {
