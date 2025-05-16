@@ -7,6 +7,7 @@ import java.util.Properties;
 
 import com.vaadin.flow.component.notification.Notification;
 
+import basededatos.iUsuarioRegistrado;
 import twitter.MainView.Pantalla;
 import vistas.VistaRegistrarse;
 
@@ -54,9 +55,13 @@ public class Registrarse extends VistaRegistrarse{
 		String email = this.getEmailTF().getValue();
 		String regex = "^[a-z0-9\\._-]+@[a-z0-9-.]+\\.[a-zA-Z]{2,}$";
 		if (email.matches(regex)) {
-			Pantalla.MainView.removeAll();
-			this._codigodeverificacionRegistro = new Codigo_de_verificacion_Registro(this);
-			Pantalla.MainView.add(this._codigodeverificacionRegistro);
+			basededatos.BDPrincipal bd = new basededatos.BDPrincipal();
+			if (bd.validacionCorreo(email) == null) {
+				Pantalla.MainView.removeAll();
+				this._codigodeverificacionRegistro = new Codigo_de_verificacion_Registro(this);
+				Pantalla.MainView.add(this._codigodeverificacionRegistro);
+			} else
+				Notification.show("Este correo ya está registrado, ingresa un correo válido.");
 		} else
 			Notification.show("Por favor, ingresa un correo válido.");
 	}
