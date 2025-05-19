@@ -8,9 +8,9 @@ import diagrama_BD.Tweet;
 
 public interface iAdministrador {
 
-	public Administrador banear(int aId_administrador, int aId_usuarioBaneado, int aDuracionBaneo, Date aFechaInicioBaneo);
+	public Administrador banear(int id_administrador, int id_usuarioBaneado, int duracionBaneo, Date fechaInicioBaneo);
 
-	public Administrador eliminarUsuario(int aId_usuario);
+	public void eliminarUsuario(int id_usuario);
 
 	public Usuario_Registrado[] cargarUsuarios();
 

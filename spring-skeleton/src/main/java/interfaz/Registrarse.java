@@ -1,14 +1,9 @@
 package interfaz;
 
-import java.security.SecureRandom;
-import jakarta.mail.*;
-import jakarta.mail.internet.*;
-import java.util.Properties;
-
 import com.vaadin.flow.component.notification.Notification;
 
-import basededatos.iUsuarioRegistrado;
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaRegistrarse;
 
 public class Registrarse extends VistaRegistrarse{
@@ -55,8 +50,7 @@ public class Registrarse extends VistaRegistrarse{
 		String email = this.getEmailTF().getValue();
 		String regex = "^[a-z0-9\\._-]+@[a-z0-9-.]+\\.[a-zA-Z]{2,}$";
 		if (email.matches(regex)) {
-			basededatos.BDPrincipal bd = new basededatos.BDPrincipal();
-			if (bd.validacionCorreo(email) == null) {
+			if (Usuario.iUsuarioNoRegistrado.validacionCorreo(email) == null) {
 				Pantalla.MainView.removeAll();
 				this._codigodeverificacionRegistro = new Codigo_de_verificacion_Registro(this);
 				Pantalla.MainView.add(this._codigodeverificacionRegistro);

@@ -12,6 +12,8 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.Route;
 
+import basededatos.*;
+
 import interfaz.Acceder_a_Hashtag_Usuario_No_Registrado;
 import interfaz.Administrador;
 import interfaz.Cambio_de_contrasena;
@@ -112,6 +114,9 @@ public class MainView extends VerticalLayout {
 		public static diagrama_BD.Usuario_Registrado user;
 		public static diagrama_BD.Administrador admin;
 		public static TipoUsuario tipoUsuario = TipoUsuario.NO_REGISTRADO;
+		public static iAdministrador iAdministrador = new BDPrincipal();
+		public static iUsuarioRegistrado iUsuarioRegistrado = new BDPrincipal();
+		public static iUsuarioNoRegistrado iUsuarioNoRegistrado = new BDPrincipal();
 	}
 	
     public MainView(@Autowired GreetService service) {

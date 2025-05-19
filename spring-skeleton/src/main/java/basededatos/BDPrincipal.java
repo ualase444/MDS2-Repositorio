@@ -18,14 +18,15 @@ import interfaz.Usuario_No_Registrado;
 // import diagrama_BD.Administrador;
 import diagrama_BD.Hashtag;
 import diagrama_BD.Tweet;
+import diagrama_BD.Usuario_Registrado;
 
 public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iAdministrador {
-	public BD_Hashtag _bd_hashtag;
-	public BD_Tweet _bd_tweet;
-	public BD_Documento _bd_documento;
-	public BD_Comentario _bd_comentario;
-	public BD_Usuario_Registrado _bd_userR;
-	public BD_Administrador _bd_prin_admin;
+	public BD_Hashtag _bd_hashtag = new BD_Hashtag();
+	public BD_Tweet _bd_tweet = new BD_Tweet();
+	public BD_Documento _bd_documento = new BD_Documento();
+	public BD_Comentario _bd_comentario = new BD_Comentario();
+	public BD_Usuario_Registrado _bd_userR = new BD_Usuario_Registrado();
+	public BD_Administrador _bd_prin_admin = new BD_Administrador();
 
 	public Usuario_No_Registrado get_UsuarioNoRegistrado() {
 		throw new UnsupportedOperationException();
@@ -57,8 +58,9 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		return null;
 	}
 
-	public diagrama_BD.Usuario_Registrado validacionContrasena(String aContrasena) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado cambioContrasena(int id_usuario, String contrasena) {
+		// TODO Auto-generated method stub
+		return null;
 	}
 
 	public diagrama_BD.Usuario_Registrado registrar(String aNickname, String aDescripcion, String aImagenFondoURL, String aFotoPerfilURL, String aCorreoElectronico, String aContrasena) {
@@ -121,11 +123,12 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		throw new UnsupportedOperationException();
 	}
 
-	public diagrama_BD.Administrador eliminarUsuario(int aId_usuario) {
+	public void eliminarUsuario(int id_usuario) {
 		throw new UnsupportedOperationException();
 	}
 
 	public Tweet[] cargarTweets() {
 		throw new UnsupportedOperationException();
 	}
+
 }
