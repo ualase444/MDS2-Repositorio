@@ -42,8 +42,21 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 
-	public Usuario_Registrado validacionContrasena(String contrasena) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado validacionContrasena(int id_usuario, String contrasena) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			user.setContrasena(contrasena);
+			Usuario_RegistradoDAO.save(user);
+			t.commit();
+		} catch (Exception e) {
+			user = null;
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
 	public Usuario_Registrado registrar(String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena) throws PersistentException {
@@ -51,7 +64,7 @@ public class BD_Usuario_Registrado {
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			user = Usuario_RegistradoDAO.createUsuario_Registrado();
+			user = Usuario_RegistradoDAO.loadUsuario_RegistradoByQuery("CorreoElectronico = '" + correoElectronico + "'", null);
 			user.setNickname(nickname);
 			user.setDescripcion(descripcion);
 			user.setImagenFondoURL(imagenFondoURL);
@@ -61,26 +74,88 @@ public class BD_Usuario_Registrado {
 			Usuario_RegistradoDAO.save(user);
 			t.commit();
 		} catch (Exception e) {
+			user = null;
 			t.rollback();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 		return user;
 	}
 
-	public Usuario_Registrado modificarPerfilSimple(int aId_usuario, String aNickname, String aDescripcion, String aImagenFondoURL, String aFotoPerfilURL, String aContrasena) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado modificarPerfilSimple(int id_usuario, String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String contrasena) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			user.setNickname(nickname);
+			user.setDescripcion(descripcion);
+			user.setImagenFondoURL(imagenFondoURL);
+			user.setFotoPerfilURL(fotoPerfilURL);
+			user.setContrasena(contrasena);
+			Usuario_RegistradoDAO.save(user);
+			t.commit();
+		} catch (Exception e) {
+			user = null;
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public Usuario_Registrado modificarPerfilCompleto(int aId_usuario, String aNickname, String aDescripcion, String aImagenFondoURL, String aFotoPerfilURL, String aCorreoElectronico, String aContrasena) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado modificarPerfilCompleto(int id_usuario, String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			user.setNickname(nickname);
+			user.setDescripcion(descripcion);
+			user.setImagenFondoURL(imagenFondoURL);
+			user.setFotoPerfilURL(fotoPerfilURL);
+			user.setCorreoElectronico(correoElectronico);
+			user.setContrasena(contrasena);
+			Usuario_RegistradoDAO.save(user);
+			t.commit();
+		} catch (Exception e) {
+			user = null;
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public Usuario_Registrado seguir(int aId_usuario, int aId_usuarioSeguido, Date aFechaSeguimiento) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado seguir(int id_usuario, int id_usuarioSeguido, Date fechaSeguimiento) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Usuario_Registrado usuario_seguido = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuarioSeguido);
+			PropiedadesSeguidos cp = PropiedadesSeguidosDAO.createPropiedadesSeguidos();
+			cp.setSeguidoresUsuario_registrado(user);
+			cp.setSeguidosUsuario_registrado(usuario_seguido);
+			cp.setFecha(fechaSeguimiento);
+			PropiedadesSeguidosDAO.save(cp);
+			t.commit();
+		} catch (Exception e) {
+			user = null;
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public Administrador eliminarUsuario(int aId_usuario) {
-		throw new UnsupportedOperationException();
+	public void eliminarUsuario(int id_usuario) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Usuario_RegistradoDAO.delete(user);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
 	}
 
 	public Usuario_Registrado darMeGustaTweet(int aId_usuario, int aId_tweet) {

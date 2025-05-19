@@ -8,29 +8,29 @@ import diagrama_BD.Hashtag;
 
 public interface iUsuarioRegistrado {
 
-	public Usuario_Registrado modificarPerfilSimple(int aId_usuario, String aNickname, String aDescripcion, String aImagenFondoURL, String aFotoPerfilURL, String aContrasena);
+	public Usuario_Registrado modificarPerfilSimple(int id_usuario, String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String contrasena);
 
-	public Usuario_Registrado modificarPerfilCompleto(int aId_usuario, String aNickname, String aDescripcion, String aImagenFondoURL, String aFotoPerfilURL, String aCorreoElectronico, String aContrasena);
+	public Usuario_Registrado modificarPerfilCompleto(int id_usuario, String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena);
 
-	public Usuario_Registrado publicarTweet(int aId_usuario, String aContenidoTweet, Date aFechaPublicacion, String aURLDocumento, String aTipoDocumento, String[] aHashtags, String[] aMenciones);
+	public Usuario_Registrado publicarTweet(int id_usuario, String contenidoTweet, Date fechaPublicacion, String URLDocumento, String tipoDocumento, String[] hashtags, String[] menciones);
 
-	public Usuario_Registrado publicarComentario(int aId_usuario, String aContenidoComentario, String aURLDocumento, Date aFechaPublicacion);
+	public Usuario_Registrado publicarComentario(int id_usuario, String contenidoComentario, String URLDocumento, Date fechaPublicacion);
 
-	public Usuario_Registrado seguir(int aId_usuario, int aId_usuarioSeguido, Date aFechaSeguimiento);
+	public Usuario_Registrado seguir(int id_usuario, int id_usuarioSeguido, Date fechaSeguimiento);
 
-	public boolean eliminarPerfil(int aId_usuario);
+	public boolean eliminarPerfil(int id_usuario);
 
-	public Usuario_Registrado darMeGustaTweet(int aId_usuario, int aId_tweet);
+	public Usuario_Registrado darMeGustaTweet(int id_usuario, int id_tweet);
 
-	public Usuario_Registrado bloquear(int aId_usuario, int aId_usuarioBloqueado);
+	public Usuario_Registrado bloquear(int id_usuario, int id_usuarioBloqueado);
 
-	public Usuario_Registrado darRetweet(int aId_usuario, int aId_tweet, Date aFechaPublicacion);
+	public Usuario_Registrado darRetweet(int id_usuario, int id_tweet, Date fechaPublicacion);
 
-	public Usuario_Registrado publicarRetweet(int aId_usuario, int aId_tweetRetweeteado, String aContenidoRetweet, String aURLDocumento, String aTipoDocumento, Date aFechaPublicacion, String[] aHashtags, String[] aMenciones);
+	public Usuario_Registrado publicarRetweet(int id_usuario, int id_tweetRetweeteado, String contenidoRetweet, String URLDocumento, String tipoDocumento, Date fechaPublicacion, String[] hashtags, String[] menciones);
 
 	public Usuario_Registrado[] cargarUsuarios();
 
 	public Hashtag[] cargarHashtags();
 
-	public Usuario_Registrado darMeGustaComentario(int aId_usuario, int aId_comentario);
+	public Usuario_Registrado darMeGustaComentario(int id_usuario, int id_comentario);
 }
