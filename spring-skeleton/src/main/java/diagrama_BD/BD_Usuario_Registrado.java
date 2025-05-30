@@ -43,21 +43,18 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 
-	public Usuario_Registrado cambiarContrasena(int id_usuario, String contrasena) throws PersistentException {
-		Usuario_Registrado user = null;
+	public void cambiarContrasena(int id_usuario, String contrasena) throws PersistentException {
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Usuario_Registrado user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
 			user.setContrasena(contrasena);
 			Usuario_RegistradoDAO.save(user);
 			t.commit();
 		} catch (Exception e) {
-			user = null;
 			t.rollback();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
-		return user;
 	}
 
 	public Usuario_Registrado registrar(String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena) throws PersistentException {
