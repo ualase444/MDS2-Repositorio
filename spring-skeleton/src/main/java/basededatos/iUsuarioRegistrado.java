@@ -18,7 +18,7 @@ public interface iUsuarioRegistrado {
 
 	public Usuario_Registrado seguir(int id_usuario, int id_usuarioSeguido, Date fechaSeguimiento);
 
-	public boolean eliminarPerfil(int id_usuario);
+	public void eliminarPerfil(int id_usuario);
 
 	public Usuario_Registrado darMeGustaTweet(int id_usuario, int id_tweet);
 

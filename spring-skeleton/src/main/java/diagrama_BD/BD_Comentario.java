@@ -10,7 +10,7 @@ public class BD_Comentario {
 	public BDPrincipal _bd_prin_comentario;
 	public Vector<Comentario> _contiene_comentario = new Vector<Comentario>();
 
-	public int nuevoComentario(int aId_usuario, String aContenidoComentario, Date aFechaPublicacion) {
+	public int nuevoComentario(int id_usuario, String contenidoComentario, Date fechaPublicacion) {
 		throw new UnsupportedOperationException();
 	}
 }

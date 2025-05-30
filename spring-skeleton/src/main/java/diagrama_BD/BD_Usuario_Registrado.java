@@ -3,6 +3,7 @@ package diagrama_BD;
 import basededatos.BDPrincipal;
 
 import java.util.Date;
+import java.util.List;
 import java.util.Vector;
 
 import org.orm.PersistentException;
@@ -42,7 +43,7 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 
-	public Usuario_Registrado validacionContrasena(int id_usuario, String contrasena) throws PersistentException {
+	public Usuario_Registrado cambiarContrasena(int id_usuario, String contrasena) throws PersistentException {
 		Usuario_Registrado user = null;
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
@@ -156,33 +157,114 @@ public class BD_Usuario_Registrado {
 		} catch (Exception e) {
 			t.rollback();
 		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 	}
 
-	public Usuario_Registrado darMeGustaTweet(int aId_usuario, int aId_tweet) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado darMeGustaTweet(int id_usuario, int id_tweet) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
+			user.me_gusta_tweets.add(tweet);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public Usuario_Registrado bloquear(int aId_usuario, int aId_usuarioBloqueado) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado bloquear(int id_usuario, int id_usuarioBloqueado) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Usuario_Registrado bloqueado = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuarioBloqueado);
+			user.bloqueados.add(bloqueado);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public Usuario_Registrado darRetweet(int aId_usuario, int aId_tweet, Date aFechaPublicacion) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado darRetweet(int id_usuario, int id_tweet, Date fechaPublicacion) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
+			Retweet retweet = RetweetDAO.createRetweet();
+			retweet.setUsuario_Registrado(user);
+			retweet.setTweet(tweet);
+			retweet.setFechaPublicacion(fechaPublicacion);
+			RetweetDAO.save(retweet);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public Usuario_Registrado[] cargarUsuarios() {
-		throw new UnsupportedOperationException();
+	public List<Usuario_Registrado> cargarUsuarios() throws PersistentException {
+		List<Usuario_Registrado> usuarios = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			usuarios = Usuario_RegistradoDAO.queryUsuario_Registrado(null, null);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		return usuarios;
 	}
 
-	public Usuario_Registrado obtenerUsuarioByID(int aId_usuario) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado obtenerUsuarioByID(int id_usuario) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		return user;
 	}
 
-	public Usuario_Registrado darMeGustaComentario(int aId_usuario, int aId_comentario) {
-		throw new UnsupportedOperationException();
+	public Usuario_Registrado darMeGustaComentario(int id_usuario, int id_comentario) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Comentario comentario = ComentarioDAO.getComentarioByORMID(id_comentario);
+			user.me_gusta_Comentarios.add(comentario);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
 	}
 
-	public boolean eliminarPerfil(int aId_usuario) {
-		throw new UnsupportedOperationException();
+	public void eliminarPerfil(int id_usuario) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Usuario_RegistradoDAO.delete(user);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 	}
 }

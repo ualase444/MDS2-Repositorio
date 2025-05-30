@@ -95,7 +95,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		throw new UnsupportedOperationException();
 	}
 
-	public boolean eliminarPerfil(int aId_usuario) {
+	public void eliminarPerfil(int aId_usuario) {
 		throw new UnsupportedOperationException();
 	}
 
