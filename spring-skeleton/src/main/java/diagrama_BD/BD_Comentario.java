@@ -34,4 +34,18 @@ public class BD_Comentario {
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 		return id_comentario;
 	}
+	
+	public void eliminarComentario(int id_comentario) throws PersistentException {
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			Comentario comentario = ComentarioDAO.getComentarioByORMID(id_comentario);
+			ComentarioDAO.delete(comentario);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+	}
+	
 }
