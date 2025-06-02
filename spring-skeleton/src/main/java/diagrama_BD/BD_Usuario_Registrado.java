@@ -209,12 +209,12 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 
-	public List<Usuario_Registrado> cargarUsuarios() throws PersistentException {
-		List<Usuario_Registrado> usuarios = null;
+	public Usuario_Registrado[] cargarUsuarios() throws PersistentException {
+		Usuario_Registrado[] usuarios = null;
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			usuarios = Usuario_RegistradoDAO.queryUsuario_Registrado(null, null);
+			usuarios = Usuario_RegistradoDAO.listUsuario_RegistradoByQuery(null, null);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
@@ -251,17 +251,4 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 
-	public void eliminarPerfil(int id_usuario) throws PersistentException {
-		Usuario_Registrado user = null;
-		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
-				.getSession().beginTransaction();
-		try {
-			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
-			Usuario_RegistradoDAO.delete(user);
-			t.commit();
-		} catch (Exception e) {
-			t.rollback();
-		}
-		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
-	}
 }

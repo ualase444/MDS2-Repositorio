@@ -32,12 +32,12 @@ public class BD_Hashtag {
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 	}
 
-	public List<Hashtag> cargarHashtags() throws PersistentException {
-		List<Hashtag> hashtags = null;
+	public Hashtag[] cargarHashtags() throws PersistentException {
+		Hashtag[] hashtags = null;
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			hashtags = HashtagDAO.queryHashtag(null, null);
+			hashtags = HashtagDAO.listHashtagByQuery(null, null);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
