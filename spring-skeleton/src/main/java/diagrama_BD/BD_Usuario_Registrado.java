@@ -256,7 +256,9 @@ public class BD_Usuario_Registrado {
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
+			user.me_gusta_tweets.remove(tweet);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
@@ -270,7 +272,9 @@ public class BD_Usuario_Registrado {
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Comentario comentario = ComentarioDAO.getComentarioByORMID(id_comentario);
+			user.me_gusta_Comentarios.remove(comentario);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
