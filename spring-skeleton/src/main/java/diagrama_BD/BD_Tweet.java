@@ -27,4 +27,8 @@ public class BD_Tweet {
 		throw new UnsupportedOperationException();
 	}
 	
+	public Usuario_Registrado eliminarRetweet(int id_usuario, int id_tweet) {
+		throw new UnsupportedOperationException();
+	}
+	
 }

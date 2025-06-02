@@ -251,4 +251,32 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 
+	public Usuario_Registrado eliminarMgTweet(int id_usuario, int id_tweet) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
+	}
+	
+	public Usuario_Registrado eliminarMgComentario(int id_usuario, int id_comentario) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
+	}
+	
 }

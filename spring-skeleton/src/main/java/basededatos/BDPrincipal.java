@@ -207,7 +207,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public diagrama_BD.Usuario_Registrado eliminarMgTweet(int id_usuario, int id_tweet) {
 		try {
-			
+			return this.bd_userR.eliminarMgTweet(id_usuario, id_tweet);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -216,7 +216,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public diagrama_BD.Usuario_Registrado eliminarRetweet(int id_usuario, int id_tweet) {
 		try {
-			
+			return this.bd_tweet.eliminarRetweet(id_usuario, id_tweet);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -225,7 +225,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public diagrama_BD.Usuario_Registrado eliminarMgComentario(int id_usuario, int id_comentario) {
 		try {
-			
+			return this.bd_userR.eliminarMgComentario(id_usuario, id_comentario);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
