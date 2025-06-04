@@ -265,4 +265,13 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 			e.printStackTrace();
 		}
 	}
+	
+	public void eliminarComentario(int id_comentario) {
+		try {
+			this.bd_comentario.eliminarComentario(id_comentario);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+	}
+	
 }

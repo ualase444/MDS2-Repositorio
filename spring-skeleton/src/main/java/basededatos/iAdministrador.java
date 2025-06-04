@@ -18,4 +18,6 @@ public interface iAdministrador {
 	public diagrama_BD.Tweet[] cargarTweets();
 
 	public void eliminarTweet(int id_tweet);
+	
+	public void eliminarComentario(int id_comentario);
 }

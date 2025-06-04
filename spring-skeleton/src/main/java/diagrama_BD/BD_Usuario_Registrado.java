@@ -197,6 +197,7 @@ public class BD_Usuario_Registrado {
 			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
 			Retweet retweet = RetweetDAO.createRetweet();
+			retweet.setTipo("Simple");
 			retweet.setUsuario_Registrado(user);
 			retweet.setTweet(tweet);
 			retweet.setFechaPublicacion(fechaPublicacion);
