@@ -97,7 +97,7 @@ public class MainView extends VerticalLayout {
      *            bean.
      */
 	
-	Ver_perfil_de_Usuario_Usuario_No_Registrado user = new Ver_perfil_de_Usuario_Usuario_No_Registrado(null, null);
+	Usuario_No_Registrado user = new Usuario_No_Registrado(this);
 	
 	public enum TipoUsuario{
 		NO_REGISTRADO,

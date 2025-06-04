@@ -2,6 +2,7 @@ package interfaz;
 
 import twitter.MainView;
 import twitter.MainView.Pantalla;
+import twitter.MainView.TipoUsuario;
 import twitter.MainView.Usuario;
 import vistas.VistaIniciarsesion;
 
@@ -77,10 +78,18 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 		this.getMensajeError_LY().setVisible(false);
 		/*
 		 * Hay que verificar si las credenciales son correctas en la base de datos
-		 * y si son correctas, posteriormente actualizar el valor de static Usuario
+		 * y posteriormente actualizar el valor de static Usuario
 		 */
 		Usuario.user = Usuario.iUsuarioNoRegistrado.login(this.getNombreUsuarioTF().getValue(), this.getContrasenaPF().getValue());
-		throw new UnsupportedOperationException();
+		if(Usuario.user == null) {
+			this.getMensajeError_LY().setVisible(true);
+		} else {
+			Usuario.tipoUsuario = TipoUsuario.REGISTRADO;
+			Usuario_Registrado inicioRegistrado = new Usuario_Registrado((MainView) Pantalla.MainView);
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(inicioRegistrado);
+		}
 	}
 
 	public void Registrarse() {

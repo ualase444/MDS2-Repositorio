@@ -62,7 +62,7 @@ public class BD_Usuario_Registrado {
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			user = Usuario_RegistradoDAO.loadUsuario_RegistradoByQuery("CorreoElectronico = '" + correoElectronico + "'", null);
+			user = Usuario_RegistradoDAO.createUsuario_Registrado();
 			user.setNickname(nickname);
 			user.setDescripcion(descripcion);
 			user.setImagenFondoURL(imagenFondoURL);
