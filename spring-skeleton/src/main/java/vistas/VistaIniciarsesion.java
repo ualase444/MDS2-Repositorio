@@ -8,6 +8,7 @@ import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.checkbox.Checkbox;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.PasswordField;
 
 @Tag("vista-iniciarsesion")
 @JsModule("./views/vista-iniciarsesion.ts")
@@ -15,8 +16,6 @@ public class VistaIniciarsesion extends LitTemplate {
 
     @Id("nombreUsuarioTF")
 	private TextField nombreUsuarioTF;
-	@Id("contrasenaTF")
-	private TextField contrasenaTF;
 	@Id("recordarContrasenaCheckBox")
 	private Checkbox recordarContrasenaCheckBox;
 	@Id("contrasenaOlvidadaBT")
@@ -31,7 +30,8 @@ public class VistaIniciarsesion extends LitTemplate {
 	private Button cancelarBT;
 	@Id("mensajeError_LY")
 	private HorizontalLayout mensajeError_LY;
-
+	@Id("contrasenaPF")
+	private PasswordField contrasenaPF;
 	public VistaIniciarsesion() {
         // You can initialise any data required for the connected UI components here.
     }
@@ -44,12 +44,12 @@ public class VistaIniciarsesion extends LitTemplate {
 		this.nombreUsuarioTF = nombreUsuarioTF;
 	}
 
-	public TextField getContrasenaTF() {
-		return contrasenaTF;
+	public PasswordField getContrasenaPF() {
+		return contrasenaPF;
 	}
 
-	public void setContrasenaTF(TextField contrasenaTF) {
-		this.contrasenaTF = contrasenaTF;
+	public void setContrasenaPF(PasswordField contrasenaPF) {
+		this.contrasenaPF = contrasenaPF;
 	}
 
 	public Checkbox getRecordarContrasenaCheckBox() {

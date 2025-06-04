@@ -30,9 +30,9 @@ public class Cambio_de_contrasena extends VistaCambiodecontrasena{
 		this.getErrorFormatoContrasena_LY().setVisible(false);
 		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		String regex = "^(?=.*[A-Z])(?=.*[¡!¿?@#$%^_\\+=;`<>&]).{8,14}$";
-		if (!this.getNuevaContrasenaTextField().getValue().matches(regex)) {
+		if (!this.getNuevaContrasenaPF().getValue().matches(regex)) {
 			this.getErrorFormatoContrasena_LY().setVisible(true);
-		} else if (!this.getNuevaContrasenaTextField().getValue().equals(this.getRepetirContrasenaTextField().getValue())) {
+		} else if (!this.getNuevaContrasenaPF().getValue().equals(this.getRepetirContrasenaPF().getValue())) {
 			this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		} else {
 			/*
