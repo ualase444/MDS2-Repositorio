@@ -2,6 +2,7 @@ package interfaz;
 
 import twitter.MainView;
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaIniciarsesion;
 
 public class Iniciar_Sesion extends VistaIniciarsesion{
@@ -78,6 +79,7 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 		 * Hay que verificar si las credenciales son correctas en la base de datos
 		 * y si son correctas, posteriormente actualizar el valor de static Usuario
 		 */
+		Usuario.user = Usuario.iUsuarioNoRegistrado.login(this.getNombreUsuarioTF().getValue(), this.getContrasenaPF().getValue());
 		throw new UnsupportedOperationException();
 	}
 

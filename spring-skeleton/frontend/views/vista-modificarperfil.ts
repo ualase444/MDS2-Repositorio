@@ -2,8 +2,9 @@ import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
-import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/button/src/vaadin-button.js';
+import '@vaadin/password-field/src/vaadin-password-field.js';
+import '@vaadin/text-field/src/vaadin-text-field.js';
 
 @customElement('vista-modificarperfil')
 export class VistaModificarperfil extends LitElement {
@@ -29,8 +30,12 @@ export class VistaModificarperfil extends LitElement {
     <vaadin-text-field label="" placeholder="Foto De Perfil (URL)" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="fotoDePerfilURL_TF"></vaadin-text-field>
     <vaadin-text-field label="" placeholder="Imagen de Fondo (URL)" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="imagenDeFondoURL_TF"></vaadin-text-field>
     <vaadin-text-field label="" placeholder="Correo Electrónico" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="email_TF"></vaadin-text-field>
-    <vaadin-text-field label="" placeholder="Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="contrasena_TF"></vaadin-text-field>
-    <vaadin-text-field label="" placeholder="Repetir Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="repetirContrasena_TF"></vaadin-text-field>
+    <vaadin-password-field placeholder="Contraseña" id="contrasenaPF" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="password">
+     <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
+    </vaadin-password-field>
+    <vaadin-password-field placeholder="Repetir Contraseña" id="repetirContrasenaPF" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="password">
+     <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
+    </vaadin-password-field>
     <vaadin-vertical-layout theme="spacing" id="LayoutErrores" style="width: 100%;">
      <vaadin-horizontal-layout id="LayoutPrimerError" style="width: 100%;">
       <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
@@ -57,7 +62,7 @@ export class VistaModificarperfil extends LitElement {
      <img style="height: 12%; width: 100%;" src="https://icon-library.com/images/no-image-icon/no-image-icon-13.jpg" id="imagenDeFondo_IMG">
      <label>Imagen de fondo</label>
      <vaadin-button style="align-self: flex-start; margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
-      Guardar Cambios
+       Guardar Cambios 
      </vaadin-button>
     </vaadin-vertical-layout>
    </vaadin-vertical-layout>

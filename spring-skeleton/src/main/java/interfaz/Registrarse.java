@@ -66,11 +66,11 @@ public class Registrarse extends VistaRegistrarse{
 		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		String regex = "^(?=.*[A-Z])(?=.*[¡!¿?@#$%^_\\+=;`<>&]).{8,14}$";
 		if (this.getNickTF().getValue().trim().isEmpty() || this.getDescripcionTF().getValue().trim().isEmpty() || this.getuRLFotoDePerfilTF().getValue().trim().isEmpty()
-				|| this.getuRLImagenDeFondoTF().getValue().trim().isEmpty() || this.getEmailTF().getValue().trim().isEmpty() || this.getContrasenaTF().getValue().trim().isEmpty() || this.getRepetirContrasenaTF().getValue().trim().isEmpty()) {
+				|| this.getuRLImagenDeFondoTF().getValue().trim().isEmpty() || this.getEmailTF().getValue().trim().isEmpty() || this.getContrasenaPF().getValue().trim().isEmpty() || this.getRepetirContrasenaPF().getValue().trim().isEmpty()) {
 			this.getErrorRelleneTodosLosCampos_LY().setVisible(true);
-		} else if (!this.getContrasenaTF().getValue().matches(regex)) {
+		} else if (!this.getContrasenaPF().getValue().matches(regex)) {
 			this.getErrorFormatoContrasena_LY().setVisible(true);
-		} else if (!this.getContrasenaTF().getValue().equals(this.getRepetirContrasenaTF().getValue())) {
+		} else if (!this.getContrasenaPF().getValue().equals(this.getRepetirContrasenaPF().getValue())) {
 			this.getErrorLasContrasenasNoCoinciden_LY().setVisible(true);
 		} else
 			CodigodeverificacionRegistro();	

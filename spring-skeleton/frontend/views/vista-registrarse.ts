@@ -1,9 +1,10 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/password-field/src/vaadin-password-field.js';
+import '@vaadin/text-field/src/vaadin-text-field.js';
 
 @customElement('vista-registrarse')
 export class VistaRegistrarse extends LitElement {
@@ -28,8 +29,12 @@ export class VistaRegistrarse extends LitElement {
     <vaadin-text-field placeholder="Foto de Perfil (URL)" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="URLFotoDePerfilTF"></vaadin-text-field>
     <vaadin-text-field placeholder="Imagen de Fondo (URL)" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="URLImagenDeFondoTF"></vaadin-text-field>
     <vaadin-text-field placeholder="Correo Electrónico" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="emailTF"></vaadin-text-field>
-    <vaadin-text-field placeholder="Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="contrasenaTF"></vaadin-text-field>
-    <vaadin-text-field placeholder="Repetir Contraseña" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="text" id="repetirContrasenaTF"></vaadin-text-field>
+    <vaadin-password-field placeholder="Contraseña" id="contrasenaPF" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="password">
+     <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
+    </vaadin-password-field>
+    <vaadin-password-field placeholder="Repetir Contraseña" id="repetirContrasenaPF" style="align-self: center; width: 60%; margin-bottom: var(--lumo-space-m);" type="password">
+     <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
+    </vaadin-password-field>
     <vaadin-vertical-layout theme="spacing" id="LayoutErrores" style="width: 100%;">
      <vaadin-horizontal-layout id="errorRelleneTodosLosCampos_LY" style="width: 100%;">
       <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>

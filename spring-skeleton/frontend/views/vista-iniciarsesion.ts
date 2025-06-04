@@ -1,11 +1,12 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@vaadin/checkbox/src/vaadin-checkbox.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
-import '@polymer/iron-icon/iron-icon.js';
 import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/password-field/src/vaadin-password-field.js';
+import '@vaadin/text-field/src/vaadin-text-field.js';
+import '@polymer/iron-icon/iron-icon.js';
 
 @customElement('vista-iniciarsesion')
 export class VistaIniciarsesion extends LitElement {
@@ -27,9 +28,9 @@ export class VistaIniciarsesion extends LitElement {
   <vaadin-text-field placeholder="  Nombre de Usuario" id="nombreUsuarioTF" style="width: 30%; align-self: center;" type="text">
    <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/person-fill.svg"></iron-icon>
   </vaadin-text-field>
-  <vaadin-text-field placeholder="  Contraseña" id="contrasenaTF" style="width: 30%; align-self: center; margin-top: var(--lumo-space-m);" type="text">
+  <vaadin-password-field placeholder="Contraseña" id="contrasenaPF" style="width: 30%; align-self: center; margin-top: var(--lumo-space-m);" type="password">
    <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
-  </vaadin-text-field>
+  </vaadin-password-field>
   <vaadin-horizontal-layout id="mensajeError_LY" style="width: 100%;">
    <vaadin-horizontal-layout style="width: 35%;"></vaadin-horizontal-layout>
    <img style="width: 4%;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">

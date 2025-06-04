@@ -7,16 +7,13 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.textfield.PasswordField;
 
 @Tag("vista-cambiodecontrasena")
 @JsModule("./views/vista-cambiodecontrasena.ts")
 public class VistaCambiodecontrasena extends LitTemplate {
 
-    @Id("repetirContrasenaTextField")
-	private TextField repetirContrasenaTextField;
-	@Id("nuevaContrasenaTextField")
-	private TextField nuevaContrasenaTextField;
-	@Id("cancelarBT")
+    @Id("cancelarBT")
 	private Button cancelarBT;
 	@Id("aceptarBT")
 	private Button aceptarBT;
@@ -24,25 +21,29 @@ public class VistaCambiodecontrasena extends LitTemplate {
 	private HorizontalLayout errorFormatoContrasena_LY;
 	@Id("errorLasContrasenasNoCoinciden_LY")
 	private HorizontalLayout errorLasContrasenasNoCoinciden_LY;
+	@Id("nuevaContrasenaPF")
+	private PasswordField nuevaContrasenaPF;
+	@Id("repetirContrasenaPF")
+	private PasswordField repetirContrasenaPF;
 
 	public VistaCambiodecontrasena() {
         // You can initialise any data required for the connected UI components here.
     }
 
-	public TextField getRepetirContrasenaTextField() {
-		return repetirContrasenaTextField;
+	public PasswordField getNuevaContrasenaPF() {
+		return nuevaContrasenaPF;
 	}
 
-	public void setRepetirContrasenaTextField(TextField repetirContrasenaTextField) {
-		this.repetirContrasenaTextField = repetirContrasenaTextField;
+	public void setNuevaContrasenaPF(PasswordField nuevaContrasenaPF) {
+		this.nuevaContrasenaPF = nuevaContrasenaPF;
 	}
 
-	public TextField getNuevaContrasenaTextField() {
-		return nuevaContrasenaTextField;
+	public PasswordField getRepetirContrasenaPF() {
+		return repetirContrasenaPF;
 	}
 
-	public void setNuevaContrasenaTextField(TextField nuevaContrasenaTextField) {
-		this.nuevaContrasenaTextField = nuevaContrasenaTextField;
+	public void setRepetirContrasenaPF(PasswordField repetirContrasenaPF) {
+		this.repetirContrasenaPF = repetirContrasenaPF;
 	}
 
 	public Button getCancelarBT() {

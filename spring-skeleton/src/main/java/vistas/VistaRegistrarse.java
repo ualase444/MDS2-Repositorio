@@ -8,6 +8,7 @@ import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.PasswordField;
 
 @Tag("vista-registrarse")
 @JsModule("./views/vista-registrarse.ts")
@@ -23,10 +24,6 @@ public class VistaRegistrarse extends LitTemplate {
 	private TextField uRLImagenDeFondoTF;
 	@Id("emailTF")
 	private TextField emailTF;
-	@Id("contrasenaTF")
-	private TextField contrasenaTF;
-	@Id("repetirContrasenaTF")
-	private TextField repetirContrasenaTF;
 	@Id("fotoDePerfilIMG")
 	private Image fotoDePerfilIMG;
 	@Id("imagenDeFondoIMG")
@@ -41,6 +38,10 @@ public class VistaRegistrarse extends LitTemplate {
 	private HorizontalLayout errorLasContrasenasNoCoinciden_LY;
 	@Id("errorFormatoContrasena_LY")
 	private HorizontalLayout errorFormatoContrasena_LY;
+	@Id("contrasenaPF")
+	private PasswordField contrasenaPF;
+	@Id("repetirContrasenaPF")
+	private PasswordField repetirContrasenaPF;
 
 	public VistaRegistrarse() {
         // You can initialise any data required for the connected UI components here.
@@ -86,20 +87,20 @@ public class VistaRegistrarse extends LitTemplate {
 		this.emailTF = emailTF;
 	}
 
-	public TextField getContrasenaTF() {
-		return contrasenaTF;
+	public PasswordField getContrasenaPF() {
+		return contrasenaPF;
 	}
 
-	public void setContrasenaTF(TextField contrasenaTF) {
-		this.contrasenaTF = contrasenaTF;
+	public void setContrasenaPF(PasswordField contrasenaPF) {
+		this.contrasenaPF = contrasenaPF;
 	}
 
-	public TextField getRepetirContrasenaTF() {
-		return repetirContrasenaTF;
+	public PasswordField getRepetirContrasenaPF() {
+		return repetirContrasenaPF;
 	}
 
-	public void setRepetirContrasenaTF(TextField repetirContrasenaTF) {
-		this.repetirContrasenaTF = repetirContrasenaTF;
+	public void setRepetirContrasenaPF(PasswordField repetirContrasenaPF) {
+		this.repetirContrasenaPF = repetirContrasenaPF;
 	}
 
 	public Image getFotoDePerfilIMG() {
