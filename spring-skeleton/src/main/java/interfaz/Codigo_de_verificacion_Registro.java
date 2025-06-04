@@ -3,6 +3,7 @@ package interfaz;
 import com.vaadin.flow.component.notification.Notification;
 
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaCodigodeverificacionregistro;
 
 public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionregistro{
@@ -33,11 +34,17 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 	}
 	
 	public void ValidacionverificacionRegistro() {
+		this.getMensajeError_LY().setVisible(false);
 		if (this.getCodigoDeVerificacionTextField().getValue().equals(this._correo.getCodigo())) {
-			/*
-			 * Hacer interacción con la base de datos para añadir el usuario
-			 * y actualizar los parámetros de la clase static Usuario
-			 */
+			Usuario.iUsuarioNoRegistrado.registrar(this._registrarse.getNickTF().getValue(),
+					this._registrarse.getDescripcionTF().getValue(), 
+					this._registrarse.getuRLImagenDeFondoTF().getValue(), 
+					this._registrarse.getuRLFotoDePerfilTF().getValue(), 
+					this._registrarse.getEmailTF().getValue(), 
+					this._registrarse.getContrasenaPF().getValue());
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(new Usuario_No_Registrado());
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 		} else
 			this.getMensajeError_LY().setVisible(true);
 	}
