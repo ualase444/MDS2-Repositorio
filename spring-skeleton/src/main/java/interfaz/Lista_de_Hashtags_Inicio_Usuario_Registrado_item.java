@@ -1,6 +1,6 @@
 package interfaz;
 
-import diagrama_BD.Hashtag;
+import diagrama_bd.Hashtag;
 import vistas.VistaListadehashtagsiniciousuarioregistrado_item;
 
 public class Lista_de_Hashtags_Inicio_Usuario_Registrado_item extends VistaListadehashtagsiniciousuarioregistrado_item{

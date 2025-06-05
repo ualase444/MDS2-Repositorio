@@ -9,8 +9,8 @@ public class Ver_perfil_de_Usuario_NR_RE {
 	public Ver_perfil_de_Usuario_Usuario_Registrado_normal _verperfildeUsuarioUsuarioRegistradonormal;
 	public Ver_perfil_de_Usuario_Usuario_No_Registrado _verperfildeUsuarioUsuarioNoRegistrado;
 
-	public diagrama_BD.Usuario_Registrado u;
-	public Ver_perfil_de_Usuario_NR_RE(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, diagrama_BD.Usuario_Registrado u) {
+	public diagrama_bd.Usuario_Registrado u;
+	public Ver_perfil_de_Usuario_NR_RE(Ver_perfil_de_Usuario_NR_RE_Admin verperfildeUsuarioNRREAdmin, diagrama_bd.Usuario_Registrado u) {
 		this._verperfildeUsuarioNRREAdmin = verperfildeUsuarioNRREAdmin;
 		this.u = u;
 	}

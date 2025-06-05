@@ -1,11 +1,10 @@
 package basededatos;
 
-import diagrama_BD.Usuario_Registrado;
-
 import java.util.Date;
 import java.util.List;
 
-import diagrama_BD.Hashtag;
+import diagrama_bd.Hashtag;
+import diagrama_bd.Usuario_Registrado;
 
 public interface iUsuarioRegistrado {
 
@@ -29,9 +28,9 @@ public interface iUsuarioRegistrado {
 
 	public Usuario_Registrado publicarRetweet(int id_usuario, int id_tweetRetweeteado, String contenidoRetweet, String URLDocumento, String tipoDocumento, Date fechaPublicacion, String[] hashtags, String[] menciones);
 
-	public diagrama_BD.Usuario_Registrado[] cargarUsuarios();
+	public diagrama_bd.Usuario_Registrado[] cargarUsuarios();
 
-	public diagrama_BD.Hashtag[] cargarHashtags();
+	public diagrama_bd.Hashtag[] cargarHashtags();
 
 	public Usuario_Registrado darMeGustaComentario(int id_usuario, int id_comentario);
 
