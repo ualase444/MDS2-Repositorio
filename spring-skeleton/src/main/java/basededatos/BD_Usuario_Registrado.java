@@ -55,7 +55,7 @@ public class BD_Usuario_Registrado {
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 	}
 
-	public Usuario_Registrado registrar(String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena) throws PersistentException {
+	public Usuario_Registrado registrar(String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena, Date fechaRegistro) throws PersistentException {
 		Usuario_Registrado user = null;
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
@@ -67,6 +67,7 @@ public class BD_Usuario_Registrado {
 			user.setFotoPerfilURL(fotoPerfilURL);
 			user.setCorreoElectronico(correoElectronico);
 			user.setContrasena(contrasena);
+			user.setFechaDeRegistro(fechaRegistro);
 			Usuario_RegistradoDAO.save(user);
 			t.commit();
 		} catch (Exception e) {

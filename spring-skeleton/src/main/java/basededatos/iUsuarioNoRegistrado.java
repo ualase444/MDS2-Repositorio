@@ -1,5 +1,6 @@
 package basededatos;
 
+import java.util.Date;
 
 public interface iUsuarioNoRegistrado {
 
@@ -11,7 +12,7 @@ public interface iUsuarioNoRegistrado {
 
 	public void cambiarContrasena(int id_usuario, String contrasena);
 
-	public Usuario_Registrado registrar(String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena);
+	public Usuario_Registrado registrar(String nickname, String descripcion, String imagenFondoURL, String fotoPerfilURL, String correoElectronico, String contrasena, Date fechaRegistro);
 
 	public Usuario_Registrado[] cargarUsuarios();
 
