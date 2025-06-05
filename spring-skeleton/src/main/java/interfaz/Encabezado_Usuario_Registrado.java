@@ -45,6 +45,7 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 	}
 	
 	private void inicializar() {
+		this.getVerMiPerfil_BT().getIcon();
 		eliminarElementosAdmin();
 		this.getInicioUR_BT().addClickListener(event -> {
 			this._usuarioRegistrado = new Usuario_Registrado((MainView) Pantalla.MainView);

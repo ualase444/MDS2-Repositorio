@@ -1,5 +1,7 @@
 package interfaz;
 
+import java.util.Date;
+
 import com.vaadin.flow.component.notification.Notification;
 
 import twitter.MainView.Pantalla;
@@ -41,7 +43,8 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 					this._registrarse.getuRLImagenDeFondoTF().getValue(), 
 					this._registrarse.getuRLFotoDePerfilTF().getValue(), 
 					this._registrarse.getEmailTF().getValue(), 
-					this._registrarse.getContrasenaPF().getValue());
+					this._registrarse.getContrasenaPF().getValue(),
+					new Date(0));
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(new Usuario_No_Registrado());
 			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
