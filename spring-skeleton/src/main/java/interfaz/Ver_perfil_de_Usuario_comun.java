@@ -8,8 +8,8 @@ public class Ver_perfil_de_Usuario_comun extends VistaVerperfildeusuariocomun{
 //	private Label _nick;
 	public Encabezado _encabezado;
 
-	public diagrama_BD.Usuario_Registrado u;
-	public Ver_perfil_de_Usuario_comun(diagrama_BD.Usuario_Registrado u) {
+	public diagrama_bd.Usuario_Registrado u;
+	public Ver_perfil_de_Usuario_comun(diagrama_bd.Usuario_Registrado u) {
 		this.u = u;
 		Encabezado();
 	}

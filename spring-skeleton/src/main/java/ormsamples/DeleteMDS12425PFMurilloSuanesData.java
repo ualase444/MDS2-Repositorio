@@ -7,41 +7,41 @@ package ormsamples;
 import org.orm.*;
 public class DeleteMDS12425PFMurilloSuanesData {
 	public void deleteTestData() throws PersistentException {
-		PersistentTransaction t = diagrama_BD.MDS12425PFMurilloSuanesPersistentManager.instance().getSession().beginTransaction();
+		PersistentTransaction t = diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance().getSession().beginTransaction();
 		try {
-			diagrama_BD.Documento ldiagrama_BDDocumento = diagrama_BD.DocumentoDAO.loadDocumentoByQuery(null, null);
+			diagrama_bd.Documento ldiagrama_BDDocumento = diagrama_bd.DocumentoDAO.loadDocumentoByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.DocumentoDAO.delete(ldiagrama_BDDocumento);
-			diagrama_BD.PropiedadesBaneo ldiagrama_BDPropiedadesBaneo = diagrama_BD.PropiedadesBaneoDAO.loadPropiedadesBaneoByQuery(null, null);
+			diagrama_bd.DocumentoDAO.delete(ldiagrama_BDDocumento);
+			diagrama_bd.PropiedadesBaneo ldiagrama_BDPropiedadesBaneo = diagrama_bd.PropiedadesBaneoDAO.loadPropiedadesBaneoByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.PropiedadesBaneoDAO.delete(ldiagrama_BDPropiedadesBaneo);
-			diagrama_BD.Usuario_Autentificado ldiagrama_BDUsuario_Autentificado = diagrama_BD.Usuario_AutentificadoDAO.loadUsuario_AutentificadoByQuery(null, null);
+			diagrama_bd.PropiedadesBaneoDAO.delete(ldiagrama_BDPropiedadesBaneo);
+			diagrama_bd.Usuario_Autentificado ldiagrama_BDUsuario_Autentificado = diagrama_bd.Usuario_AutentificadoDAO.loadUsuario_AutentificadoByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.Usuario_AutentificadoDAO.delete(ldiagrama_BDUsuario_Autentificado);
-			diagrama_BD.Administrador ldiagrama_BDAdministrador = diagrama_BD.AdministradorDAO.loadAdministradorByQuery(null, null);
+			diagrama_bd.Usuario_AutentificadoDAO.delete(ldiagrama_BDUsuario_Autentificado);
+			diagrama_bd.Administrador ldiagrama_BDAdministrador = diagrama_bd.AdministradorDAO.loadAdministradorByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.AdministradorDAO.delete(ldiagrama_BDAdministrador);
-			diagrama_BD.Usuario_Registrado ldiagrama_BDUsuario_Registrado = diagrama_BD.Usuario_RegistradoDAO.loadUsuario_RegistradoByQuery(null, null);
+			diagrama_bd.AdministradorDAO.delete(ldiagrama_BDAdministrador);
+			diagrama_bd.Usuario_Registrado ldiagrama_BDUsuario_Registrado = diagrama_bd.Usuario_RegistradoDAO.loadUsuario_RegistradoByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.Usuario_RegistradoDAO.delete(ldiagrama_BDUsuario_Registrado);
-			diagrama_BD.Hashtag ldiagrama_BDHashtag = diagrama_BD.HashtagDAO.loadHashtagByQuery(null, null);
+			diagrama_bd.Usuario_RegistradoDAO.delete(ldiagrama_BDUsuario_Registrado);
+			diagrama_bd.Hashtag ldiagrama_BDHashtag = diagrama_bd.HashtagDAO.loadHashtagByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.HashtagDAO.delete(ldiagrama_BDHashtag);
-			diagrama_BD.Tweet ldiagrama_BDTweet = diagrama_BD.TweetDAO.loadTweetByQuery(null, null);
+			diagrama_bd.HashtagDAO.delete(ldiagrama_BDHashtag);
+			diagrama_bd.Tweet ldiagrama_BDTweet = diagrama_bd.TweetDAO.loadTweetByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.TweetDAO.delete(ldiagrama_BDTweet);
-			diagrama_BD.Retweet ldiagrama_BDRetweet = diagrama_BD.RetweetDAO.loadRetweetByQuery(null, null);
+			diagrama_bd.TweetDAO.delete(ldiagrama_BDTweet);
+			diagrama_bd.Retweet ldiagrama_BDRetweet = diagrama_bd.RetweetDAO.loadRetweetByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.RetweetDAO.delete(ldiagrama_BDRetweet);
-			diagrama_BD.PropiedadesSeguidos ldiagrama_BDPropiedadesSeguidos = diagrama_BD.PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery(null, null);
+			diagrama_bd.RetweetDAO.delete(ldiagrama_BDRetweet);
+			diagrama_bd.PropiedadesSeguidos ldiagrama_BDPropiedadesSeguidos = diagrama_bd.PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.PropiedadesSeguidosDAO.delete(ldiagrama_BDPropiedadesSeguidos);
-			diagrama_BD.Comentario ldiagrama_BDComentario = diagrama_BD.ComentarioDAO.loadComentarioByQuery(null, null);
+			diagrama_bd.PropiedadesSeguidosDAO.delete(ldiagrama_BDPropiedadesSeguidos);
+			diagrama_bd.Comentario ldiagrama_BDComentario = diagrama_bd.ComentarioDAO.loadComentarioByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.ComentarioDAO.delete(ldiagrama_BDComentario);
-			diagrama_BD.PropiedadesMencion ldiagrama_BDPropiedadesMencion = diagrama_BD.PropiedadesMencionDAO.loadPropiedadesMencionByQuery(null, null);
+			diagrama_bd.ComentarioDAO.delete(ldiagrama_BDComentario);
+			diagrama_bd.PropiedadesMencion ldiagrama_BDPropiedadesMencion = diagrama_bd.PropiedadesMencionDAO.loadPropiedadesMencionByQuery(null, null);
 			// Delete the persistent object
-			diagrama_BD.PropiedadesMencionDAO.delete(ldiagrama_BDPropiedadesMencion);
+			diagrama_bd.PropiedadesMencionDAO.delete(ldiagrama_BDPropiedadesMencion);
 			t.commit();
 		}
 		catch (Exception e) {
@@ -57,7 +57,7 @@ public class DeleteMDS12425PFMurilloSuanesData {
 				deleteMDS12425PFMurilloSuanesData.deleteTestData();
 			}
 			finally {
-				diagrama_BD.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+				diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 			}
 		}
 		catch (Exception e) {

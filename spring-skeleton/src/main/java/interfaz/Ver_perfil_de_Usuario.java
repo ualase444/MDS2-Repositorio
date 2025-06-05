@@ -10,23 +10,23 @@ public class Ver_perfil_de_Usuario {
 	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado _verperfildeUsuarioquemehaBloqueado;
 	public Ver_perfil_de_Usuario_NR_RE_Admin _verperfildeUsuarioNRREAdmin;
 
-	public diagrama_BD.Usuario_Registrado u;
-	public Ver_perfil_de_Usuario(Lista_de_tweets_comun_item listadetweetscomun, diagrama_BD.Usuario_Registrado u) {
+	public diagrama_bd.Usuario_Registrado u;
+	public Ver_perfil_de_Usuario(Lista_de_tweets_comun_item listadetweetscomun, diagrama_bd.Usuario_Registrado u) {
 		this._listadetweetscomun = listadetweetscomun;
 		this.u = u;
 	}
 	
-	public Ver_perfil_de_Usuario(Lista_de_comentarios_comun_item listadecomentarioscomun, diagrama_BD.Usuario_Registrado u) {
+	public Ver_perfil_de_Usuario(Lista_de_comentarios_comun_item listadecomentarioscomun, diagrama_bd.Usuario_Registrado u) {
 		this._listadecomentarioscomun = listadecomentarioscomun;
 		this.u = u;
 	}
 	
-	public Ver_perfil_de_Usuario(Ver_tweet_comun vertweetcomun, diagrama_BD.Usuario_Registrado u) {
+	public Ver_perfil_de_Usuario(Ver_tweet_comun vertweetcomun, diagrama_bd.Usuario_Registrado u) {
 		this._vertweetcomun = vertweetcomun;
 		this.u = u;
 	}
 	
-	public Ver_perfil_de_Usuario(Listado_de_Usuarios_item listadodeUsuarios, diagrama_BD.Usuario_Registrado u) {
+	public Ver_perfil_de_Usuario(Listado_de_Usuarios_item listadodeUsuarios, diagrama_bd.Usuario_Registrado u) {
 		this._listadodeUsuarios = listadodeUsuarios;
 		this.u = u;
 	}

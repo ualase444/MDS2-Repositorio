@@ -9,8 +9,8 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin {
 	public Ver_perfil_de_Usuario_NR_RE _verperfildeUsuarioNRRE;
 	public Ver_mi_perfil _vermiperfil;
 
-	public diagrama_BD.Usuario_Registrado u;
-	public Ver_perfil_de_Usuario_NR_RE_Admin(Ver_perfil_de_Usuario verperfildeUsuario, diagrama_BD.Usuario_Registrado u) {
+	public diagrama_bd.Usuario_Registrado u;
+	public Ver_perfil_de_Usuario_NR_RE_Admin(Ver_perfil_de_Usuario verperfildeUsuario, diagrama_bd.Usuario_Registrado u) {
 		this._verperfildeUsuario = verperfildeUsuario;
 		this.u = u;
 	}
