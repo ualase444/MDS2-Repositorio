@@ -1,7 +1,5 @@
 package basededatos;
 
-import diagrama_bd.Documento;
-import diagrama_bd.*;
 
 import java.util.Vector;
 

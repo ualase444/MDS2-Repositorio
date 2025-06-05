@@ -1,6 +1,6 @@
 package interfaz;
 
-import diagrama_bd.Hashtag;
+import basededatos.Hashtag;
 import vistas.VistaListadehashtags_item;
 
 public class Lista_de_Hashtags_item extends VistaListadehashtags_item{

@@ -4,7 +4,7 @@ public class Ver_perfil_de_usuario_que_no_me_ha_bloqueado_y_tengo_bloqueado exte
 //	private Button _desbloquear;
 	public Ver_perfil_de_Usuario_NR_RE _verperfildeUsuarioNRRE;
 
-	public Ver_perfil_de_usuario_que_no_me_ha_bloqueado_y_tengo_bloqueado(Ver_perfil_de_Usuario_NR_RE verperfildeUsuarioNRRE, diagrama_bd.Usuario_Registrado u) {
+	public Ver_perfil_de_usuario_que_no_me_ha_bloqueado_y_tengo_bloqueado(Ver_perfil_de_Usuario_NR_RE verperfildeUsuarioNRRE, basededatos.Usuario_Registrado u) {
 		super(u);
 		this._verperfildeUsuarioNRRE = verperfildeUsuarioNRRE;
 		this.getSeguirUsuario_BT().setVisible(false);

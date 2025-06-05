@@ -12,7 +12,7 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 	public API_Google _aPIGoogle;
 	public Iniciar_Sesion _iniciarSesion;
 
-	public Ver_tweet_Usuario_No_Registrado(Ver_tweet vertweet, diagrama_bd.Tweet t) {
+	public Ver_tweet_Usuario_No_Registrado(Ver_tweet vertweet, basededatos.Tweet t) {
 		super(t);
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);

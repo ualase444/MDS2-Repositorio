@@ -1,11 +1,7 @@
 package basededatos;
 
 import java.util.Date;
-import java.util.List;
 
-import diagrama_bd.Administrador;
-import diagrama_bd.Tweet;
-import diagrama_bd.Usuario_Registrado;
 
 public interface iAdministrador {
 
@@ -13,9 +9,9 @@ public interface iAdministrador {
 
 	public void eliminarUsuario(int id_usuario);
 
-	public diagrama_bd.Usuario_Registrado[] cargarUsuarios();
+	public Usuario_Registrado[] cargarUsuarios();
 
-	public diagrama_bd.Tweet[] cargarTweets();
+	public Tweet[] cargarTweets();
 
 	public void eliminarTweet(int id_tweet);
 	

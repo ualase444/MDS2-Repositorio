@@ -1,7 +1,5 @@
 package basededatos;
 
-import diagrama_bd.Hashtag;
-import diagrama_bd.*;
 
 import java.util.Vector;
 

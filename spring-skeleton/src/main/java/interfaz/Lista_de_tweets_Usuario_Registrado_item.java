@@ -9,7 +9,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 	public Lista_de_tweets_Usuario_Registrado _listadetweetsUsuarioRegistrado;
 	public Retweet_Lista_de_tweets _retweetListadetweets;
 
-	public Lista_de_tweets_Usuario_Registrado_item(Lista_de_tweets_Usuario_Registrado listadetweetsUsuarioRegistrado, diagrama_bd.Tweet t) {
+	public Lista_de_tweets_Usuario_Registrado_item(Lista_de_tweets_Usuario_Registrado listadetweetsUsuarioRegistrado, basededatos.Tweet t) {
 		super(listadetweetsUsuarioRegistrado, t);
 		this.getRetweet_UNR_BT().setVisible(false);
 		this.getImagenRetweetAdminIMG().setVisible(false);

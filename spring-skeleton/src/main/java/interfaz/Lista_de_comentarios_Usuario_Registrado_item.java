@@ -1,6 +1,6 @@
 package interfaz;
 
-import diagrama_bd.Comentario;
+import basededatos.Comentario;
 
 public class Lista_de_comentarios_Usuario_Registrado_item extends Lista_de_comentarios_comun_item {
 
