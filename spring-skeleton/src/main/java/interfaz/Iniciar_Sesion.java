@@ -81,14 +81,21 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 		 * y posteriormente actualizar el valor de static Usuario
 		 */
 		Usuario.user = Usuario.iUsuarioNoRegistrado.login(this.getNombreUsuarioTF().getValue(), this.getContrasenaPF().getValue());
-		if(Usuario.user == null) {
+		Usuario.admin = Usuario.iUsuarioNoRegistrado.loginAdmin(this.getNombreUsuarioTF().getValue(), this.getContrasenaPF().getValue());
+		if(Usuario.user == null && Usuario.admin == null) {
 			this.getMensajeError_LY().setVisible(true);
 		} else {
-			Usuario.tipoUsuario = TipoUsuario.REGISTRADO;
-			Usuario_Registrado inicioRegistrado = new Usuario_Registrado((MainView) Pantalla.MainView);
-			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(inicioRegistrado);
+			if (Usuario.user != null) {
+				Usuario.tipoUsuario = TipoUsuario.REGISTRADO;
+				Usuario_Registrado inicioRegistrado = new Usuario_Registrado((MainView) Pantalla.MainView);				
+				Pantalla.MainView.add(inicioRegistrado);
+			} else {
+				Usuario.tipoUsuario = TipoUsuario.ADMIN;
+				Administrador inicioAdministrador = new Administrador((MainView) Pantalla.MainView);
+				Pantalla.MainView.add(inicioAdministrador);
+			}
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);		
 		}
 	}
 

@@ -18,6 +18,9 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuar
 	public Ver_perfil_de_Usuario_NR_RE_Admin_comun(diagrama_bd.Usuario_Registrado u){
 		super(u);
 		this._listadetweets = new Lista_de_tweets(this);
+		this.getDescripcion_LB().setText(u.getDescripcion());
+//		Falta añadir fecha registro a la base de datos
+//		this.getFechaRegistro_LB().setText(null);
 		Listadetweets();
 		this.getTweets_BT().addClickListener(event -> Tweets());
 		this.getTweetsMeGusta_BT().addClickListener(event -> Megusta());
