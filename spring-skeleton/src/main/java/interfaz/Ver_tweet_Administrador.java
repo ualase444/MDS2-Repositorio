@@ -6,7 +6,7 @@ public class Ver_tweet_Administrador extends Ver_tweet_comun {
 //	private Image _retweetI;
 	public Ver_tweet _vertweet;
 
-	public Ver_tweet_Administrador(Ver_tweet vertweet, diagrama_bd.Tweet t) {
+	public Ver_tweet_Administrador(Ver_tweet vertweet, basededatos.Tweet t) {
 		super(t);
 		this._vertweet = vertweet;
 		this.getRetweetUserRegistradoBT().setVisible(false);

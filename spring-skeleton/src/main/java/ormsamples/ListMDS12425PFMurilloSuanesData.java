@@ -10,90 +10,90 @@ public class ListMDS12425PFMurilloSuanesData {
 	
 	public void listTestData() throws PersistentException {
 		System.out.println("Listing Documento...");
-		diagrama_bd.Documento[] diagrama_BDDocumentos = diagrama_bd.DocumentoDAO.listDocumentoByQuery(null, null);
-		int length = Math.min(diagrama_BDDocumentos.length, ROW_COUNT);
+		basededatos.Documento[] basededatosDocumentos = basededatos.DocumentoDAO.listDocumentoByQuery(null, null);
+		int length = Math.min(basededatosDocumentos.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDDocumentos[i]);
+			System.out.println(basededatosDocumentos[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing PropiedadesBaneo...");
-		diagrama_bd.PropiedadesBaneo[] diagrama_BDPropiedadesBaneos = diagrama_bd.PropiedadesBaneoDAO.listPropiedadesBaneoByQuery(null, null);
-		length = Math.min(diagrama_BDPropiedadesBaneos.length, ROW_COUNT);
+		basededatos.PropiedadesBaneo[] basededatosPropiedadesBaneos = basededatos.PropiedadesBaneoDAO.listPropiedadesBaneoByQuery(null, null);
+		length = Math.min(basededatosPropiedadesBaneos.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDPropiedadesBaneos[i]);
+			System.out.println(basededatosPropiedadesBaneos[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Usuario_Autentificado...");
-		diagrama_bd.Usuario_Autentificado[] diagrama_BDUsuario_Autentificados = diagrama_bd.Usuario_AutentificadoDAO.listUsuario_AutentificadoByQuery(null, null);
-		length = Math.min(diagrama_BDUsuario_Autentificados.length, ROW_COUNT);
+		basededatos.Usuario_Autentificado[] basededatosUsuario_Autentificados = basededatos.Usuario_AutentificadoDAO.listUsuario_AutentificadoByQuery(null, null);
+		length = Math.min(basededatosUsuario_Autentificados.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDUsuario_Autentificados[i]);
+			System.out.println(basededatosUsuario_Autentificados[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Administrador...");
-		diagrama_bd.Administrador[] diagrama_BDAdministradors = diagrama_bd.AdministradorDAO.listAdministradorByQuery(null, null);
-		length = Math.min(diagrama_BDAdministradors.length, ROW_COUNT);
+		basededatos.Administrador[] basededatosAdministradors = basededatos.AdministradorDAO.listAdministradorByQuery(null, null);
+		length = Math.min(basededatosAdministradors.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDAdministradors[i]);
+			System.out.println(basededatosAdministradors[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Usuario_Registrado...");
-		diagrama_bd.Usuario_Registrado[] diagrama_BDUsuario_Registrados = diagrama_bd.Usuario_RegistradoDAO.listUsuario_RegistradoByQuery(null, null);
-		length = Math.min(diagrama_BDUsuario_Registrados.length, ROW_COUNT);
+		basededatos.Usuario_Registrado[] basededatosUsuario_Registrados = basededatos.Usuario_RegistradoDAO.listUsuario_RegistradoByQuery(null, null);
+		length = Math.min(basededatosUsuario_Registrados.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDUsuario_Registrados[i]);
+			System.out.println(basededatosUsuario_Registrados[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Hashtag...");
-		diagrama_bd.Hashtag[] diagrama_BDHashtags = diagrama_bd.HashtagDAO.listHashtagByQuery(null, null);
-		length = Math.min(diagrama_BDHashtags.length, ROW_COUNT);
+		basededatos.Hashtag[] basededatosHashtags = basededatos.HashtagDAO.listHashtagByQuery(null, null);
+		length = Math.min(basededatosHashtags.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDHashtags[i]);
+			System.out.println(basededatosHashtags[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Tweet...");
-		diagrama_bd.Tweet[] diagrama_BDTweets = diagrama_bd.TweetDAO.listTweetByQuery(null, null);
-		length = Math.min(diagrama_BDTweets.length, ROW_COUNT);
+		basededatos.Tweet[] basededatosTweets = basededatos.TweetDAO.listTweetByQuery(null, null);
+		length = Math.min(basededatosTweets.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDTweets[i]);
+			System.out.println(basededatosTweets[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Retweet...");
-		diagrama_bd.Retweet[] diagrama_BDRetweets = diagrama_bd.RetweetDAO.listRetweetByQuery(null, null);
-		length = Math.min(diagrama_BDRetweets.length, ROW_COUNT);
+		basededatos.Retweet[] basededatosRetweets = basededatos.RetweetDAO.listRetweetByQuery(null, null);
+		length = Math.min(basededatosRetweets.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDRetweets[i]);
+			System.out.println(basededatosRetweets[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing PropiedadesSeguidos...");
-		diagrama_bd.PropiedadesSeguidos[] diagrama_BDPropiedadesSeguidoses = diagrama_bd.PropiedadesSeguidosDAO.listPropiedadesSeguidosByQuery(null, null);
-		length = Math.min(diagrama_BDPropiedadesSeguidoses.length, ROW_COUNT);
+		basededatos.PropiedadesSeguidos[] basededatosPropiedadesSeguidoses = basededatos.PropiedadesSeguidosDAO.listPropiedadesSeguidosByQuery(null, null);
+		length = Math.min(basededatosPropiedadesSeguidoses.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDPropiedadesSeguidoses[i]);
+			System.out.println(basededatosPropiedadesSeguidoses[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing Comentario...");
-		diagrama_bd.Comentario[] diagrama_BDComentarios = diagrama_bd.ComentarioDAO.listComentarioByQuery(null, null);
-		length = Math.min(diagrama_BDComentarios.length, ROW_COUNT);
+		basededatos.Comentario[] basededatosComentarios = basededatos.ComentarioDAO.listComentarioByQuery(null, null);
+		length = Math.min(basededatosComentarios.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDComentarios[i]);
+			System.out.println(basededatosComentarios[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
 		System.out.println("Listing PropiedadesMencion...");
-		diagrama_bd.PropiedadesMencion[] diagrama_BDPropiedadesMencions = diagrama_bd.PropiedadesMencionDAO.listPropiedadesMencionByQuery(null, null);
-		length = Math.min(diagrama_BDPropiedadesMencions.length, ROW_COUNT);
+		basededatos.PropiedadesMencion[] basededatosPropiedadesMencions = basededatos.PropiedadesMencionDAO.listPropiedadesMencionByQuery(null, null);
+		length = Math.min(basededatosPropiedadesMencions.length, ROW_COUNT);
 		for (int i = 0; i < length; i++) {
-			System.out.println(diagrama_BDPropiedadesMencions[i]);
+			System.out.println(basededatosPropiedadesMencions[i]);
 		}
 		System.out.println(length + " record(s) retrieved.");
 		
@@ -101,134 +101,134 @@ public class ListMDS12425PFMurilloSuanesData {
 	
 	public void listByCriteria() throws PersistentException {
 		System.out.println("Listing Documento by Criteria...");
-		diagrama_bd.DocumentoCriteria ldiagrama_BDDocumentoCriteria = new diagrama_bd.DocumentoCriteria();
+		basededatos.DocumentoCriteria lbasededatosDocumentoCriteria = new basededatos.DocumentoCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDDocumentoCriteria.id_documento.eq();
-		ldiagrama_BDDocumentoCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Documento[] diagrama_BDDocumentos = ldiagrama_BDDocumentoCriteria.listDocumento();
-		int length =diagrama_BDDocumentos== null ? 0 : Math.min(diagrama_BDDocumentos.length, ROW_COUNT); 
+		//lbasededatosDocumentoCriteria.id_documento.eq();
+		lbasededatosDocumentoCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Documento[] basededatosDocumentos = lbasededatosDocumentoCriteria.listDocumento();
+		int length =basededatosDocumentos== null ? 0 : Math.min(basededatosDocumentos.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDDocumentos[i]);
+			 System.out.println(basededatosDocumentos[i]);
 		}
 		System.out.println(length + " Documento record(s) retrieved."); 
 		
 		System.out.println("Listing PropiedadesBaneo by Criteria...");
-		diagrama_bd.PropiedadesBaneoCriteria ldiagrama_BDPropiedadesBaneoCriteria = new diagrama_bd.PropiedadesBaneoCriteria();
+		basededatos.PropiedadesBaneoCriteria lbasededatosPropiedadesBaneoCriteria = new basededatos.PropiedadesBaneoCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDPropiedadesBaneoCriteria.ID.eq();
-		ldiagrama_BDPropiedadesBaneoCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.PropiedadesBaneo[] diagrama_BDPropiedadesBaneos = ldiagrama_BDPropiedadesBaneoCriteria.listPropiedadesBaneo();
-		length =diagrama_BDPropiedadesBaneos== null ? 0 : Math.min(diagrama_BDPropiedadesBaneos.length, ROW_COUNT); 
+		//lbasededatosPropiedadesBaneoCriteria.ID.eq();
+		lbasededatosPropiedadesBaneoCriteria.setMaxResults(ROW_COUNT);
+		basededatos.PropiedadesBaneo[] basededatosPropiedadesBaneos = lbasededatosPropiedadesBaneoCriteria.listPropiedadesBaneo();
+		length =basededatosPropiedadesBaneos== null ? 0 : Math.min(basededatosPropiedadesBaneos.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDPropiedadesBaneos[i]);
+			 System.out.println(basededatosPropiedadesBaneos[i]);
 		}
 		System.out.println(length + " PropiedadesBaneo record(s) retrieved."); 
 		
 		System.out.println("Listing Usuario_Autentificado by Criteria...");
-		diagrama_bd.Usuario_AutentificadoCriteria ldiagrama_BDUsuario_AutentificadoCriteria = new diagrama_bd.Usuario_AutentificadoCriteria();
+		basededatos.Usuario_AutentificadoCriteria lbasededatosUsuario_AutentificadoCriteria = new basededatos.Usuario_AutentificadoCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDUsuario_AutentificadoCriteria.id_usuario.eq();
-		ldiagrama_BDUsuario_AutentificadoCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Usuario_Autentificado[] diagrama_BDUsuario_Autentificados = ldiagrama_BDUsuario_AutentificadoCriteria.listUsuario_Autentificado();
-		length =diagrama_BDUsuario_Autentificados== null ? 0 : Math.min(diagrama_BDUsuario_Autentificados.length, ROW_COUNT); 
+		//lbasededatosUsuario_AutentificadoCriteria.id_usuario.eq();
+		lbasededatosUsuario_AutentificadoCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Usuario_Autentificado[] basededatosUsuario_Autentificados = lbasededatosUsuario_AutentificadoCriteria.listUsuario_Autentificado();
+		length =basededatosUsuario_Autentificados== null ? 0 : Math.min(basededatosUsuario_Autentificados.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDUsuario_Autentificados[i]);
+			 System.out.println(basededatosUsuario_Autentificados[i]);
 		}
 		System.out.println(length + " Usuario_Autentificado record(s) retrieved."); 
 		
 		System.out.println("Listing Administrador by Criteria...");
-		diagrama_bd.AdministradorCriteria ldiagrama_BDAdministradorCriteria = new diagrama_bd.AdministradorCriteria();
+		basededatos.AdministradorCriteria lbasededatosAdministradorCriteria = new basededatos.AdministradorCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDAdministradorCriteria.id_usuario.eq();
-		ldiagrama_BDAdministradorCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Administrador[] diagrama_BDAdministradors = ldiagrama_BDAdministradorCriteria.listAdministrador();
-		length =diagrama_BDAdministradors== null ? 0 : Math.min(diagrama_BDAdministradors.length, ROW_COUNT); 
+		//lbasededatosAdministradorCriteria.id_usuario.eq();
+		lbasededatosAdministradorCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Administrador[] basededatosAdministradors = lbasededatosAdministradorCriteria.listAdministrador();
+		length =basededatosAdministradors== null ? 0 : Math.min(basededatosAdministradors.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDAdministradors[i]);
+			 System.out.println(basededatosAdministradors[i]);
 		}
 		System.out.println(length + " Administrador record(s) retrieved."); 
 		
 		System.out.println("Listing Usuario_Registrado by Criteria...");
-		diagrama_bd.Usuario_RegistradoCriteria ldiagrama_BDUsuario_RegistradoCriteria = new diagrama_bd.Usuario_RegistradoCriteria();
+		basededatos.Usuario_RegistradoCriteria lbasededatosUsuario_RegistradoCriteria = new basededatos.Usuario_RegistradoCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDUsuario_RegistradoCriteria.id_usuario.eq();
-		ldiagrama_BDUsuario_RegistradoCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Usuario_Registrado[] diagrama_BDUsuario_Registrados = ldiagrama_BDUsuario_RegistradoCriteria.listUsuario_Registrado();
-		length =diagrama_BDUsuario_Registrados== null ? 0 : Math.min(diagrama_BDUsuario_Registrados.length, ROW_COUNT); 
+		//lbasededatosUsuario_RegistradoCriteria.id_usuario.eq();
+		lbasededatosUsuario_RegistradoCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Usuario_Registrado[] basededatosUsuario_Registrados = lbasededatosUsuario_RegistradoCriteria.listUsuario_Registrado();
+		length =basededatosUsuario_Registrados== null ? 0 : Math.min(basededatosUsuario_Registrados.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDUsuario_Registrados[i]);
+			 System.out.println(basededatosUsuario_Registrados[i]);
 		}
 		System.out.println(length + " Usuario_Registrado record(s) retrieved."); 
 		
 		System.out.println("Listing Hashtag by Criteria...");
-		diagrama_bd.HashtagCriteria ldiagrama_BDHashtagCriteria = new diagrama_bd.HashtagCriteria();
+		basededatos.HashtagCriteria lbasededatosHashtagCriteria = new basededatos.HashtagCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDHashtagCriteria.id_hashtag.eq();
-		ldiagrama_BDHashtagCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Hashtag[] diagrama_BDHashtags = ldiagrama_BDHashtagCriteria.listHashtag();
-		length =diagrama_BDHashtags== null ? 0 : Math.min(diagrama_BDHashtags.length, ROW_COUNT); 
+		//lbasededatosHashtagCriteria.id_hashtag.eq();
+		lbasededatosHashtagCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Hashtag[] basededatosHashtags = lbasededatosHashtagCriteria.listHashtag();
+		length =basededatosHashtags== null ? 0 : Math.min(basededatosHashtags.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDHashtags[i]);
+			 System.out.println(basededatosHashtags[i]);
 		}
 		System.out.println(length + " Hashtag record(s) retrieved."); 
 		
 		System.out.println("Listing Tweet by Criteria...");
-		diagrama_bd.TweetCriteria ldiagrama_BDTweetCriteria = new diagrama_bd.TweetCriteria();
+		basededatos.TweetCriteria lbasededatosTweetCriteria = new basededatos.TweetCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDTweetCriteria.id_tweet.eq();
-		ldiagrama_BDTweetCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Tweet[] diagrama_BDTweets = ldiagrama_BDTweetCriteria.listTweet();
-		length =diagrama_BDTweets== null ? 0 : Math.min(diagrama_BDTweets.length, ROW_COUNT); 
+		//lbasededatosTweetCriteria.id_tweet.eq();
+		lbasededatosTweetCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Tweet[] basededatosTweets = lbasededatosTweetCriteria.listTweet();
+		length =basededatosTweets== null ? 0 : Math.min(basededatosTweets.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDTweets[i]);
+			 System.out.println(basededatosTweets[i]);
 		}
 		System.out.println(length + " Tweet record(s) retrieved."); 
 		
 		System.out.println("Listing Retweet by Criteria...");
-		diagrama_bd.RetweetCriteria ldiagrama_BDRetweetCriteria = new diagrama_bd.RetweetCriteria();
+		basededatos.RetweetCriteria lbasededatosRetweetCriteria = new basededatos.RetweetCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDRetweetCriteria.ID.eq();
-		ldiagrama_BDRetweetCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Retweet[] diagrama_BDRetweets = ldiagrama_BDRetweetCriteria.listRetweet();
-		length =diagrama_BDRetweets== null ? 0 : Math.min(diagrama_BDRetweets.length, ROW_COUNT); 
+		//lbasededatosRetweetCriteria.ID.eq();
+		lbasededatosRetweetCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Retweet[] basededatosRetweets = lbasededatosRetweetCriteria.listRetweet();
+		length =basededatosRetweets== null ? 0 : Math.min(basededatosRetweets.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDRetweets[i]);
+			 System.out.println(basededatosRetweets[i]);
 		}
 		System.out.println(length + " Retweet record(s) retrieved."); 
 		
 		System.out.println("Listing PropiedadesSeguidos by Criteria...");
-		diagrama_bd.PropiedadesSeguidosCriteria ldiagrama_BDPropiedadesSeguidosCriteria = new diagrama_bd.PropiedadesSeguidosCriteria();
+		basededatos.PropiedadesSeguidosCriteria lbasededatosPropiedadesSeguidosCriteria = new basededatos.PropiedadesSeguidosCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDPropiedadesSeguidosCriteria.ID.eq();
-		ldiagrama_BDPropiedadesSeguidosCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.PropiedadesSeguidos[] diagrama_BDPropiedadesSeguidoses = ldiagrama_BDPropiedadesSeguidosCriteria.listPropiedadesSeguidos();
-		length =diagrama_BDPropiedadesSeguidoses== null ? 0 : Math.min(diagrama_BDPropiedadesSeguidoses.length, ROW_COUNT); 
+		//lbasededatosPropiedadesSeguidosCriteria.ID.eq();
+		lbasededatosPropiedadesSeguidosCriteria.setMaxResults(ROW_COUNT);
+		basededatos.PropiedadesSeguidos[] basededatosPropiedadesSeguidoses = lbasededatosPropiedadesSeguidosCriteria.listPropiedadesSeguidos();
+		length =basededatosPropiedadesSeguidoses== null ? 0 : Math.min(basededatosPropiedadesSeguidoses.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDPropiedadesSeguidoses[i]);
+			 System.out.println(basededatosPropiedadesSeguidoses[i]);
 		}
 		System.out.println(length + " PropiedadesSeguidos record(s) retrieved."); 
 		
 		System.out.println("Listing Comentario by Criteria...");
-		diagrama_bd.ComentarioCriteria ldiagrama_BDComentarioCriteria = new diagrama_bd.ComentarioCriteria();
+		basededatos.ComentarioCriteria lbasededatosComentarioCriteria = new basededatos.ComentarioCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDComentarioCriteria.id_comentario.eq();
-		ldiagrama_BDComentarioCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.Comentario[] diagrama_BDComentarios = ldiagrama_BDComentarioCriteria.listComentario();
-		length =diagrama_BDComentarios== null ? 0 : Math.min(diagrama_BDComentarios.length, ROW_COUNT); 
+		//lbasededatosComentarioCriteria.id_comentario.eq();
+		lbasededatosComentarioCriteria.setMaxResults(ROW_COUNT);
+		basededatos.Comentario[] basededatosComentarios = lbasededatosComentarioCriteria.listComentario();
+		length =basededatosComentarios== null ? 0 : Math.min(basededatosComentarios.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDComentarios[i]);
+			 System.out.println(basededatosComentarios[i]);
 		}
 		System.out.println(length + " Comentario record(s) retrieved."); 
 		
 		System.out.println("Listing PropiedadesMencion by Criteria...");
-		diagrama_bd.PropiedadesMencionCriteria ldiagrama_BDPropiedadesMencionCriteria = new diagrama_bd.PropiedadesMencionCriteria();
+		basededatos.PropiedadesMencionCriteria lbasededatosPropiedadesMencionCriteria = new basededatos.PropiedadesMencionCriteria();
 		// Please uncomment the follow line and fill in parameter(s) 
-		//ldiagrama_BDPropiedadesMencionCriteria.ID.eq();
-		ldiagrama_BDPropiedadesMencionCriteria.setMaxResults(ROW_COUNT);
-		diagrama_bd.PropiedadesMencion[] diagrama_BDPropiedadesMencions = ldiagrama_BDPropiedadesMencionCriteria.listPropiedadesMencion();
-		length =diagrama_BDPropiedadesMencions== null ? 0 : Math.min(diagrama_BDPropiedadesMencions.length, ROW_COUNT); 
+		//lbasededatosPropiedadesMencionCriteria.ID.eq();
+		lbasededatosPropiedadesMencionCriteria.setMaxResults(ROW_COUNT);
+		basededatos.PropiedadesMencion[] basededatosPropiedadesMencions = lbasededatosPropiedadesMencionCriteria.listPropiedadesMencion();
+		length =basededatosPropiedadesMencions== null ? 0 : Math.min(basededatosPropiedadesMencions.length, ROW_COUNT); 
 		for (int i = 0; i < length; i++) {
-			 System.out.println(diagrama_BDPropiedadesMencions[i]);
+			 System.out.println(basededatosPropiedadesMencions[i]);
 		}
 		System.out.println(length + " PropiedadesMencion record(s) retrieved."); 
 		
@@ -242,7 +242,7 @@ public class ListMDS12425PFMurilloSuanesData {
 				//listMDS12425PFMurilloSuanesData.listByCriteria();
 			}
 			finally {
-				diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+				basededatos.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 			}
 		}
 		catch (Exception e) {

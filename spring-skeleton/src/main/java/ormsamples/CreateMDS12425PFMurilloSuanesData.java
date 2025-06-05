@@ -7,41 +7,41 @@ package ormsamples;
 import org.orm.*;
 public class CreateMDS12425PFMurilloSuanesData {
 	public void createTestData() throws PersistentException {
-		PersistentTransaction t = diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance().getSession().beginTransaction();
+		PersistentTransaction t = basededatos.MDS12425PFMurilloSuanesPersistentManager.instance().getSession().beginTransaction();
 		try {
-			diagrama_bd.Documento ldiagrama_BDDocumento = diagrama_bd.DocumentoDAO.createDocumento();
+			basededatos.Documento lbasededatosDocumento = basededatos.DocumentoDAO.createDocumento();
 			// Initialize the properties of the persistent object here
-			diagrama_bd.DocumentoDAO.save(ldiagrama_BDDocumento);
-			diagrama_bd.PropiedadesBaneo ldiagrama_BDPropiedadesBaneo = diagrama_bd.PropiedadesBaneoDAO.createPropiedadesBaneo();
+			basededatos.DocumentoDAO.save(lbasededatosDocumento);
+			basededatos.PropiedadesBaneo lbasededatosPropiedadesBaneo = basededatos.PropiedadesBaneoDAO.createPropiedadesBaneo();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : administrador, usuario_Registrado, duracion
-			diagrama_bd.PropiedadesBaneoDAO.save(ldiagrama_BDPropiedadesBaneo);
-			diagrama_bd.Usuario_Autentificado ldiagrama_BDUsuario_Autentificado = diagrama_bd.Usuario_AutentificadoDAO.createUsuario_Autentificado();
+			basededatos.PropiedadesBaneoDAO.save(lbasededatosPropiedadesBaneo);
+			basededatos.Usuario_Autentificado lbasededatosUsuario_Autentificado = basededatos.Usuario_AutentificadoDAO.createUsuario_Autentificado();
 			// Initialize the properties of the persistent object here
-			diagrama_bd.Usuario_AutentificadoDAO.save(ldiagrama_BDUsuario_Autentificado);
-			diagrama_bd.Administrador ldiagrama_BDAdministrador = diagrama_bd.AdministradorDAO.createAdministrador();
+			basededatos.Usuario_AutentificadoDAO.save(lbasededatosUsuario_Autentificado);
+			basededatos.Administrador lbasededatosAdministrador = basededatos.AdministradorDAO.createAdministrador();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : propiedadesBaneos
-			diagrama_bd.AdministradorDAO.save(ldiagrama_BDAdministrador);
-			diagrama_bd.Usuario_Registrado ldiagrama_BDUsuario_Registrado = diagrama_bd.Usuario_RegistradoDAO.createUsuario_Registrado();
+			basededatos.AdministradorDAO.save(lbasededatosAdministrador);
+			basededatos.Usuario_Registrado lbasededatosUsuario_Registrado = basededatos.Usuario_RegistradoDAO.createUsuario_Registrado();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : bloqueados, seguidosPropiedadesseguidoss, meTienenBloqueado, propiedadesBaneo, seguidoresPropiedadesseguidoss, me_gusta_tweets, retweets, propiedadesMencions, comentarios_publicados, tweets, me_gusta_Comentarios
-			diagrama_bd.Usuario_RegistradoDAO.save(ldiagrama_BDUsuario_Registrado);
-			diagrama_bd.Hashtag ldiagrama_BDHashtag = diagrama_bd.HashtagDAO.createHashtag();
+			basededatos.Usuario_RegistradoDAO.save(lbasededatosUsuario_Registrado);
+			basededatos.Hashtag lbasededatosHashtag = basededatos.HashtagDAO.createHashtag();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : pertenece
-			diagrama_bd.HashtagDAO.save(ldiagrama_BDHashtag);
-			diagrama_bd.Tweet ldiagrama_BDTweet = diagrama_bd.TweetDAO.createTweet();
+			basededatos.HashtagDAO.save(lbasededatosHashtag);
+			basededatos.Tweet lbasededatosTweet = basededatos.TweetDAO.createTweet();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : recibe_me_gusta, retweets, propiedadesMencions, tiene, tiene_hashtag, publicado_por
-			diagrama_bd.TweetDAO.save(ldiagrama_BDTweet);
-			diagrama_bd.Retweet ldiagrama_BDRetweet = diagrama_bd.RetweetDAO.createRetweet();
+			basededatos.TweetDAO.save(lbasededatosTweet);
+			basededatos.Retweet lbasededatosRetweet = basededatos.RetweetDAO.createRetweet();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : tweet, usuario_Registrado
-			diagrama_bd.RetweetDAO.save(ldiagrama_BDRetweet);
-			diagrama_bd.PropiedadesSeguidos ldiagrama_BDPropiedadesSeguidos = diagrama_bd.PropiedadesSeguidosDAO.createPropiedadesSeguidos();
+			basededatos.RetweetDAO.save(lbasededatosRetweet);
+			basededatos.PropiedadesSeguidos lbasededatosPropiedadesSeguidos = basededatos.PropiedadesSeguidosDAO.createPropiedadesSeguidos();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : seguidoresUsuario_registrado, seguidosUsuario_registrado
-			diagrama_bd.PropiedadesSeguidosDAO.save(ldiagrama_BDPropiedadesSeguidos);
-			diagrama_bd.Comentario ldiagrama_BDComentario = diagrama_bd.ComentarioDAO.createComentario();
+			basededatos.PropiedadesSeguidosDAO.save(lbasededatosPropiedadesSeguidos);
+			basededatos.Comentario lbasededatosComentario = basededatos.ComentarioDAO.createComentario();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : recibe_me_gusta, pertenece, publicado_por
-			diagrama_bd.ComentarioDAO.save(ldiagrama_BDComentario);
-			diagrama_bd.PropiedadesMencion ldiagrama_BDPropiedadesMencion = diagrama_bd.PropiedadesMencionDAO.createPropiedadesMencion();
+			basededatos.ComentarioDAO.save(lbasededatosComentario);
+			basededatos.PropiedadesMencion lbasededatosPropiedadesMencion = basededatos.PropiedadesMencionDAO.createPropiedadesMencion();
 			// TODO Initialize the properties of the persistent object here, the following properties must be initialized before saving : tweet, usuario_Registrado
-			diagrama_bd.PropiedadesMencionDAO.save(ldiagrama_BDPropiedadesMencion);
+			basededatos.PropiedadesMencionDAO.save(lbasededatosPropiedadesMencion);
 			t.commit();
 		}
 		catch (Exception e) {
@@ -57,7 +57,7 @@ public class CreateMDS12425PFMurilloSuanesData {
 				createMDS12425PFMurilloSuanesData.createTestData();
 			}
 			finally {
-				diagrama_bd.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+				basededatos.MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 			}
 		}
 		catch (Exception e) {

@@ -10,7 +10,7 @@ public class Lista_de_tweets_Usuario_No_Registrado_item extends Lista_de_tweets_
 	public API_Google _aPIGoogle;
 	public Iniciar_Sesion _iniciarSesion;
 
-	public Lista_de_tweets_Usuario_No_Registrado_item(Lista_de_tweets_Usuario_No_Registrado listadetweetsUsuarioNoRegistrado, diagrama_bd.Tweet t) {
+	public Lista_de_tweets_Usuario_No_Registrado_item(Lista_de_tweets_Usuario_No_Registrado listadetweetsUsuarioNoRegistrado, basededatos.Tweet t) {
 		super(listadetweetsUsuarioNoRegistrado, t);
 		this.getImagenRetweetAdminIMG().setVisible(false);
 		this.getRetweet_UR_BT().setVisible(false);

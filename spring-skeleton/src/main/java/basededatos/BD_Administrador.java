@@ -2,7 +2,6 @@ package basededatos;
 
 import java.util.Date;
 import java.util.Vector;
-import diagrama_bd.*;
 
 import org.orm.PersistentException;
 import org.orm.PersistentTransaction;
