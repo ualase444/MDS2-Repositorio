@@ -25,7 +25,7 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 	}
 	
 	public void Listadecomentarios() {
-		this._listadecomentarios = new Lista_de_comentarios(this);
+		this._listadecomentarios = new Lista_de_comentarios(this, this.t);
 		this.getComentariosContent().as(VerticalLayout.class).add(this._listadecomentarios.redirigir_Lista_Comentarios());
 	}
 
