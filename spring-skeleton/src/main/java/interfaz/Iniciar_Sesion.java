@@ -1,5 +1,9 @@
 package interfaz;
 
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Paths;
+
 import twitter.MainView;
 import twitter.MainView.Pantalla;
 import twitter.MainView.TipoUsuario;
@@ -95,7 +99,16 @@ public class Iniciar_Sesion extends VistaIniciarsesion{
 				Administrador inicioAdministrador = new Administrador((MainView) Pantalla.MainView);
 				Pantalla.MainView.add(inicioAdministrador);
 			}
-			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);		
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+			if (this.getRecordarContrasenaCheckBox().getValue()) {
+				String rutaProyecto = System.getProperty("user.dir");
+		        String rutaArchivo = Paths.get(rutaProyecto, "/src/main/resources/sesion.txt").toString();
+		        try (FileWriter escritor = new FileWriter(rutaArchivo)) {
+		            escritor.write("1\n" + this.getNombreUsuarioTF().getValue() + "\n" + this.getContrasenaPF().getValue());
+		        } catch (IOException e) {
+		            System.out.println("Error al escribir en el archivo: " + e.getMessage());
+		        }
+			}
 		}
 	}
 

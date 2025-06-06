@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.Image;
+
 import twitter.MainView;
 import twitter.MainView.Pantalla;
 import twitter.MainView.Usuario;
@@ -45,7 +47,10 @@ public class Encabezado_Usuario_Registrado extends Encabezado_Admin_Registrado_c
 	}
 	
 	private void inicializar() {
-		this.getVerMiPerfil_BT().getIcon();
+		Image imagen = new Image(Usuario.user.getFotoPerfilURL(), "Error Carga IMG");
+		imagen.setWidth("40px");
+		imagen.setHeight("40px");
+		this.getVerMiPerfil_BT().setIcon(imagen);
 		eliminarElementosAdmin();
 		this.getInicioUR_BT().addClickListener(event -> {
 			this._usuarioRegistrado = new Usuario_Registrado((MainView) Pantalla.MainView);
