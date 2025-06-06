@@ -4,6 +4,8 @@ import java.util.Vector;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
+import basededatos.Usuario_Registrado;
+import twitter.MainView.Usuario;
 import vistas.VistaListadodeusuarios;
 
 public class Listado_de_Usuarios extends VistaListadodeusuarios{
@@ -34,10 +36,11 @@ public class Listado_de_Usuarios extends VistaListadodeusuarios{
 	}
 	
 	private void inicializar() {
-		Listado_de_Usuarios_item l1 = new Listado_de_Usuarios_item(this, null);
-		Listado_de_Usuarios_item l2 = new Listado_de_Usuarios_item(this, null);
-		this.getContenido().as(VerticalLayout.class).add(l1);
-		this.getContenido().as(VerticalLayout.class).add(l2);
+		basededatos.Usuario_Registrado[] usuarios = Usuario.iUsuarioNoRegistrado.cargarUsuarios();
+		for (int i = 0; i < usuarios.length; i++) {
+			Listado_de_Usuarios_item item = new Listado_de_Usuarios_item(this, usuarios[i]);
+			this.getContenido().as(VerticalLayout.class).add(item);
+		}
 	}
 	
 }

@@ -13,6 +13,7 @@ public class Listado_de_Usuarios_item extends VistaListadodeusuarios_item{
 	public Listado_de_Usuarios_item(Listado_de_Usuarios listadodeUsuarios, basededatos.Usuario_Registrado u) {
 		this._listadodeUsuarios = listadodeUsuarios;
 		this.u = u;
+		this.getNickBT().setText(this.u.getNickname());
 		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 	}
 	

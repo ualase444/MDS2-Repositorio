@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.Image;
+
 import vistas.VistaVerperfildeusuariocomun;
 
 public class Ver_perfil_de_Usuario_comun extends VistaVerperfildeusuariocomun{
@@ -12,8 +14,10 @@ public class Ver_perfil_de_Usuario_comun extends VistaVerperfildeusuariocomun{
 	public Ver_perfil_de_Usuario_comun(basededatos.Usuario_Registrado u) {
 		this.u = u;
 		Encabezado();
-		this.getImagenDeFondo_IMG().setSrc(this.u.getImagenFondoURL());
-		this.getFotoDePerfil_IMG().setSrc(this.u.getFotoPerfilURL());
+		Image imagenDeFondo = new Image(this.u.getImagenFondoURL(),"Error al cargar imagen");
+		Image fotoPerfil = new Image(this.u.getFotoPerfilURL(), "Error al cargar imagen");
+		this.setImagenDeFondo_IMG(imagenDeFondo);
+		this.setFotoDePerfil_IMG(fotoPerfil);
 		this.getNick_LB().setText(u.getNickname());
 	}
 	
