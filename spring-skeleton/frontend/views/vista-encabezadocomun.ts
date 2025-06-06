@@ -19,7 +19,7 @@ export class VistaEncabezadocomun extends LitElement {
   render() {
     return html`
 <vaadin-vertical-layout style="width: 100%; height: 100%; position:absolute;">
- <vaadin-horizontal-layout theme="" style="height: 15%; width: 100%; align-self: flex-end;">
+ <vaadin-horizontal-layout theme="" style="height: 15%; width: 100%; align-self: flex-end; border-bottom: 2px solid #ccc;">
   <vaadin-button theme="icon" aria-label="Add new" style="padding: var(--lumo-space-l); align-self: center; margin-top: var(--lumo-space-l); margin-bottom: var(--lumo-space-xl); margin-left: var(--lumo-space-xl); margin-right: var(--lumo-space-xl);" tabindex="0" id="inicioUNoR_BT">
    <iron-icon src="https://icons.getbootstrap.com/assets/icons/house-door-fill.svg"></iron-icon>
   </vaadin-button>
@@ -34,9 +34,7 @@ export class VistaEncabezadocomun extends LitElement {
      Iniciar Sesión 
    </vaadin-button>
   </vaadin-vertical-layout>
-  <vaadin-button theme="img" aria-label="Add new" style="margin-top: var(--lumo-space-m); height: 45%;" tabindex="0" id="verMiPerfil_BT">
-   <iron-icon style="width: 100%;" src="https://www.pngall.com/wp-content/uploads/5/Profile-PNG-Free-Image.png"></iron-icon>
-  </vaadin-button>
+  <vaadin-button theme="img" aria-label="Add new" style="margin-top: var(--lumo-space-m); height: 50px; width: 50px;" tabindex="0" id="verMiPerfil_BT"></vaadin-button>
   <vaadin-vertical-layout style="flex-grow: 1; flex-shrink: 0;">
    <vaadin-button style="align-self: flex-start; margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px; margin-left: var(--lumo-space-xl);" tabindex="0" id="registrarseBT">
      Registrarse 

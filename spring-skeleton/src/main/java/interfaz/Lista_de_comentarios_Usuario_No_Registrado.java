@@ -9,18 +9,15 @@ public class Lista_de_comentarios_Usuario_No_Registrado extends Lista_de_comenta
 	public Vector<Lista_de_comentarios_Usuario_No_Registrado_item> _item = new Vector<Lista_de_comentarios_Usuario_No_Registrado_item>();
 	public Iniciar_Sesion _iniciarSesion;
 	
-	public Lista_de_comentarios_Usuario_No_Registrado(Lista_de_comentarios listadecomentario) {
+	public Lista_de_comentarios_Usuario_No_Registrado(Lista_de_comentarios listadecomentario, basededatos.Tweet t) {
+		super(t);
 		this._listadecomentarios = listadecomentario;
 		
-		Lista_de_comentarios_Usuario_No_Registrado_item l1 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
-		Lista_de_comentarios_Usuario_No_Registrado_item l2 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
-		Lista_de_comentarios_Usuario_No_Registrado_item l3 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
-		Lista_de_comentarios_Usuario_No_Registrado_item l4 = new Lista_de_comentarios_Usuario_No_Registrado_item(this, null);
-		
-		this.getContenido().as(VerticalLayout.class).add(l1);
-		this.getContenido().as(VerticalLayout.class).add(l2);
-		this.getContenido().as(VerticalLayout.class).add(l3);
-		this.getContenido().as(VerticalLayout.class).add(l4);
+		basededatos.Comentario[] comentarios = t.tiene.toArray();
+		for (int i = 0; i < comentarios.length; i++) {
+			Lista_de_comentarios_Usuario_No_Registrado_item item = new Lista_de_comentarios_Usuario_No_Registrado_item(this, comentarios[i]);
+			this.getContenido().as(VerticalLayout.class).add(item);
+		}
 	}
 	
 }

@@ -9,7 +9,9 @@ public class Lista_de_comentarios {
 	public Lista_de_comentarios_Usuario_Registrado _listadecomentariosUsuarioRegistrado;
 	public Lista_de_comentarios_Administrador _listadecomentariosAdministrador;
 
-	public Lista_de_comentarios(Ver_tweet_comun vertweetcomun) {
+	basededatos.Tweet t;
+	public Lista_de_comentarios(Ver_tweet_comun vertweetcomun, basededatos.Tweet t) {
+		this.t = t;
 		this._vertweetcomun = vertweetcomun;
 	}
 	
@@ -23,17 +25,17 @@ public class Lista_de_comentarios {
 	}
 	
 	public Lista_de_comentarios_comun ListadecomentariosUsuarioNoRegistrado() {
-		this._listadecomentariosUsuarioNoRegistrado = new Lista_de_comentarios_Usuario_No_Registrado(this);
+		this._listadecomentariosUsuarioNoRegistrado = new Lista_de_comentarios_Usuario_No_Registrado(this, this.t);
 		return this._listadecomentariosUsuarioNoRegistrado;
 	}
 
 	public Lista_de_comentarios_comun ListadecomentariosUsuarioRegistrado() {
-		this._listadecomentariosUsuarioRegistrado = new Lista_de_comentarios_Usuario_Registrado(this);
+		this._listadecomentariosUsuarioRegistrado = new Lista_de_comentarios_Usuario_Registrado(this, this.t);
 		return this._listadecomentariosUsuarioRegistrado;
 	}
 
 	public Lista_de_comentarios_comun ListadecomentariosAdministrador() {
-		this._listadecomentariosAdministrador = new Lista_de_comentarios_Administrador(this);
+		this._listadecomentariosAdministrador = new Lista_de_comentarios_Administrador(this, this.t);
 		return this._listadecomentariosAdministrador;
 	}
 }

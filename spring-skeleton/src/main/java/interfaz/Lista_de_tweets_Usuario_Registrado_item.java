@@ -26,7 +26,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 
 	public void RetweetListadetweets() {
 		Dialog dialog = new Dialog();
-	    dialog.add(new Retweet_Lista_de_tweets(this, dialog)); // Agrega la vista del pop-up
+	    dialog.add(new Retweet_Lista_de_tweets(this, dialog, this.t)); // Agrega la vista del pop-up
 	    dialog.setWidth("400px"); // Configura el ancho del pop-up
 	    dialog.setHeight("150px"); // Configura la altura del pop-up
 	    dialog.setCloseOnOutsideClick(false); // Desactiva el cierre al hacer clic fuera del pop-up

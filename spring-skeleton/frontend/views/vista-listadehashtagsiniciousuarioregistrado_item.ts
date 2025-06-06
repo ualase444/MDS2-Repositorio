@@ -1,5 +1,4 @@
 import { LitElement, html, css, customElement } from 'lit-element';
-import './vista-listadehashtags_item';
 
 @customElement('vista-listadehashtagsiniciousuarioregistrado_item')
 export class VistaListadehashtagsiniciousuarioregistrado_item extends LitElement {
@@ -14,7 +13,13 @@ export class VistaListadehashtagsiniciousuarioregistrado_item extends LitElement
 
   render() {
     return html`
-<vista-listadehashtags_item id="hashtagItem"></vista-listadehashtags_item>
+<vaadin-vertical-layout theme="" style="width: 100%; height: 100%;">
+ <vaadin-vertical-layout style="width: 100%;">
+  <vaadin-button style="color: black;" tabindex="0" id="hashtagBT">
+   <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/hash.svg"></iron-icon>NombreHashtag 
+  </vaadin-button>
+ </vaadin-vertical-layout>
+</vaadin-vertical-layout>
 `;
   }
 
