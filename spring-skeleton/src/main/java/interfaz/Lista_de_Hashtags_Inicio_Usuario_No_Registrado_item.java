@@ -1,6 +1,9 @@
 package interfaz;
 
 import basededatos.Hashtag;
+import twitter.MainView.Pantalla;
+import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
 import vistas.VistaListadehashtagsiniciousuarionoregistrado_item;
 
 public class Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item extends VistaListadehashtagsiniciousuarionoregistrado_item{
@@ -12,9 +15,12 @@ public class Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item extends VistaLi
 	public Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(Lista_de_Hashtags_Inicio_Usuario_No_Registrado listadeHashtagsInicioUsuarioNoRegistrado, Hashtag h) {
 		this._listadeHashtagsInicioUsuarioNoRegistrado = listadeHashtagsInicioUsuarioNoRegistrado;
 		this.h = h;
+		this.getHashtagBT().addClickListener(event -> AccederaHashtagUsuarioNoRegistrado());
 	}
 	
 	public void AccederaHashtagUsuarioNoRegistrado() {
-		throw new UnsupportedOperationException();
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(new Acceder_a_Hashtag_Usuario_No_Registrado(this, this.h));
 	}
 }
