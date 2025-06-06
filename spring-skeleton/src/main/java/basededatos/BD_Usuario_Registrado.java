@@ -148,7 +148,7 @@ public class BD_Usuario_Registrado {
 				.getSession().beginTransaction();
 		try {
 			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
-			Usuario_RegistradoDAO.delete(user);
+			Usuario_RegistradoDAO.deleteAndDissociate(user);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();

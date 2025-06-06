@@ -11,7 +11,9 @@ public class Retweet_comun extends VistaRetweetcomun{
 //	private Button _cancelar;
 	public Retweet_Cita _retweetCita;
 
-	public Retweet_comun(Dialog popUp) {
+	basededatos.Tweet t;
+	public Retweet_comun(Dialog popUp, basededatos.Tweet t) {
+		this.t = t;
 		this.getCancelarBT().addClickListener(event -> {
 			popUp.close();
 		});

@@ -83,7 +83,7 @@ public class BD_Tweet {
 				.getSession().beginTransaction();
 		try {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
-			TweetDAO.delete(tweet);
+			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
@@ -105,7 +105,7 @@ public class BD_Tweet {
 				for (int i = 0; i < citas.length; i++) {
 					Tweet tweetAux = citas[i];
 					if (tweetAux.getPublicado_por().equals(user) && tweetAux.getFechaPublicacion().equals(retweet.getFechaPublicacion())) {
-						TweetDAO.delete(tweetAux);
+						TweetDAO.deleteAndDissociate(tweetAux);
 						break;
 					}
 				}

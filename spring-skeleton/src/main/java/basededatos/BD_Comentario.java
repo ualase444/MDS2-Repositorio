@@ -39,7 +39,7 @@ public class BD_Comentario {
 				.getSession().beginTransaction();
 		try {
 			Comentario comentario = ComentarioDAO.getComentarioByORMID(id_comentario);
-			ComentarioDAO.delete(comentario);
+			ComentarioDAO.deleteAndDissociate(comentario);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();

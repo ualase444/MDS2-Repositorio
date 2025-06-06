@@ -16,10 +16,13 @@ public class BD_Hashtag {
 		try {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
 			for (int i = 0; i < hashtags.length; i++) {
-				Hashtag hashtag = HashtagDAO.createHashtag();
-				hashtag.setHashtag(hashtags[i]);
+				Hashtag hashtag = HashtagDAO.loadHashtagByQuery("Hashtag = '" + hashtags[i] + "'", null);
+				if (hashtag == null) {
+					hashtag = HashtagDAO.createHashtag();
+					hashtag.setHashtag(hashtags[i]);
+					HashtagDAO.save(hashtag);
+				}
 				hashtag.pertenece.add(tweet);
-				HashtagDAO.save(hashtag);
 			}
 			t.commit();
 		} catch (Exception e) {
