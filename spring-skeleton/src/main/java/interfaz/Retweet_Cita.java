@@ -51,10 +51,13 @@ public class Retweet_Cita extends VistaRetweetcita{
 					menciones);
 			if (aux != null) {
 				Usuario.user = aux;
+				Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+				Pantalla.MainView.removeAll();
+				Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
+			} else {
+				Notification.show("Error al publicar el retweet");
 			}
-			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
-			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
+			
 		}
 	}
 

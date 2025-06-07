@@ -2,6 +2,8 @@ package interfaz;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
+import twitter.MainView.Usuario;
+
 public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usuario_comun {
 //	private Button _bloquearUsuario;
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
@@ -32,6 +34,12 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		this.getNotificacionesContent().setVisible(false);
 		this.getPublicarTweet_LY().setVisible(false);
 		
+		if (Usuario.user.bloqueados.contains(this.u)) {
+			this.getBloquearUsuario_BT().setText("Desbloquear");
+		} else {
+			this.getBloquearUsuario_BT().setText("Bloquear");
+		}
+		
 		ListadodeUsuarios();
 		this.getBloquearUsuario_BT().addClickListener(event -> BloquearUsuarioquemehabloqueado());
 		
@@ -43,6 +51,11 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 	}
 
 	public void BloquearUsuarioquemehabloqueado() {
-		throw new UnsupportedOperationException();
+		if (Usuario.user.bloqueados.contains(this.u)) {
+			
+			this.getBloquearUsuario_BT().setText("Bloquear");
+		} else {
+			this.getBloquearUsuario_BT().setText("Desbloquear");
+		}
 	}
 }

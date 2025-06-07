@@ -16,6 +16,7 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuar
 	public Ver_perfil_de_Usuario_NR_RE_Admin_comun(basededatos.Usuario_Registrado u){
 		super(u);
 		this._listadetweets = new Lista_de_tweets(this);
+		this.getMensajeBloqueado_LY().setVisible(false);
 		this.getDescripcion_LB().setText(u.getDescripcion());
 		this.getFechaRegistro_LB().setText(u.getFechaDeRegistro().toString());
 		this.getNumSeguidores_LB().setText("" + this.u.getSeguidoresUsuario_registrados().length);

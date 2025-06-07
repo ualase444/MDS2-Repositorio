@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.Image;
+
 import basededatos.Comentario;
 import twitter.MainView.Pantalla;
 import vistas.VistaListadecomentarioscomun_item;
@@ -18,6 +20,10 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 		this._listadecomentarioscomun = listadecomentarioscomun;
 		this.c = c;
 		
+		Image img = new Image(this.c.getPublicado_por().getFotoPerfilURL(), null);
+		img.setWidth("50px");
+		img.setHeight("50px");
+		this.getFotoPerfil_LY().add(img);
 		this.getNickBT().setText(this.c.getPublicado_por().getNickname());
 		this.getFechaPublicacion().setText(this.c.getFechaPublicacion().toString());
 		this.getContenidoComentarioLB().setText(this.c.getContenidoComentario());

@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.Image;
+
 import twitter.MainView.Pantalla;
 import vistas.VistaListadetweetscomun_item;
 
@@ -20,6 +22,11 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun, basededatos.Tweet t) {
 		this._listadetweetscomun = listadetweetscomun;
 		this.t = t;
+		
+		Image img = new Image(this.t.getPublicado_por().getFotoPerfilURL(), null);
+		img.setWidth("50px");
+		img.setHeight("50px");
+		this.getFotoPerfil_LY().add(img);
 		this.getNickBT().setText(this.t.getPublicado_por().getNickname());
 		this.getFechaPublicacion().setText(this.t.getFechaPublicacion().toString());
 		this.getContenidoTweet().setText(this.t.getContenidoTweet());

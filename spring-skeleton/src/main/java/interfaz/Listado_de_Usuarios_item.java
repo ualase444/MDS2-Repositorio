@@ -1,5 +1,7 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.Image;
+
 import twitter.MainView.Pantalla;
 import vistas.VistaListadodeusuarios_item;
 
@@ -13,6 +15,10 @@ public class Listado_de_Usuarios_item extends VistaListadodeusuarios_item{
 	public Listado_de_Usuarios_item(Listado_de_Usuarios listadodeUsuarios, basededatos.Usuario_Registrado u) {
 		this._listadodeUsuarios = listadodeUsuarios;
 		this.u = u;
+		Image img = new Image(this.u.getFotoPerfilURL(), null);
+		img.setWidth("40px");
+		img.setHeight("40px");
+		this.getFotoPerfil_LY().add(img);
 		this.getNickBT().setText(this.u.getNickname());
 		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 	}

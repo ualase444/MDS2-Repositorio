@@ -35,8 +35,6 @@ public class VistaVertweetcomun extends LitTemplate {
 	private Image imagenRetweetAdminIMG;
 	@Id("retweetUserNoRegistradoBT")
 	private Button retweetUserNoRegistradoBT;
-	@Id("numbRTLabel")
-	private Label numbRTLabel;
 	@Id("meGustaUserRegistradoBT")
 	private Button meGustaUserRegistradoBT;
 	@Id("meGustaUserNoRegistradoBT")
@@ -57,6 +55,8 @@ public class VistaVertweetcomun extends LitTemplate {
 	private Element comentariosContent;
 	@Id("fotoPerfil_LY")
 	private HorizontalLayout fotoPerfil_LY;
+	@Id("numRTLabel")
+	private Label numRTLabel;
 
 	public VistaVertweetcomun() {
         // You can initialise any data required for the connected UI components here.
@@ -142,12 +142,12 @@ public class VistaVertweetcomun extends LitTemplate {
 		this.retweetUserNoRegistradoBT = retweetUserNoRegistradoBT;
 	}
 
-	public Label getNumbRTLabel() {
-		return numbRTLabel;
+	public Label getNumRTLabel() {
+		return numRTLabel;
 	}
 
-	public void setNumbRTLabel(Label numbRTLabel) {
-		this.numbRTLabel = numbRTLabel;
+	public void setNumRTLabel(Label numRTLabel) {
+		this.numRTLabel = numRTLabel;
 	}
 
 	public Button getMeGustaUserRegistradoBT() {
