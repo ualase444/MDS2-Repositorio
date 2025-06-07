@@ -18,7 +18,7 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin {
 	public Ver_perfil_de_Usuario_NR_RE_Admin_comun redirigirVerPerfilUsuario() {
 		if(Usuario.tipoUsuario == TipoUsuario.ADMIN) {
 			return VerperfildeUsuarioAdministrador();
-		} else if (Usuario.tipoUsuario == TipoUsuario.REGISTRADO && Usuario.user.equals(this.u)) {
+		} else if (Usuario.tipoUsuario == TipoUsuario.REGISTRADO && Usuario.user.getId_usuario() == this.u.getId_usuario()) {
 			return Vermiperfil();
 		} else
 			return VerperfildeUsuarioNRRE();
