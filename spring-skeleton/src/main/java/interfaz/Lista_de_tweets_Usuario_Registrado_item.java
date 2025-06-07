@@ -39,7 +39,15 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 	}
 	
 	public void Megusta() {
-		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
+		boolean estaMeGusta = false;
+		basededatos.Tweet[] tweetsMg = Usuario.user.me_gusta_tweets.toArray();
+		for (int i = 0; i < tweetsMg.length; i++) {
+			if (this.t.getId_tweet() == tweetsMg[i].getId_tweet()) {
+				estaMeGusta = true;
+				break;
+			}
+		}
+		if (estaMeGusta) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;

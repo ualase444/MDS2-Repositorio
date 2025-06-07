@@ -266,5 +266,14 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		}
 		return null;
 	}
+
+	public Comentario obtenerComentarioByID(int id_comentario) {
+		try {
+			return this.bd_comentario.obtenerComentarioByID(id_comentario);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
 	
 }
