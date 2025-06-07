@@ -79,6 +79,9 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 	private HorizontalLayout imagenDeFondo_LY;
 	@Id("fotoDePerfil_LY")
 	private HorizontalLayout fotoDePerfil_LY;
+	@Id("mensajeBloqueado_LY")
+	private Element mensajeBloqueado_LY;
+	
 	public VistaVerperfildeusuariocomun() {
         // You can initialise any data required for the connected UI components here.
     }
@@ -329,6 +332,14 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 
 	public void setListadoUsuariosTexto_H3(H3 listadoUsuariosTexto_H3) {
 		this.listadoUsuariosTexto_H3 = listadoUsuariosTexto_H3;
+	}
+
+	public Element getMensajeBloqueado_LY() {
+		return mensajeBloqueado_LY;
+	}
+
+	public void setMensajeBloqueado_LY(Element mensajeBloqueado_LY) {
+		this.mensajeBloqueado_LY = mensajeBloqueado_LY;
 	}
 
 }

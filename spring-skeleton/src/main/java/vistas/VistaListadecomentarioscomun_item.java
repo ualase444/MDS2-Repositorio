@@ -7,14 +7,13 @@ import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
 @Tag("vista-listadecomentarioscomun_item")
 @JsModule("./views/vista-listadecomentarioscomun_item.ts")
 public class VistaListadecomentarioscomun_item extends LitTemplate {
 
-    @Id("imagenUser")
-	private Image imagenUser;
-	@Id("fechaPublicacion")
+    @Id("fechaPublicacion")
 	private Label fechaPublicacion;
 	@Id("nickBT")
 	private Button nickBT;
@@ -30,18 +29,14 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 	private Button meGusta_UR_BT;
 	@Id("numMG")
 	private Label numMG;
+	@Id("documentoContent_LY")
+	private HorizontalLayout documentoContent_LY;
+	@Id("fotoPerfil_LY")
+	private HorizontalLayout fotoPerfil_LY;
 
 	public VistaListadecomentarioscomun_item() {
         // You can initialise any data required for the connected UI components here.
     }
-
-	public Image getImagenUser() {
-		return imagenUser;
-	}
-
-	public void setImagenUser(Image imagenUser) {
-		this.imagenUser = imagenUser;
-	}
 
 	public Label getFechaPublicacion() {
 		return fechaPublicacion;
@@ -105,6 +100,22 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 
 	public void setNumMG(Label numMG) {
 		this.numMG = numMG;
+	}
+
+	public HorizontalLayout getDocumentoContent_LY() {
+		return documentoContent_LY;
+	}
+
+	public void setDocumentoContent_LY(HorizontalLayout documentoContent_LY) {
+		this.documentoContent_LY = documentoContent_LY;
+	}
+
+	public HorizontalLayout getFotoPerfil_LY() {
+		return fotoPerfil_LY;
+	}
+
+	public void setFotoPerfil_LY(HorizontalLayout fotoPerfil_LY) {
+		this.fotoPerfil_LY = fotoPerfil_LY;
 	}
 
 }
