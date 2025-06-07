@@ -17,8 +17,6 @@ public class VistaVertweetcomun extends LitTemplate {
 
     @Id("encabezadoContent")
 	private HorizontalLayout encabezadoContent;
-	@Id("imagenUserIMG")
-	private Image imagenUserIMG;
 	@Id("nickBT")
 	private Button nickBT;
 	@Id("fechaPublicacionLabel")
@@ -57,6 +55,8 @@ public class VistaVertweetcomun extends LitTemplate {
 	private Button publicarComentarioUNR;
 	@Id("comentariosContent")
 	private Element comentariosContent;
+	@Id("fotoPerfil_LY")
+	private HorizontalLayout fotoPerfil_LY;
 
 	public VistaVertweetcomun() {
         // You can initialise any data required for the connected UI components here.
@@ -68,14 +68,6 @@ public class VistaVertweetcomun extends LitTemplate {
 
 	public void setEncabezadoContent(HorizontalLayout encabezadoContent) {
 		this.encabezadoContent = encabezadoContent;
-	}
-
-	public Image getImagenUserIMG() {
-		return imagenUserIMG;
-	}
-
-	public void setImagenUserIMG(Image imagenUserIMG) {
-		this.imagenUserIMG = imagenUserIMG;
 	}
 
 	public Button getNickBT() {
@@ -228,6 +220,14 @@ public class VistaVertweetcomun extends LitTemplate {
 
 	public void setComentariosContent(Element comentariosContent) {
 		this.comentariosContent = comentariosContent;
+	}
+
+	public HorizontalLayout getFotoPerfil_LY() {
+		return fotoPerfil_LY;
+	}
+
+	public void setFotoPerfil_LY(HorizontalLayout fotoPerfil_LY) {
+		this.fotoPerfil_LY = fotoPerfil_LY;
 	}
 	
 }

@@ -2,6 +2,7 @@ import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/button/src/vaadin-button.js';
 import '@polymer/iron-icon/iron-icon.js';
+import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-listadetweetscomun_item')
 export class VistaListadetweetscomun_item extends LitElement {
@@ -23,7 +24,7 @@ export class VistaListadetweetscomun_item extends LitElement {
     return html`
 <vaadin-vertical-layout style="width: 100%;">
  <vaadin-horizontal-layout id="EncabezadoTweet" style="width: 100%; margin-top: var(--lumo-space-s); flex-grow: 0; flex-shrink: 1; margin: var(--lumo-space-m);">
-  <img src="./img/fotoperfil.jpg" id="imagenPerfil">
+  <vaadin-horizontal-layout id="fotoPerfil_LY"></vaadin-horizontal-layout>
   <vaadin-button id="nickBT" style="margin-right: var(--lumo-space-xl); margin-left: var(--lumo-space-xl);" tabindex="0">
     Nick 
   </vaadin-button>
@@ -31,7 +32,11 @@ export class VistaListadetweetscomun_item extends LitElement {
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout theme="spacing" style="margin: var(--lumo-space-m); width: 100%;">
   <vaadin-horizontal-layout style="width: 10%;"></vaadin-horizontal-layout>
-  <label style="width: 60%;" id="contenidoTweet">Contenido tweet</label>
+  <vaadin-vertical-layout theme="spacing-l" style="width: 50%;">
+   <label style="width: 60%;" id="contenidoTweet">Contenido tweet</label>
+   <vaadin-horizontal-layout theme="spacing-l" id="documentoContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
+   <vaadin-horizontal-layout id="retweetContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
+  </vaadin-vertical-layout>
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="margin-left: var(--lumo-space-m); width: 100%;">
   <vaadin-horizontal-layout style="width: 10%;" id="comentariosBT1"></vaadin-horizontal-layout>

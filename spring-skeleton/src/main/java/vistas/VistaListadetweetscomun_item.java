@@ -7,14 +7,13 @@ import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.template.Id;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 
 @Tag("vista-listadetweetscomun_item")
 @JsModule("./views/vista-listadetweetscomun_item.ts")
 public class VistaListadetweetscomun_item extends LitTemplate {
 
-    @Id("imagenPerfil")
-	private Image imagenPerfil;
-	@Id("fechaPublicacion")
+    @Id("fechaPublicacion")
 	private Label fechaPublicacion;
 	@Id("nickBT")
 	private Button nickBT;
@@ -40,18 +39,16 @@ public class VistaListadetweetscomun_item extends LitTemplate {
 	private Image meGustaImagenAdminIMG;
 	@Id("meGusta_UR_BT")
 	private Button meGusta_UR_BT;
+	@Id("fotoPerfil_LY")
+	private HorizontalLayout fotoPerfil_LY;
+	@Id("documentoContent_LY")
+	private HorizontalLayout documentoContent_LY;
+	@Id("retweetContent_LY")
+	private HorizontalLayout retweetContent_LY;
 
 	public VistaListadetweetscomun_item() {
         // You can initialise any data required for the connected UI components here.
     }
-
-	public Image getImagenPerfil() {
-		return imagenPerfil;
-	}
-
-	public void setImagenPerfil(Image imagenPerfil) {
-		this.imagenPerfil = imagenPerfil;
-	}
 
 	public Label getFechaPublicacion() {
 		return fechaPublicacion;
@@ -157,4 +154,27 @@ public class VistaListadetweetscomun_item extends LitTemplate {
 		this.meGusta_UR_BT = meGusta_UR_BT;
 	}
 
+	public HorizontalLayout getFotoPerfil_LY() {
+		return fotoPerfil_LY;
+	}
+
+	public void setFotoPerfil_LY(HorizontalLayout fotoPerfil_LY) {
+		this.fotoPerfil_LY = fotoPerfil_LY;
+	}
+
+	public HorizontalLayout getDocumentoContent_LY() {
+		return documentoContent_LY;
+	}
+
+	public void setDocumentoContent_LY(HorizontalLayout documentoContent_LY) {
+		this.documentoContent_LY = documentoContent_LY;
+	}
+
+	public HorizontalLayout getRetweetContent_LY() {
+		return retweetContent_LY;
+	}
+
+	public void setRetweetContent_LY(HorizontalLayout retweetContent_LY) {
+		this.retweetContent_LY = retweetContent_LY;
+	}
 }

@@ -1,8 +1,8 @@
 import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
-import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/button/src/vaadin-button.js';
+import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-verperfildeusuariocomun')
 export class VistaVerperfildeusuariocomun extends LitElement {
@@ -107,6 +107,9 @@ export class VistaVerperfildeusuariocomun extends LitElement {
     </vaadin-button>
    </vaadin-horizontal-layout>
    <vaadin-vertical-layout style="width: 100%; height: 100%;" id="listadoTweetsContent"></vaadin-vertical-layout>
+   <vaadin-vertical-layout id="mensajeBloqueado_LY" style="width: 100%;">
+    <h1 style="align-self: center;">Este usuario te ha bloqueado</h1>
+   </vaadin-vertical-layout>
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%; height: 85%;" id="contenidoListados_LAYOUT">
    <h3 style="align-self: center; margin-top: var(--lumo-space-xl);" id="listadoUsuariosTexto_H3">Listado de Usuarios</h3>

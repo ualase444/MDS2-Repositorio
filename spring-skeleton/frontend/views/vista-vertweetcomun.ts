@@ -25,7 +25,7 @@ export class VistaVertweetcomun extends LitElement {
   <vaadin-vertical-layout style="width: 50%;">
    <vaadin-vertical-layout id="tweetContenido" style="width: 100%; height: 60%;">
     <vaadin-horizontal-layout style="width: 100%;">
-     <img style="width: 18%; margin: var(--lumo-space-xl);" src="https://www.pngall.com/wp-content/uploads/5/Profile-PNG-Free-Image.png" id="imagenUserIMG">
+     <vaadin-horizontal-layout id="fotoPerfil_LY" style="margin-left: var(--lumo-space-l); margin-right: var(--lumo-space-l); width: 20%;"></vaadin-horizontal-layout>
      <vaadin-button style="align-self: center; width: 20%; padding: var(--lumo-space-l); height: 20%;" tabindex="0" id="nickBT">
        Nick 
      </vaadin-button>
