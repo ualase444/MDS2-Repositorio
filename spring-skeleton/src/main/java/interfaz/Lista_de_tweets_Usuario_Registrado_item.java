@@ -16,7 +16,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 		super(listadetweetsUsuarioRegistrado, t);
 		this.getRetweet_UNR_BT().setVisible(false);
 		this.getMeGusta_UNR_BT().setVisible(false);
-		this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
+
 		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
 		if (tweetRT != null) {
 			Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, tweetRT);
@@ -134,7 +134,16 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			this.getRetweet_UR_BT().setIcon(img);
 		}
 		
-		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
+		boolean estaMeGusta = false;
+		basededatos.Tweet[] tweetsMg = Usuario.user.me_gusta_tweets.toArray();
+		for (int i = 0; i < tweetsMg.length; i++) {
+			if (this.t.getId_tweet() == tweetsMg[i].getId_tweet()) {
+				estaMeGusta = true;
+				break;
+			}
+		}
+		
+		if (estaMeGusta) {
 			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
 			img.setWidth("40px");
 			img.setHeight("40px");
