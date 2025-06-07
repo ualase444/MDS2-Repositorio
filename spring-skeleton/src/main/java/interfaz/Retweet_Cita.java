@@ -46,7 +46,7 @@ public class Retweet_Cita extends VistaRetweetcita{
 					this.getTextoTweet_TA().getValue(),	
 					this.getuRLImagenVideo_TA().getValue(),
 					tipoDocumento,
-					new Date(0),
+					new Date(),
 					hashtags,
 					menciones);
 			if (aux != null) {

@@ -48,7 +48,7 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 		} else {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.publicarTweet(Usuario.user.getId_usuario(),
 					this.getTextoTweetTextArea().getValue(),
-					new Date(0),
+					new Date(),
 					this.getuRLImagenVideoTF().getValue(),
 					tipoDocumento,
 					hashtags,

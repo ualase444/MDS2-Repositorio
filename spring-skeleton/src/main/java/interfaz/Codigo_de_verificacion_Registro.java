@@ -44,7 +44,7 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 					this._registrarse.getuRLFotoDePerfilTF().getValue(), 
 					this._registrarse.getEmailTF().getValue(), 
 					this._registrarse.getContrasenaPF().getValue(),
-					new Date(0));
+					new Date());
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(new Usuario_No_Registrado());
 			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
