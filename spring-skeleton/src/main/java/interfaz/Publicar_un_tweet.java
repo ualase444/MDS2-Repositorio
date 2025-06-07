@@ -55,10 +55,12 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 					menciones);
 			if (aux != null) {
 				Usuario.user = aux;
-			}
-			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
-			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
+				Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+				Pantalla.MainView.removeAll();
+				Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
+			} else {
+				Notification.show("Error al publicar el tweet");
+			}		
 		}
 	}
 	

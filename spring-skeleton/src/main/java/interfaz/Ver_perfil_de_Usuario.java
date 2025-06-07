@@ -32,7 +32,7 @@ public class Ver_perfil_de_Usuario {
 	}
 	
 	public Ver_perfil_de_Usuario_comun redirigirVerPerfilUsuario() {
-		if (Usuario.user != null && this.u.bloqueados.contains(Usuario.user)) {
+		if (Usuario.user != null && Usuario.user.meTienenBloqueado.contains(this.u)) {
 			return VerperfildeUsuarioquemehaBloqueado();
 		} else
 			return VerperfildeUsuarioNRREAdmin();

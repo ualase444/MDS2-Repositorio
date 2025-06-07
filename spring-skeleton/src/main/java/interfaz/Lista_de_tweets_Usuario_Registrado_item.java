@@ -7,7 +7,7 @@ import twitter.MainView.Usuario;
 
 public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_comun_item {
 
-	//	private Button _darMegusta;
+//	private Button _darMegusta;
 //	private Button _darRetweet;
 	public Lista_de_tweets_Usuario_Registrado _listadetweetsUsuarioRegistrado;
 	public Retweet_Lista_de_tweets _retweetListadetweets;
@@ -66,20 +66,20 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
-			}
-			Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
-			img.setWidth("40px");
-			img.setHeight("40px");
-			this.getMeGusta_UR_BT().setIcon(img);
+				Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
+				img.setWidth("40px");
+				img.setHeight("40px");
+				this.getMeGusta_UR_BT().setIcon(img);
+			}		
 		} else {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darMeGustaTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
-			}
-			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
-			img.setWidth("40px");
-			img.setHeight("40px");
-			this.getMeGusta_UR_BT().setIcon(img);
+				Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
+				img.setWidth("40px");
+				img.setHeight("40px");
+				this.getMeGusta_UR_BT().setIcon(img);
+			}		
 		}
 	}
 
@@ -96,11 +96,11 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
+				Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
+				img.setWidth("40px");
+				img.setHeight("40px");
+				this.getRetweet_UR_BT().setIcon(img);
 			}
-			Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
-			img.setWidth("40px");
-			img.setHeight("40px");
-			this.getRetweet_UR_BT().setIcon(img);
 		} else {
 			Dialog dialog = new Dialog();
 		    dialog.add(new Retweet_Lista_de_tweets(this, dialog, this.t)); // Agrega la vista del pop-up

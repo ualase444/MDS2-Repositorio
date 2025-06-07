@@ -51,7 +51,7 @@ export class VistaVertweetcomun extends LitElement {
      <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l);" tabindex="0" id="retweetUserNoRegistradoBT">
       <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
      </vaadin-button>
-     <label style="margin-top: var(--lumo-space-l);" id="numbRTLabel">numRT</label>
+     <label style="margin-top: var(--lumo-space-l);" id="numRTLabel">numRT</label>
      <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l);" tabindex="0" id="meGustaUserRegistradoBT">
       <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
      </vaadin-button>
