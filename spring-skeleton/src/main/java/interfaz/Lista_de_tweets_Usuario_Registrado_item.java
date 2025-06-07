@@ -17,6 +17,13 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 		this.getRetweet_UNR_BT().setVisible(false);
 		this.getMeGusta_UNR_BT().setVisible(false);
 		
+		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
+		if (tweetRT != null) {
+			Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, tweetRT);
+			this.getRetweetContent_LY().add(item);
+			this.getRetweetContent_LY().setVisible(true);
+		}
+		
 		if (this.t.getPublicado_por().equals(Usuario.user)) {
 			this.getRetweet_UR_BT().setVisible(false);
 			this.getMeGusta_UR_BT().setVisible(false);

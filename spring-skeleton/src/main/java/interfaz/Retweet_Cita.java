@@ -5,6 +5,7 @@ import java.util.Date;
 import java.util.List;
 
 import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 import twitter.MainView;
 import twitter.MainView.Pantalla;
@@ -25,6 +26,10 @@ public class Retweet_Cita extends VistaRetweetcita{
 	public Retweet_Cita(Retweet_comun retweetcomun) {
 		this._retweetcomun = retweetcomun;
 		EncabezadoUsuarioRegistrado();
+		
+		Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(null, this._retweetcomun.t);
+		this.getTweetRetweeteadoContent().as(VerticalLayout.class).add(item);
+		
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);

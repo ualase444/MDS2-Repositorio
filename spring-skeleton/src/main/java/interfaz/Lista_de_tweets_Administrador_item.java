@@ -10,5 +10,12 @@ public class Lista_de_tweets_Administrador_item extends Lista_de_tweets_comun_it
 		this.getRetweet_UR_BT().setVisible(false);
 		this.getMeGusta_UNR_BT().setVisible(false);
 		this.getMeGusta_UR_BT().setVisible(false);
+		
+		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
+		if (tweetRT != null) {
+			Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(this._listadetweetsAdministrador, tweetRT);
+			this.getRetweetContent_LY().add(item);
+			this.getRetweetContent_LY().setVisible(true);
+		}
 	}
 }
