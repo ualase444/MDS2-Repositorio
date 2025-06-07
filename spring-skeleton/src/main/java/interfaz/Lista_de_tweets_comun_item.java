@@ -1,5 +1,6 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.IFrame;
 import com.vaadin.flow.component.html.Image;
 
 import twitter.MainView.Pantalla;
@@ -33,6 +34,24 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 		this.getNumCom().setText("" + this.t.tiene.size());
 		this.getNumRT().setText("" + this.t.retweets.size());
 		this.getNumMG().setText("" + this.t.recibe_me_gusta.size());
+		
+		String tipoDocumento = this.t.getDocumento().getTipo();
+		if (tipoDocumento != null) {
+			if (tipoDocumento.equals("IMAGEN")) {
+				Image imgComentario = new Image(this.t.getDocumento().getImagenVideoURL(), null);
+				imgComentario.setMaxWidth("400px");
+				imgComentario.setMaxHeight("200px");
+				this.getDocumentoContent_LY().add(imgComentario);
+			} else if (tipoDocumento.equals("VIDEO")) {
+				IFrame videoFrame = new IFrame(this.t.getDocumento().getImagenVideoURL());
+				videoFrame.setMaxWidth("400px");
+				videoFrame.setMaxHeight("200px");
+				this.getDocumentoContent_LY().add(videoFrame);
+			}
+		}
+		
+		
+		
 		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 		this.getComentariosBT().addClickListener(event -> Vertweet());
 	}

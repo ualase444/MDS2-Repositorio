@@ -1,5 +1,6 @@
 package interfaz;
 
+import com.vaadin.flow.component.html.IFrame;
 import com.vaadin.flow.component.html.Image;
 
 import basededatos.Comentario;
@@ -29,6 +30,20 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 		this.getContenidoComentarioLB().setText(this.c.getContenidoComentario());
 		this.getNumMG().setText("" + this.c.recibe_me_gusta.size());
 		
+		String tipoDocumento = this.c.getDocumento().getTipo();
+		if (tipoDocumento != null) {
+			if (tipoDocumento.equals("IMAGEN")) {
+				Image imgComentario = new Image(this.c.getDocumento().getImagenVideoURL(), null);
+				imgComentario.setMaxWidth("400px");
+				imgComentario.setMaxHeight("200px");
+				this.getDocumentoContent_LY().add(imgComentario);
+			} else if (tipoDocumento.equals("VIDEO")) {
+				IFrame videoFrame = new IFrame(this.c.getDocumento().getImagenVideoURL());
+				videoFrame.setMaxWidth("400px");
+				videoFrame.setMaxHeight("200px");
+				this.getDocumentoContent_LY().add(videoFrame);
+			}
+		}
 		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 	}
 	
