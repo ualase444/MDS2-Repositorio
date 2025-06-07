@@ -14,7 +14,7 @@ public class Acceder_a_Hashtag extends VistaAccederahashtag{
 	Hashtag h;
 	public Acceder_a_Hashtag(Hashtag h) {
 		this.h = h;
-		this.getNombreHashtag_h2().setText(this.h.getHashtag());
+		this.getNombreHashtag_h2().setText("#" + this.h.getHashtag());
 		Encabezado();
 		Listadetweets();
 		ListadeHashtags();
