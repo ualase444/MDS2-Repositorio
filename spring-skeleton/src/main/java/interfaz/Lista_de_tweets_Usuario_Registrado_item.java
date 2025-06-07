@@ -16,7 +16,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 		super(listadetweetsUsuarioRegistrado, t);
 		this.getRetweet_UNR_BT().setVisible(false);
 		this.getMeGusta_UNR_BT().setVisible(false);
-		
+		this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
 		if (tweetRT != null) {
 			Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, tweetRT);
