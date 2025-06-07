@@ -57,6 +57,10 @@ public class VistaVertweetcomun extends LitTemplate {
 	private HorizontalLayout fotoPerfil_LY;
 	@Id("numRTLabel")
 	private Label numRTLabel;
+	@Id("documentoContent_LY")
+	private HorizontalLayout documentoContent_LY;
+	@Id("retweetContent_LY")
+	private HorizontalLayout retweetContent_LY;
 
 	public VistaVertweetcomun() {
         // You can initialise any data required for the connected UI components here.
@@ -228,6 +232,22 @@ public class VistaVertweetcomun extends LitTemplate {
 
 	public void setFotoPerfil_LY(HorizontalLayout fotoPerfil_LY) {
 		this.fotoPerfil_LY = fotoPerfil_LY;
+	}
+
+	public HorizontalLayout getDocumentoContent_LY() {
+		return documentoContent_LY;
+	}
+
+	public void setDocumentoContent_LY(HorizontalLayout documentoContent_LY) {
+		this.documentoContent_LY = documentoContent_LY;
+	}
+
+	public HorizontalLayout getRetweetContent_LY() {
+		return retweetContent_LY;
+	}
+
+	public void setRetweetContent_LY(HorizontalLayout retweetContent_LY) {
+		this.retweetContent_LY = retweetContent_LY;
 	}
 	
 }
