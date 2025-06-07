@@ -39,7 +39,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 	}
 	
 	public void Megusta() {
-		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
+		if (this.t.recibe_me_gusta.contains(Usuario.user)) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
