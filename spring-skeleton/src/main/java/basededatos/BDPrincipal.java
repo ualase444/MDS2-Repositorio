@@ -257,5 +257,14 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 			e.printStackTrace();
 		}
 	}
+
+	public Tweet obtenerTweetByID(int id_tweet) {
+		try {
+			return this.bd_tweet.obtenerTweetByID(id_tweet);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
 	
 }

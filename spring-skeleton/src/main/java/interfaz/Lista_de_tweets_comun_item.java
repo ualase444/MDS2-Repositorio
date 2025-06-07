@@ -35,6 +35,9 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 		this.getNickBT().setText(this.t.getPublicado_por().getNickname());
 		this.getFechaPublicacion().setText(this.t.getFechaPublicacion().toString());
 		this.getContenidoTweet().setText(this.t.getContenidoTweet());
+		if (this.getContenidoTweet().getText().isBlank()) {
+			this.getContenidoTweet().setVisible(false);
+		}
 		this.getNumCom().setText("" + this.t.tiene.size());
 		this.getNumRT().setText("" + this.t.retweets.size());
 		this.getNumMG().setText("" + this.t.recibe_me_gusta.size());
