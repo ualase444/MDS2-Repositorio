@@ -40,10 +40,12 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
+				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 				Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
 				img.setWidth("40px");
 				img.setHeight("40px");
 				this.getMeGustaUserRegistradoBT().setIcon(img);
+				this.getNumMeGustaLabel().setText("" + (this.t.recibe_me_gusta.size()));
 			}
 			
 		} else {
@@ -54,7 +56,8 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 				Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
 				img.setWidth("40px");
 				img.setHeight("40px");
-				this.getMeGustaUserRegistradoBT().setIcon(img);				
+				this.getMeGustaUserRegistradoBT().setIcon(img);
+				this.getNumMeGustaLabel().setText("" + (this.t.recibe_me_gusta.size()));
 			}
 			
 		}
@@ -73,10 +76,12 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
+				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 				Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
 				img.setWidth("40px");
 				img.setHeight("40px");
 				this.getRetweetUserRegistradoBT().setIcon(img);
+				this.getNumRTLabel().setText("" + this.t.retweets.size());
 			}
 			
 		} else {
@@ -91,10 +96,12 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 		    		basededatos.Tweet[] tweetsRT = Usuario.user.getRetweet_hechosTweets();
 		    		for (int i = 0; i < tweetsRT.length; i++) {
 		    			if (tweetsRT[i].getId_tweet() == this.t.getId_tweet()) {
+		    				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 			    			Image img = new Image("https://cdn-icons-png.freepik.com/512/11417/11417893.png", null);
 							img.setWidth("40px");
 							img.setHeight("40px");
 							this.getRetweetUserRegistradoBT().setIcon(img);
+							this.getNumRTLabel().setText("" + this.t.retweets.size());
 							break;
 						}
 					} 		
@@ -121,9 +128,9 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 					tipoDocumento);
 			if (aux != null) {
 				Usuario.user = aux;
-				basededatos.Tweet tweet = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
+				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 				this.getComentariosContent().removeAllChildren();
-				this._listadecomentarios = new Lista_de_comentarios(this, tweet);
+				this._listadecomentarios = new Lista_de_comentarios(this, this.t);
 				this.getComentariosContent().as(VerticalLayout.class).add(this._listadecomentarios.redirigir_Lista_Comentarios());
 			} else {
 				Notification.show("Error al publicar el comentario");
