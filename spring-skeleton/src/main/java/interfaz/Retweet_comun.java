@@ -1,8 +1,11 @@
 package interfaz;
 
+import java.util.Date;
+
 import com.vaadin.flow.component.dialog.Dialog;
 
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaRetweetcomun;
 
 public class Retweet_comun extends VistaRetweetcomun{
@@ -18,8 +21,8 @@ public class Retweet_comun extends VistaRetweetcomun{
 			popUp.close();
 		});
 		this.getSimpleBT().addClickListener(event -> {
-			popUp.close();
 			Simple();
+			popUp.close();		
 		});
 		this.getCitaBT().addClickListener(event -> {
 			popUp.close();
@@ -28,7 +31,10 @@ public class Retweet_comun extends VistaRetweetcomun{
 	}
 	
 	public void Simple() {
-		throw new UnsupportedOperationException();
+		basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet(), new Date(0));
+		if (aux != null) {
+			Usuario.user = aux;
+		}
 	}
 
 	public void RetweetCita() {

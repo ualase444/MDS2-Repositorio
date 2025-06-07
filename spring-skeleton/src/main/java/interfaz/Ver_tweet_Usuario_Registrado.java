@@ -1,6 +1,9 @@
 package interfaz;
 
 import com.vaadin.flow.component.dialog.Dialog;
+import com.vaadin.flow.component.html.Image;
+
+import twitter.MainView.Usuario;
 
 public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 //	private Button _megustaB;
@@ -27,17 +30,69 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	}
 	
 	public void MegustaVertweet() {
-		throw new UnsupportedOperationException();
+		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
+			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
+			if (aux != null) {
+				Usuario.user = aux;
+			}
+			Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getMeGustaUserRegistradoBT().setIcon(img);
+		} else {
+			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darMeGustaTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
+			if (aux != null) {
+				Usuario.user = aux;
+			}
+			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getMeGustaUserRegistradoBT().setIcon(img);
+		}
 	}
 
 	public void RetweetVertweet() {
-		Dialog dialog = new Dialog();
-	    dialog.add(new Retweet_Ver_tweet(this, dialog, this.t)); // Agrega la vista del pop-up
-	    dialog.setWidth("400px"); // Configura el ancho del pop-up
-	    dialog.setHeight("150px"); // Configura la altura del pop-up
-	    dialog.setCloseOnOutsideClick(false); // Desactiva el cierre al hacer clic fuera del pop-up
-	    
-	    dialog.open(); // Abre el pop-up
+		boolean verde = false;
+		basededatos.Tweet[] tweets = Usuario.user.getRetweet_hechosTweets();
+		for (int i = 0; i < tweets.length; i++) {
+			if (tweets[i].getId_tweet() == this.t.getId_tweet()) {
+				verde = true;
+				break;
+			}
+		}
+		if (verde) {
+			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
+			if (aux != null) {
+				Usuario.user = aux;
+			}
+			Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getRetweetUserRegistradoBT().setIcon(img);
+		} else {
+			Dialog dialog = new Dialog();
+		    dialog.add(new Retweet_Ver_tweet(this, dialog, this.t)); // Agrega la vista del pop-up
+		    dialog.setWidth("400px"); // Configura el ancho del pop-up
+		    dialog.setHeight("150px"); // Configura la altura del pop-up
+		    dialog.setCloseOnOutsideClick(false); // Desactiva el cierre al hacer clic fuera del pop-up
+		    
+		    dialog.addOpenedChangeListener(event -> {
+		    	if (!event.isOpened()) {
+		    		basededatos.Tweet[] tweetsRT = Usuario.user.getRetweet_hechosTweets();
+		    		for (int i = 0; i < tweetsRT.length; i++) {
+		    			if (tweetsRT[i].getId_tweet() == this.t.getId_tweet()) {
+			    			Image img = new Image("https://cdn-icons-png.freepik.com/512/11417/11417893.png", null);
+							img.setWidth("40px");
+							img.setHeight("40px");
+							this.getRetweetUserRegistradoBT().setIcon(img);
+							break;
+						}
+					} 		
+				}
+		    });
+		    
+		    dialog.open(); // Abre el pop-up
+		}
 	}
 
 	public void Publicarcomentario() {

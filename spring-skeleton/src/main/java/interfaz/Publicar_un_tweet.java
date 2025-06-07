@@ -44,15 +44,18 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 			tipoDocumento = this.getuRLImagenVideoTF().getValue().contains("embed")? "VIDEO" : "IMAGEN";
 		}
 		if (this.getTextoTweetTextArea().getValue().isBlank() && tipoDocumento == null) {
-			Notification.show("Ingrese texto o documento para poder publicar un comentario");
+			Notification.show("Ingrese texto o documento para poder publicar un tweet");
 		} else {
-			Usuario.user = Usuario.iUsuarioRegistrado.publicarTweet(Usuario.user.getId_usuario(),
+			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.publicarTweet(Usuario.user.getId_usuario(),
 					this.getTextoTweetTextArea().getValue(),
 					new Date(0),
 					this.getuRLImagenVideoTF().getValue(),
 					tipoDocumento,
 					hashtags,
 					menciones);
+			if (aux != null) {
+				Usuario.user = aux;
+			}
 			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
