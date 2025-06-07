@@ -3,8 +3,8 @@ import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
 import '@polymer/iron-icon/iron-icon.js';
-import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/button/src/vaadin-button.js';
+import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 
 @customElement('vista-vertweetcomun')
 export class VistaVertweetcomun extends LitElement {
@@ -36,7 +36,11 @@ export class VistaVertweetcomun extends LitElement {
     </vaadin-horizontal-layout>
     <vaadin-horizontal-layout style="width: 100%; height: 35%;">
      <vaadin-horizontal-layout style="width: 30%;"></vaadin-horizontal-layout>
-     <label style="width: 70%;" id="contenidoTweetLabel">CONTENIDO DEL TWEET</label>
+     <vaadin-vertical-layout theme="spacing-l" style="width: 100%;">
+      <label style="width: 70%;" id="contenidoTweetLabel">CONTENIDO DEL TWEET</label>
+      <vaadin-horizontal-layout theme="spacing-l" id="documentoContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
+      <vaadin-horizontal-layout id="retweetContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
+     </vaadin-vertical-layout>
     </vaadin-horizontal-layout>
     <vaadin-horizontal-layout style="margin-top: var(--lumo-space-m); width: 100%; height: 20%; flex-grow: 0; flex-shrink: 1;">
      <vaadin-horizontal-layout style="width: 30%;"></vaadin-horizontal-layout>
