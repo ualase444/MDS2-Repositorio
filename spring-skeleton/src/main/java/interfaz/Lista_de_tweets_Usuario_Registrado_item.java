@@ -43,21 +43,19 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
-				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 				Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
 				img.setWidth("40px");
 				img.setHeight("40px");
-				this.getNumMG().setText("" + this.t.recibe_me_gusta.size());
+				this.getNumMG().setText("" + (this.t.recibe_me_gusta.size() - 1));
 			}		
 		} else {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darMeGustaTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
-				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 				Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
 				img.setWidth("40px");
 				img.setHeight("40px");
-				this.getNumMG().setText("" + this.t.recibe_me_gusta.size());
+				this.getNumMG().setText("" + (this.t.recibe_me_gusta.size() + 1));
 			}		
 		}
 	}
@@ -75,12 +73,11 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
-				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 				Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
 				img.setWidth("40px");
 				img.setHeight("40px");
 				this.getRetweet_UR_BT().setIcon(img);
-				this.getNumRT().setText("" + this.t.retweets.size());
+				this.getNumRT().setText("" + (this.t.retweets.size() - 1));
 			}
 		} else {
 			Dialog dialog = new Dialog();
@@ -94,12 +91,11 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 		    		basededatos.Tweet[] tweetsRT = Usuario.user.getRetweet_hechosTweets();
 		    		for (int i = 0; i < tweetsRT.length; i++) {
 		    			if (tweetsRT[i].getId_tweet() == this.t.getId_tweet()) {
-		    				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
 			    			Image img = new Image("https://cdn-icons-png.freepik.com/512/11417/11417893.png", null);
 							img.setWidth("40px");
 							img.setHeight("40px");
 							this.getRetweet_UR_BT().setIcon(img);
-							this.getNumRT().setText("" + this.t.retweets.size());
+							this.getNumRT().setText("" + (this.t.retweets.size() - 1));
 							break;
 						}
 					} 		
