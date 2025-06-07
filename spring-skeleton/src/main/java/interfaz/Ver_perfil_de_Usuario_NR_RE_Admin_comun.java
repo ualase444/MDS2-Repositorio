@@ -18,20 +18,23 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuar
 		this._listadetweets = new Lista_de_tweets(this);
 		this.getDescripcion_LB().setText(u.getDescripcion());
 		this.getFechaRegistro_LB().setText(u.getFechaDeRegistro().toString());
+		this.getNumSeguidores_LB().setText("" + this.u.getSeguidoresUsuario_registrados().length);
 		Listadetweets();
 		this.getTweets_BT().addClickListener(event -> Tweets());
 		this.getTweetsMeGusta_BT().addClickListener(event -> Megusta());
 	}
 	
 	public void Listadetweets() {
-		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets());
+		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets(this.u, 0, null));
 	}
 
 	public void Tweets() {
-		throw new UnsupportedOperationException();
+		this.getListadoTweetsContent().removeAllChildren();
+		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets(this.u, 0, null));
 	}
 
 	public void Megusta() {
-		throw new UnsupportedOperationException();
+		this.getListadoTweetsContent().removeAllChildren();
+		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets(this.u, 1, null));
 	}
 }

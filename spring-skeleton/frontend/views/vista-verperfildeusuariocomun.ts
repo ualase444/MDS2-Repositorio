@@ -1,8 +1,8 @@
 import { LitElement, html, css, customElement } from 'lit-element';
-import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
+import '@vaadin/button/src/vaadin-button.js';
 
 @customElement('vista-verperfildeusuariocomun')
 export class VistaVerperfildeusuariocomun extends LitElement {
@@ -46,10 +46,9 @@ export class VistaVerperfildeusuariocomun extends LitElement {
  <vaadin-horizontal-layout theme="" id="encabezadoContent" style="width: 100%; height: 15%; margin-bottom: var(--lumo-space-xl);"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 100%; align-self: center; flex-grow: 0;">
   <vaadin-vertical-layout style="width: 50%; padding: 50px; flex-grow: 1; flex-shrink: 0; height: 85%;">
-   <img class="fondo-perfil" src="https://img.freepik.com/foto-gratis/fondo-pantalla-patron-fondo-abstracto-grunge-negro-foto-gratis_1340-33848.jpg
-" id="imagenDeFondo_IMG" style="width: 100%; height: 20%;">
+   <vaadin-horizontal-layout id="imagenDeFondo_LY" style="width: 100%; height: 20%;"></vaadin-horizontal-layout>
    <div class="perfil-container" id="CabeceraPerfilContent">
-    <img class="foto-perfil" src="https://up.yimg.com/ib/th?id=OIP.JS5CWOggI4QwXvKO_iqLQAHaHa&amp;pid=Api&amp;rs=1&amp;c=1&amp;qlt=95&amp;w=117&amp;h=117" id="fotoDePerfil_IMG" style="width: 80px; height: 80px;">
+    <vaadin-horizontal-layout id="fotoDePerfil_LY"></vaadin-horizontal-layout>
    </div>
    <vaadin-horizontal-layout style="width: 100%; height: 6%; margin-top: var(--lumo-space-xs);">
     <label id="nick_LB" style="align-self: center;">NICK</label>

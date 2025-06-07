@@ -15,9 +15,13 @@ public class Ver_perfil_de_Usuario_comun extends VistaVerperfildeusuariocomun{
 		this.u = u;
 		Encabezado();
 		Image imagenDeFondo = new Image(this.u.getImagenFondoURL(),"Error al cargar imagen");
+		imagenDeFondo.setWidth("600px");
+		imagenDeFondo.setHeight("150px");
+		this.getImagenDeFondo_LY().add(imagenDeFondo);
 		Image fotoPerfil = new Image(this.u.getFotoPerfilURL(), "Error al cargar imagen");
-		this.setImagenDeFondo_IMG(imagenDeFondo);
-		this.setFotoDePerfil_IMG(fotoPerfil);
+		fotoPerfil.setWidth("74x");
+		fotoPerfil.setHeight("74px");
+		this.getFotoDePerfil_LY().add(fotoPerfil);
 		this.getNick_LB().setText(u.getNickname());
 	}
 	

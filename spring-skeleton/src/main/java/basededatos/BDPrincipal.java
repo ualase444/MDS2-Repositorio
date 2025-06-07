@@ -139,7 +139,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public Usuario_Registrado darMeGustaTweet(int id_usuario, int id_tweet) {
 		try {
-			this.bd_userR.darMeGustaTweet(id_usuario, id_tweet);
+			return this.bd_userR.darMeGustaTweet(id_usuario, id_tweet);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -148,7 +148,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public Usuario_Registrado bloquear(int id_usuario, int id_usuarioBloqueado) {
 		try {
-			this.bd_userR.bloquear(id_usuario, id_usuarioBloqueado);
+			return this.bd_userR.bloquear(id_usuario, id_usuarioBloqueado);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -157,7 +157,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public Usuario_Registrado darRetweet(int id_usuario, int id_tweet, Date fechaPublicacion) {
 		try {
-			this.bd_userR.darRetweet(id_usuario, id_tweet, fechaPublicacion);
+			return this.bd_userR.darRetweet(id_usuario, id_tweet, fechaPublicacion);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
@@ -182,7 +182,7 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 
 	public Usuario_Registrado darMeGustaComentario(int id_usuario, int id_comentario) {
 		try {
-			this.bd_userR.darMeGustaComentario(id_usuario, id_comentario);
+			return this.bd_userR.darMeGustaComentario(id_usuario, id_comentario);
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

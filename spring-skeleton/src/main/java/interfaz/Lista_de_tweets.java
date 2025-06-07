@@ -1,5 +1,10 @@
 package interfaz;
 
+import java.util.Arrays;
+import java.util.Comparator;
+
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+
 import twitter.MainView.TipoUsuario;
 import twitter.MainView.Usuario;
 
@@ -18,27 +23,111 @@ public class Lista_de_tweets {
 		this._verperfildeUsuarioNRREAdmincomun = verperfildeUsuarioNRREAdmincomun;
 	}
 	
-	public Lista_de_tweets_comun redirigir_Lista_Tweets() {
+	public Lista_de_tweets_comun redirigir_Lista_Tweets(basededatos.Usuario_Registrado u, int aux, basededatos.Hashtag h) {
 		if(Usuario.tipoUsuario == TipoUsuario.REGISTRADO) {
-			return ListadetweetsUsuarioRegistrado();
+			return ListadetweetsUsuarioRegistrado(u, aux, h);
 		} else if(Usuario.tipoUsuario == TipoUsuario.ADMIN) {
-			return ListadetweetsAdministrador();
+			return ListadetweetsAdministrador(u, aux);
 		} else
-			return ListadetweetsUsuarioNoRegistrado();
+			return ListadetweetsUsuarioNoRegistrado(u, aux, h);
 	}
 	
-	public Lista_de_tweets_comun ListadetweetsUsuarioNoRegistrado() {
+	public Lista_de_tweets_comun ListadetweetsUsuarioNoRegistrado(basededatos.Usuario_Registrado u, int aux, basededatos.Hashtag h) {
 		this._listadetweetsUsuarioNoRegistrado = new Lista_de_tweets_Usuario_No_Registrado(this);
+		if (aux == 0) {
+			basededatos.Tweet[] tweets = u.tweets.toArray();
+			basededatos.Retweet[] rt = u.retweets.toArray();
+			Arrays.sort(tweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			Arrays.sort(rt, Comparator.comparing(basededatos.Retweet::getFechaPublicacion));
+			for (int i = 0; i < tweets.length || i < rt.length; i++) {
+				if (i < tweets.length) {
+					Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(this._listadetweetsUsuarioNoRegistrado, tweets[i]);
+					this._listadetweetsUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(item);
+				}
+				if (i < rt.length) {
+					Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(this._listadetweetsUsuarioNoRegistrado, rt[i].getTweet());
+					this._listadetweetsUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(item);
+				}
+			}
+		} else if (aux == 1){
+			basededatos.Tweet[] mgTweets = u.me_gusta_tweets.toArray();
+			Arrays.sort(mgTweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			for (int i = 0; i < mgTweets.length; i++) {
+				Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(this._listadetweetsUsuarioNoRegistrado, mgTweets[i]);
+				this._listadetweetsUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(item);
+			}
+		} else if (aux == 3) {
+			basededatos.Tweet[] hgTweet = h.pertenece.toArray();
+			Arrays.sort(hgTweet, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			for (int i = 0; i < hgTweet.length; i++) {
+				Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(this._listadetweetsUsuarioNoRegistrado, hgTweet[i]);
+				this._listadetweetsUsuarioNoRegistrado.getContenido().as(VerticalLayout.class).add(item);
+			}
+		}
 		return this._listadetweetsUsuarioNoRegistrado;
 	}
 
-	public Lista_de_tweets_comun ListadetweetsUsuarioRegistrado() {
+	public Lista_de_tweets_comun ListadetweetsUsuarioRegistrado(basededatos.Usuario_Registrado u, int aux, basededatos.Hashtag h) {
 		this._listadetweetsUsuarioRegistrado = new Lista_de_tweets_Usuario_Registrado(this);
+		if (aux == 0) {
+			basededatos.Tweet[] tweets = u.tweets.toArray();
+			basededatos.Retweet[] rt = u.retweets.toArray();
+			Arrays.sort(tweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			Arrays.sort(rt, Comparator.comparing(basededatos.Retweet::getFechaPublicacion));
+			for (int i = 0; i < tweets.length || i < rt.length; i++) {
+				if (i < tweets.length) {
+					Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, tweets[i]);
+					this._listadetweetsUsuarioRegistrado.getContenido().as(VerticalLayout.class).add(item);
+				}
+				if (i < rt.length) {
+					Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, rt[i].getTweet());
+					this._listadetweetsUsuarioRegistrado.getContenido().as(VerticalLayout.class).add(item);
+				}
+			}
+		} else if (aux == 1){
+			basededatos.Tweet[] mgTweets = u.me_gusta_tweets.toArray();
+			Arrays.sort(mgTweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			for (int i = 0; i < mgTweets.length; i++) {
+				Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, mgTweets[i]);
+				this._listadetweetsUsuarioRegistrado.getContenido().as(VerticalLayout.class).add(item);
+			}
+		} else if (aux == 3) {
+			basededatos.Tweet[] hgTweet = h.pertenece.toArray();
+			Arrays.sort(hgTweet, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			for (int i = 0; i < hgTweet.length; i++) {
+				Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(this._listadetweetsUsuarioRegistrado, hgTweet[i]);
+				this._listadetweetsUsuarioRegistrado.getContenido().as(VerticalLayout.class).add(item);
+			}
+		}
 		return this._listadetweetsUsuarioRegistrado;
 	}
 
-	public Lista_de_tweets_comun ListadetweetsAdministrador() {
+	public Lista_de_tweets_comun ListadetweetsAdministrador(basededatos.Usuario_Registrado u, int aux) {
 		this._listadetweetsAdministrador = new Lista_de_tweets_Administrador(this);
+		if (aux == 0) {
+			basededatos.Tweet[] tweets = u.tweets.toArray();
+			basededatos.Retweet[] rt = u.retweets.toArray();
+			Arrays.sort(tweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			Arrays.sort(rt, Comparator.comparing(basededatos.Retweet::getFechaPublicacion));
+			for (int i = 0; i < tweets.length || i < rt.length; i++) {
+				if (i < tweets.length) {
+					Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(this._listadetweetsAdministrador, tweets[i]);
+					this._listadetweetsAdministrador.getContenido().as(VerticalLayout.class).add(item);
+				}
+				if (i < rt.length) {
+					Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(this._listadetweetsAdministrador, rt[i].getTweet());
+					this._listadetweetsAdministrador.getContenido().as(VerticalLayout.class).add(item);
+				}
+			}
+		} else if (aux == 1){
+			basededatos.Tweet[] mgTweets = u.me_gusta_tweets.toArray();
+			Arrays.sort(mgTweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+			for (int i = 0; i < mgTweets.length; i++) {
+				Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(this._listadetweetsAdministrador, mgTweets[i]);
+				this._listadetweetsAdministrador.getContenido().as(VerticalLayout.class).add(item);
+			}
+		}
 		return this._listadetweetsAdministrador;
 	}
+	
 }

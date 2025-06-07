@@ -10,6 +10,8 @@ import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.dom.Element;
 import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.IronIcon;
 
 @Tag("vista-verperfildeusuariocomun")
 @JsModule("./views/vista-verperfildeusuariocomun.ts")
@@ -17,10 +19,6 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 
     @Id("encabezadoContent")
 	private HorizontalLayout encabezadoContent;
-	@Id("imagenDeFondo_IMG")
-	private Image imagenDeFondo_IMG;
-	@Id("fotoDePerfil_IMG")
-	private Image fotoDePerfil_IMG;
 	@Id("nick_LB")
 	private Label nick_LB;
 	@Id("descripcion_LB")
@@ -77,7 +75,10 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 	private Button publicarTweet_BT;
 	@Id("listadoUsuariosTexto_H3")
 	private H3 listadoUsuariosTexto_H3;
-
+	@Id("imagenDeFondo_LY")
+	private HorizontalLayout imagenDeFondo_LY;
+	@Id("fotoDePerfil_LY")
+	private HorizontalLayout fotoDePerfil_LY;
 	public VistaVerperfildeusuariocomun() {
         // You can initialise any data required for the connected UI components here.
     }
@@ -90,20 +91,20 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 		this.encabezadoContent = encabezadoContent;
 	}
 
-	public Image getImagenDeFondo_IMG() {
-		return imagenDeFondo_IMG;
+	public HorizontalLayout getImagenDeFondo_LY() {
+		return imagenDeFondo_LY;
 	}
 
-	public void setImagenDeFondo_IMG(Image imagenDeFondo_IMG) {
-		this.imagenDeFondo_IMG = imagenDeFondo_IMG;
+	public void setImagenDeFondo_LY(HorizontalLayout imagenDeFondo_LY) {
+		this.imagenDeFondo_LY = imagenDeFondo_LY;
 	}
 
-	public Image getFotoDePerfil_IMG() {
-		return fotoDePerfil_IMG;
+	public HorizontalLayout getFotoDePerfil_LY() {
+		return fotoDePerfil_LY;
 	}
 
-	public void setFotoDePerfil_IMG(Image fotoDePerfil_IMG) {
-		this.fotoDePerfil_IMG = fotoDePerfil_IMG;
+	public void setFotoDePerfil_LY(HorizontalLayout fotoDePerfil_LY) {
+		this.fotoDePerfil_LY = fotoDePerfil_LY;
 	}
 
 	public Label getNick_LB() {
