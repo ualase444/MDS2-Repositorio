@@ -20,6 +20,7 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 	public Lista_de_comentarios_comun_item(Lista_de_comentarios_comun listadecomentarioscomun, Comentario c) {
 		this._listadecomentarioscomun = listadecomentarioscomun;
 		this.c = c;
+		this.getDocumentoContent_LY().setVisible(false);
 		
 		Image img = new Image(this.c.getPublicado_por().getFotoPerfilURL(), null);
 		img.setWidth("50px");
@@ -43,7 +44,9 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 				videoFrame.setMaxHeight("200px");
 				this.getDocumentoContent_LY().add(videoFrame);
 			}
+			this.getDocumentoContent_LY().setVisible(true);
 		}
+		
 		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 	}
 	

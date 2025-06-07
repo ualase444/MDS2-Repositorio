@@ -23,6 +23,10 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun, basededatos.Tweet t) {
 		this._listadetweetscomun = listadetweetscomun;
 		this.t = t;
+		this.getDocumentoContent_LY().setVisible(false);
+		this.getRetweetContent_LY().setMaxWidth("600px");
+		this.getRetweetContent_LY().setMaxHeight("400px");
+		this.getRetweetContent_LY().setVisible(false);
 		
 		Image img = new Image(this.t.getPublicado_por().getFotoPerfilURL(), null);
 		img.setWidth("50px");
@@ -48,9 +52,8 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 				videoFrame.setMaxHeight("200px");
 				this.getDocumentoContent_LY().add(videoFrame);
 			}
+			this.getDocumentoContent_LY().setVisible(true);
 		}
-		
-		
 		
 		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 		this.getComentariosBT().addClickListener(event -> Vertweet());

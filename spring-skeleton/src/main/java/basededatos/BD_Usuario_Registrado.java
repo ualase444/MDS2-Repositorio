@@ -180,6 +180,14 @@ public class BD_Usuario_Registrado {
 			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
 			Usuario_Registrado bloqueado = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuarioBloqueado);
 			user.bloqueados.add(bloqueado);
+			PropiedadesSeguidos ps = PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery("Usuario_RegistradoUsuario_AutentificadoId_usuario = '" + id_usuario + "' Usuario_RegistradoUsuario_AutentificadoId_usuario2 = '" + id_usuarioBloqueado + "'", null);
+			if (ps != null) {
+				PropiedadesSeguidosDAO.delete(ps);
+			}
+			PropiedadesSeguidos ps2 = PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery("Usuario_RegistradoUsuario_AutentificadoId_usuario = '" + id_usuarioBloqueado + "' Usuario_RegistradoUsuario_AutentificadoId_usuario2 = '" + id_usuario + "'", null);
+			if (ps2 != null) {
+				PropiedadesSeguidosDAO.delete(ps2);
+			}
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();

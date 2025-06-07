@@ -25,6 +25,7 @@ public class Usuario_Registrado extends VistaUsuarioregistrado{
 		this.MainView = MainView;
 		EncabezadoUsuarioRegistrado();
 		ListaHGUS();
+		MuraldetweetsprincipalUsuarioRegistrado();
 		this.getListadoDeHashtagsBT().addClickListener(event -> ListadodeHashtag());
 		this.getListadoDeUsuariosBT().addClickListener(event -> Listadodeusuarios());
 		this.getPublicarTweetBT().addClickListener(event -> Publicaruntweet());
