@@ -134,7 +134,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			this.getRetweet_UR_BT().setIcon(img);
 		}
 		
-		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
+		if (this.t.recibe_me_gusta.contains(Usuario.user)) {
 			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
 			img.setWidth("40px");
 			img.setHeight("40px");
