@@ -1,6 +1,7 @@
 package interfaz;
 
 import basededatos.Comentario;
+import twitter.MainView.Pantalla;
 import vistas.VistaListadecomentarioscomun_item;
 
 public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomun_item{
@@ -16,9 +17,19 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 	public Lista_de_comentarios_comun_item(Lista_de_comentarios_comun listadecomentarioscomun, Comentario c) {
 		this._listadecomentarioscomun = listadecomentarioscomun;
 		this.c = c;
+		
+		this.getNickBT().setText(this.c.getPublicado_por().getNickname());
+		this.getFechaPublicacion().setText(this.c.getFechaPublicacion().toString());
+		this.getContenidoComentarioLB().setText(this.c.getContenidoComentario());
+		this.getNumMG().setText("" + this.c.recibe_me_gusta.size());
+		
+		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 	}
 	
 	public void VerperfildeUsuario() {
-		throw new UnsupportedOperationException();
+		this._verperfildeUsuario = new Ver_perfil_de_Usuario(this, this.c.getPublicado_por());
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._verperfildeUsuario.redirigirVerPerfilUsuario());
 	}
 }

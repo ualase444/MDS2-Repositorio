@@ -10,6 +10,8 @@ import com.vaadin.flow.component.html.Label;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.dom.Element;
 import com.vaadin.flow.component.html.H3;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.IronIcon;
 
 @Tag("vista-verperfildeusuariocomun")
 @JsModule("./views/vista-verperfildeusuariocomun.ts")
@@ -17,8 +19,6 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 
     @Id("encabezadoContent")
 	private HorizontalLayout encabezadoContent;
-	@Id("imagenDeFondo_IMG")
-	private Image imagenDeFondo_IMG;
 	@Id("fotoDePerfil_IMG")
 	private Image fotoDePerfil_IMG;
 	@Id("nick_LB")
@@ -77,6 +77,8 @@ public class VistaVerperfildeusuariocomun extends LitTemplate {
 	private Button publicarTweet_BT;
 	@Id("listadoUsuariosTexto_H3")
 	private H3 listadoUsuariosTexto_H3;
+	@Id("imagenDeFondo_IMG")
+	private Image imagenDeFondo_IMG;
 
 	public VistaVerperfildeusuariocomun() {
         // You can initialise any data required for the connected UI components here.

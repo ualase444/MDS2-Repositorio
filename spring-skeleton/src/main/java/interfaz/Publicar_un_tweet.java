@@ -46,7 +46,7 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 		if (this.getTextoTweetTextArea().getValue().isBlank() && tipoDocumento == null) {
 			Notification.show("Ingrese texto o documento para poder publicar un comentario");
 		} else {
-			Usuario.iUsuarioRegistrado.publicarTweet(Usuario.user.getId_usuario(),
+			Usuario.user = Usuario.iUsuarioRegistrado.publicarTweet(Usuario.user.getId_usuario(),
 					this.getTextoTweetTextArea().getValue(),
 					new Date(0),
 					this.getuRLImagenVideoTF().getValue(),

@@ -1,5 +1,7 @@
 package interfaz;
 
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Vector;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -15,6 +17,7 @@ public class Lista_de_Hashtags extends VistaListadehashtags{
 		this._accederaHashtag = accederaHashtag;
 		
 		basededatos.Hashtag[] hashtags = Usuario.iUsuarioNoRegistrado.cargarHashtags();
+		Arrays.sort(hashtags, Comparator.comparing(basededatos.Hashtag::getHashtag));
 		for (int i = 0; i < hashtags.length; i++) {
 			Lista_de_Hashtags_item item = new Lista_de_Hashtags_item(this, hashtags[i]);
 			this.getContenido().as(VerticalLayout.class).add(item);

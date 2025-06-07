@@ -1,5 +1,7 @@
 package interfaz;
 
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.Vector;
 
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -14,6 +16,7 @@ public class Lista_de_comentarios_Usuario_No_Registrado extends Lista_de_comenta
 		this._listadecomentarios = listadecomentario;
 		
 		basededatos.Comentario[] comentarios = t.tiene.toArray();
+		Arrays.sort(comentarios, Comparator.comparing(basededatos.Comentario::getFechaPublicacion));
 		for (int i = 0; i < comentarios.length; i++) {
 			Lista_de_comentarios_Usuario_No_Registrado_item item = new Lista_de_comentarios_Usuario_No_Registrado_item(this, comentarios[i]);
 			this.getContenido().as(VerticalLayout.class).add(item);

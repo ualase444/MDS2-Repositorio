@@ -24,14 +24,16 @@ public class Ver_perfil_de_Usuario_NR_RE_Admin_comun extends Ver_perfil_de_Usuar
 	}
 	
 	public void Listadetweets() {
-		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets());
+		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets(this.u, 0, null));
 	}
 
 	public void Tweets() {
-		throw new UnsupportedOperationException();
+		this.getListadoTweetsContent().removeAllChildren();
+		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets(this.u, 0, null));
 	}
 
 	public void Megusta() {
-		throw new UnsupportedOperationException();
+		this.getListadoTweetsContent().removeAllChildren();
+		this.getListadoTweetsContent().as(VerticalLayout.class).add(this._listadetweets.redirigir_Lista_Tweets(this.u, 1, null));
 	}
 }

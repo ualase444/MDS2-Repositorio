@@ -20,6 +20,13 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 	public Lista_de_tweets_comun_item(Lista_de_tweets_comun listadetweetscomun, basededatos.Tweet t) {
 		this._listadetweetscomun = listadetweetscomun;
 		this.t = t;
+		this.getNickBT().setText(this.t.getPublicado_por().getNickname());
+		this.getFechaPublicacion().setText(this.t.getFechaPublicacion().toString());
+		this.getContenidoTweet().setText(this.t.getContenidoTweet());
+		this.getNumCom().setText("" + this.t.tiene.size());
+		this.getNumRT().setText("" + this.t.retweets.size());
+		this.getNumMG().setText("" + this.t.recibe_me_gusta.size());
+		this.getNickBT().addClickListener(event -> VerperfildeUsuario());
 		this.getComentariosBT().addClickListener(event -> Vertweet());
 	}
 	
@@ -31,6 +38,9 @@ public class Lista_de_tweets_comun_item extends VistaListadetweetscomun_item{
 	}
 
 	public void VerperfildeUsuario() {
-		throw new UnsupportedOperationException();
+		this._verperfildeUsuario = new Ver_perfil_de_Usuario(this, this.t.getPublicado_por());
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(this._verperfildeUsuario.redirigirVerPerfilUsuario());
 	}
 }
