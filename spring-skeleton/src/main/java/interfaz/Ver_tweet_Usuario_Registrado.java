@@ -40,20 +40,23 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
+				Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
+				img.setWidth("40px");
+				img.setHeight("40px");
+				this.getMeGustaUserRegistradoBT().setIcon(img);
 			}
-			Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
-			img.setWidth("40px");
-			img.setHeight("40px");
-			this.getMeGustaUserRegistradoBT().setIcon(img);
+			
 		} else {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darMeGustaTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
+				this.t = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
+				Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
+				img.setWidth("40px");
+				img.setHeight("40px");
+				this.getMeGustaUserRegistradoBT().setIcon(img);				
 			}
-			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
-			img.setWidth("40px");
-			img.setHeight("40px");
-			this.getMeGustaUserRegistradoBT().setIcon(img);
+			
 		}
 	}
 
@@ -70,11 +73,12 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
+				Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
+				img.setWidth("40px");
+				img.setHeight("40px");
+				this.getRetweetUserRegistradoBT().setIcon(img);
 			}
-			Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
-			img.setWidth("40px");
-			img.setHeight("40px");
-			this.getRetweetUserRegistradoBT().setIcon(img);
+			
 		} else {
 			Dialog dialog = new Dialog();
 		    dialog.add(new Retweet_Ver_tweet(this, dialog, this.t)); // Agrega la vista del pop-up
