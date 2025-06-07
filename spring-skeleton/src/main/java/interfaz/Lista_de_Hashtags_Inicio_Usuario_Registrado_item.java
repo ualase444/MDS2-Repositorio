@@ -13,7 +13,7 @@ public class Lista_de_Hashtags_Inicio_Usuario_Registrado_item extends VistaLista
 	public Lista_de_Hashtags_Inicio_Usuario_Registrado_item(Lista_de_Hashtags_Inicio_Usuario_Registrado listadeHashtagsInicioUsuarioRegistrado, Hashtag h) {
 		this._listadeHashtagsInicioUsuarioRegistrado = listadeHashtagsInicioUsuarioRegistrado;
 		this.h = h;
-		this.getHashtagBT().setText(this.h.getHashtag());
+		this.getHashtagBT().setText("#" + this.h.getHashtag());
 		this.getHashtagBT().addClickListener(event -> AccederaHashtagUsuarioRegistrado());
 	}
 	

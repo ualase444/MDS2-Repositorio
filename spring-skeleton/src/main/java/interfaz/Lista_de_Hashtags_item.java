@@ -14,7 +14,7 @@ public class Lista_de_Hashtags_item extends VistaListadehashtags_item{
 	public Lista_de_Hashtags_item(Lista_de_Hashtags listadeHashtags, Hashtag h) {
 		this._listadeHashtags = listadeHashtags;
 		this.h = h;
-		this.getHashtagBT().setText(this.h.getHashtag());
+		this.getHashtagBT().setText("#" + this.h.getHashtag());
 		this.getHashtagBT().addClickListener(event -> Hashtag());
 	}
 	
