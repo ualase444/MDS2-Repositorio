@@ -37,7 +37,7 @@ export class VistaVertweetcomun extends LitElement {
     <vaadin-horizontal-layout style="width: 100%; height: 35%;">
      <vaadin-horizontal-layout style="width: 30%;"></vaadin-horizontal-layout>
      <vaadin-vertical-layout theme="spacing-l" style="width: 100%;">
-      <label style="width: 70%;" id="contenidoTweetLabel">CONTENIDO DEL TWEET</label>
+      <label style="width: 70%;" id="contenidoTweetLabel">CONTENIDO TWEET</label>
       <vaadin-horizontal-layout theme="spacing-l" id="documentoContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
       <vaadin-horizontal-layout id="retweetContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
      </vaadin-vertical-layout>

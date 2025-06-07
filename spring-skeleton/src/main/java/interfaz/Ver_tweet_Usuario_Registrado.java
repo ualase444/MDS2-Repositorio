@@ -1,8 +1,14 @@
 package interfaz;
 
+import java.util.Date;
+
 import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.html.Image;
+import com.vaadin.flow.component.notification.Notification;
+import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
+import twitter.MainView;
+import twitter.MainView.Pantalla;
 import twitter.MainView.Usuario;
 
 public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
@@ -96,6 +102,28 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	}
 
 	public void Publicarcomentario() {
-		throw new UnsupportedOperationException();
+		String tipoDocumento = null;
+		if (!this.getuRLImagenVideoTF().getValue().isBlank()) {
+			tipoDocumento = this.getuRLImagenVideoTF().getValue().contains("embed")? "VIDEO" : "IMAGEN";
+		}
+		if (this.getTextoComentarioTF().getValue().isBlank() && this.getuRLImagenVideoTF().getValue().isBlank()) {
+			Notification.show("Ingrese texto o documento para poder publicar un comentario");
+		} else {
+			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.publicarComentario(Usuario.user.getId_usuario(),
+					this.t.getId_tweet(),
+					this.getTextoComentarioTF().getValue(),
+					this.getuRLImagenVideoTF().getValue(),
+					new Date(),
+					tipoDocumento);
+			if (aux != null) {
+				Usuario.user = aux;
+				basededatos.Tweet tweet = Usuario.iUsuarioRegistrado.obtenerTweetByID(this.t.getId_tweet());
+				this.getComentariosContent().removeAllChildren();
+				this._listadecomentarios = new Lista_de_comentarios(this, tweet);
+				this.getComentariosContent().as(VerticalLayout.class).add(this._listadecomentarios.redirigir_Lista_Comentarios());
+			} else {
+				Notification.show("Error al publicar el comentario");
+			}
+		}
 	}
 }

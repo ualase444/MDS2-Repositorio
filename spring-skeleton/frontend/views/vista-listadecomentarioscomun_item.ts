@@ -37,7 +37,7 @@ export class VistaListadecomentarioscomun_item extends LitElement {
  <vaadin-horizontal-layout theme="spacing" style="margin: var(--lumo-space-m); width: 100%;">
   <vaadin-horizontal-layout style="width: 10%;"></vaadin-horizontal-layout>
   <vaadin-vertical-layout theme="spacing-l" style="width: 50%;">
-   <label style="width: 100%;" id="contenidoComentarioLB">Contenido comentario</label>
+   <label style="width: 100%;" id="contenidoComentarioLB">CONTENIDO COMENTARIO</label>
    <vaadin-horizontal-layout id="documentoContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>

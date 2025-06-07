@@ -29,6 +29,9 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 		this.getNickBT().setText(this.c.getPublicado_por().getNickname());
 		this.getFechaPublicacion().setText(this.c.getFechaPublicacion().toString());
 		this.getContenidoComentarioLB().setText(this.c.getContenidoComentario());
+		if (this.getContenidoComentarioLB().getText().isBlank()) {
+			this.getContenidoComentarioLB();
+		}
 		this.getNumMG().setText("" + this.c.recibe_me_gusta.size());
 		
 		String tipoDocumento = this.c.getDocumento().getTipo();

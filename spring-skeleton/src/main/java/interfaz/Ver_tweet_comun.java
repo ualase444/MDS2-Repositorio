@@ -27,6 +27,7 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 		this.getRetweetContent_LY().setMaxWidth("600px");
 		this.getRetweetContent_LY().setMaxHeight("400px");
 		this.getRetweetContent_LY().setVisible(false);
+		
 		Encabezado();
 		Listadecomentarios();
 		
@@ -37,6 +38,9 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 		this.getNickBT().setText(this.t.getPublicado_por().getNickname());
 		this.getFechaPublicacionLabel().setText(this.t.getFechaPublicacion().toString());
 		this.getContenidoTweetLabel().setText(this.t.getContenidoTweet());
+		if (this.getContenidoTweetLabel().getText().isBlank()) {
+			this.getContenidoTweetLabel().setVisible(false);
+		}
 		this.getNumComentariosLabel().setText("" + this.t.tiene.size());
 		this.getNumRTLabel().setText("" + this.t.retweets.size());
 		this.getNumMeGustaLabel().setText("" + this.t.recibe_me_gusta.size());

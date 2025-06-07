@@ -36,4 +36,6 @@ public interface iUsuarioRegistrado {
 	public Usuario_Registrado eliminarRetweet(int id_usuario, int id_tweet);
 
 	public Usuario_Registrado eliminarMgComentario(int id_usuario, int id_comentario);
+	
+	public Tweet obtenerTweetByID(int id_tweet);
 }

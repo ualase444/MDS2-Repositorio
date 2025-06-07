@@ -119,4 +119,17 @@ public class BD_Tweet {
 		return user;
 	}
 	
+	public Tweet obtenerTweetByID(int id_tweet) throws PersistentException {
+		Tweet tweet = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			tweet = TweetDAO.getTweetByORMID(id_tweet);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		return tweet;
+	} 
+	
 }
