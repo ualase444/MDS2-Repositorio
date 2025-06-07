@@ -15,6 +15,7 @@ public class Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item extends VistaLi
 	public Lista_de_Hashtags_Inicio_Usuario_No_Registrado_item(Lista_de_Hashtags_Inicio_Usuario_No_Registrado listadeHashtagsInicioUsuarioNoRegistrado, Hashtag h) {
 		this._listadeHashtagsInicioUsuarioNoRegistrado = listadeHashtagsInicioUsuarioNoRegistrado;
 		this.h = h;
+		this.getHashtagBT().setText(this.h.getHashtag());
 		this.getHashtagBT().addClickListener(event -> AccederaHashtagUsuarioNoRegistrado());
 	}
 	

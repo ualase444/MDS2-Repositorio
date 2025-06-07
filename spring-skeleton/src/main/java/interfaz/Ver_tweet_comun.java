@@ -45,7 +45,12 @@ public class Ver_tweet_comun extends VistaVertweetcomun{
 		this.getNumRTLabel().setText("" + this.t.retweets.size());
 		this.getNumMeGustaLabel().setText("" + this.t.recibe_me_gusta.size());
 		
-		String tipoDocumento = this.t.getDocumento().getTipo();
+		String tipoDocumento = null;
+		basededatos.Documento doc = this.t.getDocumento();
+		if (doc != null) {
+			tipoDocumento = doc.getTipo();
+		}
+		
 		if (tipoDocumento != null) {
 			if (tipoDocumento.equals("IMAGEN")) {
 				Image imgComentario = new Image(this.t.getDocumento().getImagenVideoURL(), null);

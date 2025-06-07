@@ -34,7 +34,12 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 		}
 		this.getNumMG().setText("" + this.c.recibe_me_gusta.size());
 		
-		String tipoDocumento = this.c.getDocumento().getTipo();
+		String tipoDocumento = null;
+		basededatos.Documento doc = this.c.getDocumento();
+		if (doc != null) {
+			tipoDocumento = doc.getTipo();
+		}
+		
 		if (tipoDocumento != null) {
 			if (tipoDocumento.equals("IMAGEN")) {
 				Image imgComentario = new Image(this.c.getDocumento().getImagenVideoURL(), null);
