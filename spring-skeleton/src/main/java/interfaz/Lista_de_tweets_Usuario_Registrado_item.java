@@ -39,7 +39,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 	}
 	
 	public void Megusta() {
-		if (this.t.recibe_me_gusta.contains(Usuario.user)) {
+		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
@@ -134,7 +134,7 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			this.getRetweet_UR_BT().setIcon(img);
 		}
 		
-		if (this.t.recibe_me_gusta.contains(Usuario.user)) {
+		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
 			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
 			img.setWidth("40px");
 			img.setHeight("40px");
