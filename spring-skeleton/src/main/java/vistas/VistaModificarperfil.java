@@ -36,6 +36,12 @@ public class VistaModificarperfil extends LitTemplate {
 	private PasswordField repetirContrasenaPF;
 	@Id("contrasenaPF")
 	private PasswordField contrasenaPF;
+	@Id("errorRelleneTodosLosCampos_LY")
+	private HorizontalLayout errorRelleneTodosLosCampos_LY;
+	@Id("errorLasContrasenasNoCoinciden_LY")
+	private HorizontalLayout errorLasContrasenasNoCoinciden_LY;
+	@Id("errorFormatoContrasena_LY")
+	private HorizontalLayout errorFormatoContrasena_LY;
 
 	public VistaModificarperfil() {
         // You can initialise any data required for the connected UI components here.
@@ -129,4 +135,28 @@ public class VistaModificarperfil extends LitTemplate {
 		this.encabezadoContent = encabezadoContent;
 	}
 
+	public HorizontalLayout getErrorRelleneTodosLosCampos_LY() {
+		return errorRelleneTodosLosCampos_LY;
+	}
+
+	public void setErrorRelleneTodosLosCampos_LY(HorizontalLayout errorRelleneTodosLosCampos_LY) {
+		this.errorRelleneTodosLosCampos_LY = errorRelleneTodosLosCampos_LY;
+	}
+
+	public HorizontalLayout getErrorLasContrasenasNoCoinciden_LY() {
+		return errorLasContrasenasNoCoinciden_LY;
+	}
+
+	public void setErrorLasContrasenasNoCoinciden_LY(HorizontalLayout errorLasContrasenasNoCoinciden_LY) {
+		this.errorLasContrasenasNoCoinciden_LY = errorLasContrasenasNoCoinciden_LY;
+	}
+
+	public HorizontalLayout getErrorFormatoContrasena_LY() {
+		return errorFormatoContrasena_LY;
+	}
+
+	public void setErrorFormatoContrasena_LY(HorizontalLayout errorFormatoContrasena_LY) {
+		this.errorFormatoContrasena_LY = errorFormatoContrasena_LY;
+	}
+	
 }

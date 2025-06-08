@@ -37,17 +37,17 @@ export class VistaModificarperfil extends LitElement {
      <iron-icon slot="prefix" src="https://icons.getbootstrap.com/assets/icons/lock-fill.svg"></iron-icon>
     </vaadin-password-field>
     <vaadin-vertical-layout theme="spacing" id="LayoutErrores" style="width: 100%;">
-     <vaadin-horizontal-layout id="LayoutPrimerError" style="width: 100%;">
+     <vaadin-horizontal-layout id="errorRelleneTodosLosCampos_LY" style="width: 100%;">
       <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
       <img style="width: 10%; align-self: center;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
       <label style="align-self: center; color: red;">Rellene todos los campos</label>
      </vaadin-horizontal-layout>
-     <vaadin-horizontal-layout style="width: 100%;" id="LayoutSegundoError">
+     <vaadin-horizontal-layout style="width: 100%;" id="errorLasContrasenasNoCoinciden_LY">
       <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
       <img style="width: 10%; align-self: center;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
       <label style="align-self: center; color: red;">Las contraseñas no coinciden</label>
      </vaadin-horizontal-layout>
-     <vaadin-horizontal-layout style="width: 100%;" id="LayoutTercerError">
+     <vaadin-horizontal-layout style="width: 100%;" id="errorFormatoContrasena_LY">
       <vaadin-vertical-layout style="width: 15%;"></vaadin-vertical-layout>
       <img style="width: 10%; align-self: center;" src="https://th.bing.com/th/id/OIP.8I3GKvderA1Nxdbkix_nrAHaHa?w=176&amp;h=180&amp;c=7&amp;r=0&amp;o=5&amp;cb=iwc1&amp;dpr=1.3&amp;pid=1.7">
       <label style="align-self: center; color: red;">La contraseña debe tener de 8 a 14 caracteres, debe contener al menos una letra mayúscula y debe contener al menos un caracter especial</label>

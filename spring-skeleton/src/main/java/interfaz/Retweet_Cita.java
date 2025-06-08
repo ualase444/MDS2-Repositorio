@@ -55,7 +55,7 @@ public class Retweet_Cita extends VistaRetweetcita{
 					hashtags,
 					menciones);
 			if (aux != null) {
-				Usuario.user = aux;
+				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 				Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 				Pantalla.MainView.removeAll();
 				Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
