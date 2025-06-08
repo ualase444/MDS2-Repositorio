@@ -44,6 +44,7 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 				break;
 			}
 		}
+		System.out.println(tengoBloqueado);
 		if (tengoBloqueado) {
 			this.getBloquearUsuario_BT().setText("Bloquear");
 		} else {
@@ -76,14 +77,12 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 			this.getBloquearUsuario_BT().setText("Desbloquear");
-			tengoBloqueado = false;
 		} else {
 			Usuario.iUsuarioRegistrado.desbloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			
 			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 			this.getBloquearUsuario_BT().setText("Bloquear");
-			tengoBloqueado = true;
 		}
 	}
 }
