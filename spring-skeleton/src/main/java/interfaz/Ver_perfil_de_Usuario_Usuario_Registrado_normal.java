@@ -25,9 +25,7 @@ public class Ver_perfil_de_Usuario_Usuario_Registrado_normal extends Ver_perfil_
 				break;
 			}
 		}
-		System.out.println(sigoAlUsuario);
-		System.out.println("Creada vista\nUsuario.user.getSeguidosUsuario_registrados()" + Arrays.toString(usuariosSeguidos));
-		System.out.println("Usuario.user.getSeguidoresUsuario_registrados()" + Arrays.toString(Usuario.user.getSeguidoresUsuario_registrados()));
+		
 		if (sigoAlUsuario) {
 			this.getSeguirUsuario_BT().setText("Dejar de seguir");
 		} else {
@@ -40,13 +38,13 @@ public class Ver_perfil_de_Usuario_Usuario_Registrado_normal extends Ver_perfil_
 	
 	public void Bloquear() {
 		basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.bloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
-		if (aux != null) {
-			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
-			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
-			Ver_perfil_de_Usuario recarga = new Ver_perfil_de_Usuario((Listado_de_Usuarios_item) null, this.u);
-			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(recarga.redirigirVerPerfilUsuario());
-		}
+		
+		Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+		this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
+		Ver_perfil_de_Usuario recarga = new Ver_perfil_de_Usuario((Listado_de_Usuarios_item) null, this.u);
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(recarga.redirigirVerPerfilUsuario());
+
 	}
 
 	public void Seguirusuario() {
@@ -58,9 +56,7 @@ public class Ver_perfil_de_Usuario_Usuario_Registrado_normal extends Ver_perfil_
 				break;
 			}
 		}
-		System.out.println(sigoAlUsuario);
-		System.out.println("Usuario.user.getSeguidosUsuario_registrados()" + Arrays.toString(usuariosSeguidos));
-		System.out.println("Usuario.user.getSeguidoresUsuario_registrados()" + Arrays.toString(Usuario.user.getSeguidoresUsuario_registrados()));
+		
 		if (sigoAlUsuario) {
 			Usuario.iUsuarioRegistrado.quitarSeguimiento(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
