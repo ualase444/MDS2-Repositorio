@@ -133,7 +133,7 @@ public class BD_Tweet {
 				Tweet[] citas = tweetAux.retweets_Cita.toArray();
 				for (int i = 0; i < citas.length; i++) {
 					Tweet tweet = citas[i];
-					if (tweetAux.getPublicado_por().equals(user) && tweetAux.getFechaPublicacion().equals(retweet.getFechaPublicacion())) {
+					if (tweet.getPublicado_por().equals(user) && tweet.getFechaPublicacion().equals(retweet.getFechaPublicacion())) {
 						Comentario[] comentarios = tweet.tiene.toArray();
 						for (int j = 0; j < comentarios.length; j++) {
 							Comentario comentario = comentarios[j];
