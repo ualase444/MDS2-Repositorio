@@ -86,6 +86,7 @@ public class BD_Tweet {
 			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
 		} catch (Exception e) {
+			e.printStackTrace();
 			t.rollback();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
