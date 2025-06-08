@@ -82,10 +82,8 @@ public class BD_Tweet {
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
 		try {
-			System.out.println("Oyeeee id: " + id_tweet);
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
-			System.out.println("Oyeeee id: " + tweet.getId_tweet());
-			TweetDAO.deleteAndDissociate(tweet);
+			TweetDAO.delete(tweet);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();

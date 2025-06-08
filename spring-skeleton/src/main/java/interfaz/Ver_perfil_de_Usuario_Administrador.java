@@ -35,7 +35,7 @@ public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_N
 		this.getModificarPerfil_BT().setVisible(false);
 		this.getEliminarPerfil_BT().setVisible(false);
 		
-		if (this.u.getPropiedadesBaneo() == null) {
+		if (this.u.getPropiedadesBaneo() != null) {
 			this.getBanearUsuario_BT().setVisible(false);
 		}
 		
@@ -161,7 +161,7 @@ public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_N
 	    	Usuario.iAdministrador.eliminarUsuario(this.u.getId_usuario());
 	    	Administrador inicioAdmin = new Administrador((MainView) (Pantalla.MainView));
 			Pantalla.MainView.removeAll();
-	        dialog.close();  
+	        dialog.close();
 			Pantalla.MainView.add(inicioAdmin);
 			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 	    });
