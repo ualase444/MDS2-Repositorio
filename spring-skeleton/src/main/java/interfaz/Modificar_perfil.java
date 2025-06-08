@@ -58,15 +58,17 @@ public class Modificar_perfil extends VistaModificarperfil {
 		this.getErrorFormatoContrasena_LY().setVisible(false);
 		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		
-		String regex = "^(?=.*[A-Z])(?=.*[¡!¿?@#$%^_\\+=;`<>&]).{8,14}$";
+		String regexContrasena = "^(?=.*[A-Z])(?=.*[¡!¿?@#$%^_\\+=;`<>&]).{8,14}$";
+		String regexEmail = "^[a-z0-9\\._-]+@[a-z0-9-.]+\\.[a-zA-Z]{2,}$";
+		
 		if (this.getNick_TF().getValue().trim().isEmpty() || this.getDescripcion_TF().getValue().trim().isEmpty() || this.getFotoDePerfilURL_TF().getValue().trim().isEmpty()
 				|| this.getImagenDeFondoURL_TF().getValue().trim().isEmpty() || this.getEmail_TF().getValue().trim().isEmpty() || this.getContrasenaPF().getValue().trim().isEmpty() || this.getRepetirContrasenaPF().getValue().trim().isEmpty()) {
 			this.getErrorRelleneTodosLosCampos_LY().setVisible(true);
-		} else if (!this.getContrasenaPF().getValue().matches(regex)) {
+		} else if (!this.getContrasenaPF().getValue().matches(regexContrasena)) {
 			this.getErrorFormatoContrasena_LY().setVisible(true);
 		} else if (!this.getContrasenaPF().getValue().equals(this.getRepetirContrasenaPF().getValue())) {
 			this.getErrorLasContrasenasNoCoinciden_LY().setVisible(true);
-		} else if (this.getEmail_TF().getValue().trim().matches(regex)) {
+		} else if (this.getEmail_TF().getValue().trim().matches(regexEmail)) {
 			if (Usuario.iUsuarioRegistrado.validacionCorreo(this.getEmail_TF().getValue()) == null) {
 				CodigodeverificacionModificarcorreo();
 			} else if (Usuario.user.getCorreoElectronico().equals(this.getEmail_TF().getValue().trim())){

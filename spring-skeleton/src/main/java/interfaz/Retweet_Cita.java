@@ -30,6 +30,7 @@ public class Retweet_Cita extends VistaRetweetcita{
 		Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(null, this._retweetcomun.t);
 		this.getTweetRetweeteadoContent().as(VerticalLayout.class).add(item);
 		
+		this.getPublicarBT().addClickListener(event -> Publicarretweet());
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);
