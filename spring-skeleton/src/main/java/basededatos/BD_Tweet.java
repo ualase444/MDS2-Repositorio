@@ -85,13 +85,21 @@ public class BD_Tweet {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
 			Comentario[] comentarios = tweet.tiene.toArray();
 			for (int i = 0; i < comentarios.length; i++) {
-				Comentario comentario = ComentarioDAO.getComentarioByORMID(comentarios[i].getId_comentario());
-				ComentarioDAO.deleteAndDissociate(comentario);
+				ComentarioDAO.deleteAndDissociate(comentarios[i]);
 			}
 			Retweet[] rts = tweet.retweets.toArray();
 			for (int i = 0; i < rts.length; i++) {
-				Retweet rt = RetweetDAO.getRetweetByORMID(rts[i].getID());
-				RetweetDAO.delete(rt);
+				RetweetDAO.delete(rts[i]);
+			}
+			Hashtag[] hgs = tweet.tiene_hashtag.toArray();
+			for (int i = 0; i < hgs.length; i++) {
+				if (hgs[i].pertenece.size() == 1) {
+					HashtagDAO.deleteAndDissociate(hgs[i]);	
+				}
+			}
+			Documento doc = tweet.getDocumento();
+			if (doc != null) {
+				DocumentoDAO.delete(doc);
 			}
 			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
