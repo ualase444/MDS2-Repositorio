@@ -311,7 +311,7 @@ public class BD_Usuario_Registrado {
 				.getSession().beginTransaction();
 		try {
 			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
-			PropiedadesSeguidos ps = PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery("Usuario_RegistradoUsuario_AutentificadoId_usuario = '" + id_usuario + "' Usuario_RegistradoUsuario_AutentificadoId_usuario2 = '" + id_usuario_quitadoSeguimiento + "'", null);
+			PropiedadesSeguidos ps = PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery("Usuario_RegistradoUsuario_AutentificadoId_usuario = '" + id_usuario + "' AND Usuario_RegistradoUsuario_AutentificadoId_usuario2 = '" + id_usuario_quitadoSeguimiento + "'", null);
 			PropiedadesSeguidosDAO.delete(ps);
 			t.commit();
 		} catch (Exception e) {
