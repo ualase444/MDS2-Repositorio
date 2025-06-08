@@ -10,6 +10,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
 import twitter.MainView.Pantalla;
+import twitter.MainView.TipoUsuario;
+import twitter.MainView.Usuario;
 
 public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 //	private Button _publicarTweet;
@@ -95,7 +97,14 @@ public class Ver_mi_perfil extends Ver_perfil_de_Usuario_NR_RE_Admin_comun {
 	    eliminarButton.getStyle().set("color", "white").set("background-color", "red");
 	    eliminarButton.addClickListener(e -> {
 	        // Aquí puedes añadir la lógica para eliminar el perfil
-	        dialog.close();
+	    	Usuario.iUsuarioRegistrado.eliminarPerfil(Usuario.user.getId_usuario());
+	    	Usuario.user = null;
+	    	Usuario.tipoUsuario = TipoUsuario.NO_REGISTRADO;
+	    	Usuario_No_Registrado inicioNoRegistrado = new Usuario_No_Registrado();
+			Pantalla.MainView.removeAll();
+	        dialog.close();  
+			Pantalla.MainView.add(inicioNoRegistrado);
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 	    });
 
 	 // Añadir el icono de advertencia

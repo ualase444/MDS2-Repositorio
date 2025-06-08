@@ -23,8 +23,6 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 	private Label contenidoComentarioLB;
 	@Id("meGusta_UNR_BT")
 	private Button meGusta_UNR_BT;
-	@Id("meGustaImagenAdminIMG")
-	private Image meGustaImagenAdminIMG;
 	@Id("meGusta_UR_BT")
 	private Button meGusta_UR_BT;
 	@Id("numMG")
@@ -33,6 +31,8 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 	private HorizontalLayout documentoContent_LY;
 	@Id("fotoPerfil_LY")
 	private HorizontalLayout fotoPerfil_LY;
+	@Id("meGustaImagenAdminIMG")
+	private HorizontalLayout meGustaImagenAdminIMG;
 
 	public VistaListadecomentarioscomun_item() {
         // You can initialise any data required for the connected UI components here.
@@ -78,11 +78,11 @@ public class VistaListadecomentarioscomun_item extends LitTemplate {
 		this.meGusta_UNR_BT = meGusta_UNR_BT;
 	}
 
-	public Image getMeGustaImagenAdminIMG() {
+	public HorizontalLayout getMeGustaImagenAdminIMG() {
 		return meGustaImagenAdminIMG;
 	}
 
-	public void setMeGustaImagenAdminIMG(Image meGustaImagenAdminIMG) {
+	public void setMeGustaImagenAdminIMG(HorizontalLayout meGustaImagenAdminIMG) {
 		this.meGustaImagenAdminIMG = meGustaImagenAdminIMG;
 	}
 

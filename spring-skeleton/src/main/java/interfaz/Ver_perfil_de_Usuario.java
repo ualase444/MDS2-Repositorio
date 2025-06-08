@@ -36,7 +36,7 @@ public class Ver_perfil_de_Usuario {
 		if (Usuario.user != null) {
 			basededatos.Usuario_Registrado[] usuariosMeHanBLoqueado = Usuario.user.meTienenBloqueado.toArray();
 			for (int i = 0; i < usuariosMeHanBLoqueado.length; i++) {
-				if (Usuario.user.getId_usuario() == usuariosMeHanBLoqueado[i].getId_usuario()) {
+				if (this.u.getId_usuario() == usuariosMeHanBLoqueado[i].getId_usuario()) {
 					estaBloqueado = true;
 					break;
 				}

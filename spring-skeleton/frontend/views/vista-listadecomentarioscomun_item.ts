@@ -46,7 +46,7 @@ export class VistaListadecomentarioscomun_item extends LitElement {
   <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0" id="meGusta_UNR_BT">
    <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
   </vaadin-button>
-  <img style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m); width: 3%; height: 3%; margin-top: var(--lumo-space-xs);" src="https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="meGustaImagenAdminIMG">
+  <vaadin-horizontal-layout id="meGustaImagenAdminIMG" style="width: 40px; height: 40px;"></vaadin-horizontal-layout>
   <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m);" tabindex="0" id="meGusta_UR_BT"></vaadin-button>
   <label style="align-self: center;" id="numMG">numMG</label>
  </vaadin-horizontal-layout>
