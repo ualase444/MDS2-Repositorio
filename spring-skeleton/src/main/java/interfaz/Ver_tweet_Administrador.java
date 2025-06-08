@@ -18,6 +18,13 @@ public class Ver_tweet_Administrador extends Ver_tweet_comun {
 		this.getPublicarComentarioUR().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
 		
+		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
+		if (tweetRT != null) {
+			Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(null, tweetRT);
+			this.getRetweetContent_LY().add(item);
+			this.getRetweetContent_LY().setVisible(true);
+		}
+		
 		this.getPapeleraBT().addClickListener(event -> Eliminartweet());
 	}
 	
