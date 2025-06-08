@@ -20,6 +20,9 @@ public class BD_Usuario_Registrado {
 											"Nickname = '" + nombreUsuario + "' AND Contrasena = '" + contrasena + "'", null);
 			if (userAux != null) {
 				user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(userAux.getId_usuario());
+				if (user.getPropiedadesBaneo() == null) {
+					user = null;
+				}
 			}
 			t.commit();
 		} catch (Exception e) {
