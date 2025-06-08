@@ -16,12 +16,22 @@ public class Ver_perfil_de_Usuario_NR_RE {
 	}
 	
 	public Ver_perfil_de_Usuario_NR_RE_comun redirigirVerPerfilUsuario() {
+		boolean estaBloqueado = false;
+		if (Usuario.tipoUsuario == TipoUsuario.REGISTRADO) {
+			basededatos.Usuario_Registrado[] bloqueados = Usuario.user.bloqueados.toArray();
+			for (int i = 0; i < bloqueados.length; i++) {
+				if (this.u.getId_usuario() == bloqueados[i].getId_usuario()) {
+					estaBloqueado = true;
+					break;
+				}
+			}
+		}
 		if (Usuario.tipoUsuario == TipoUsuario.NO_REGISTRADO) {
 			return VerperfildeUsuarioUsuarioNoRegistrado();
-		} else if (Usuario.user.bloqueados.contains(u)) {
+		} else if (estaBloqueado) {
 			return Verperfildeusuarioquenomehabloqueadoytengobloqueado();
 		} else
-			return VerperfildeUsuarioUsuarioNoRegistrado();
+			return VerperfildeUsuarioUsuarioRegistradonormal();
 	}
 	
 	public Ver_perfil_de_usuario_que_no_me_ha_bloqueado_y_tengo_bloqueado Verperfildeusuarioquenomehabloqueadoytengobloqueado() {
