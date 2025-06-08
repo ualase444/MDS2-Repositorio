@@ -10,7 +10,6 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 	public Ver_perfil_de_Usuario _verperfildeUsuario;
 	public Listado_de_Usuarios _listadodeUsuarios;
 
-	boolean tengoBloqueado = false;
 	public Ver_perfil_de_Usuario_que_me_ha_Bloqueado(Ver_perfil_de_Usuario verperfildeUsuario, basededatos.Usuario_Registrado u) {
 		super(u);
 		this._verperfildeUsuario = verperfildeUsuario;
@@ -36,16 +35,16 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		this.getNotificacionesContent().setVisible(false);
 		this.getPublicarTweet_LY().setVisible(false);
 		
+		boolean tengoBloqueado = false;
 		basededatos.Usuario_Registrado[] usuariosBloqueados = Usuario.user.bloqueados.toArray();
-		System.out.println("Usuario.user.bloqueados.toArray()" + usuariosBloqueados.length);
-		System.out.println("Usuario.user.meTienenBloqueado.toArray()" + Usuario.user.meTienenBloqueado.toArray().length);
 		for (int i = 0; i < usuariosBloqueados.length; i++) {
 			if (this.u.getId_usuario() == usuariosBloqueados[i].getId_usuario()) {
-				this.tengoBloqueado = true;
+				tengoBloqueado = true;
+				System.out.println("tus muertos");
 				break;
 			}
 		}
-		if (this.tengoBloqueado) {
+		if (tengoBloqueado) {
 			this.getBloquearUsuario_BT().setText("Bloquear");
 		} else {
 			this.getBloquearUsuario_BT().setText("Desbloquear");
@@ -62,22 +61,29 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 	}
 
 	public void BloquearUsuarioquemehabloqueado() {	
-		if (this.tengoBloqueado) {
+		boolean tengoBloqueado = false;
+		basededatos.Usuario_Registrado[] usuariosBloqueados = Usuario.user.bloqueados.toArray();
+		for (int i = 0; i < usuariosBloqueados.length; i++) {
+			if (this.u.getId_usuario() == usuariosBloqueados[i].getId_usuario()) {
+				tengoBloqueado = true;
+				break;
+			}
+		}
+
+		if (tengoBloqueado) {
 			Usuario.iUsuarioRegistrado.bloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			
 			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 			this.getBloquearUsuario_BT().setText("Desbloquear");
-			
-			this.tengoBloqueado = false;
+			tengoBloqueado = false;
 		} else {
 			Usuario.iUsuarioRegistrado.desbloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			
 			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 			this.getBloquearUsuario_BT().setText("Bloquear");
-			
-			this.tengoBloqueado = true;
+			tengoBloqueado = true;
 		}
 	}
 }
