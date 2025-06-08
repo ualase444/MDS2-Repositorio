@@ -114,7 +114,6 @@ public class BD_Usuario_Registrado {
 			Usuario_RegistradoDAO.save(user);
 			t.commit();
 		} catch (Exception e) {
-			user = null;
 			t.rollback();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
@@ -135,7 +134,6 @@ public class BD_Usuario_Registrado {
 			PropiedadesSeguidosDAO.save(cp);
 			t.commit();
 		} catch (Exception e) {
-			user = null;
 			t.rollback();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
