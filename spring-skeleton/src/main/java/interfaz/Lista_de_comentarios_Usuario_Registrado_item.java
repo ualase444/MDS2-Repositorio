@@ -54,7 +54,7 @@ public class Lista_de_comentarios_Usuario_Registrado_item extends Lista_de_comen
 		if (estaMeGusta) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgComentario(Usuario.user.getId_usuario(), this.c.getId_comentario());
 			if (aux != null) {
-				Usuario.user = aux;
+				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 				this.c = Usuario.iUsuarioRegistrado.obtenerComentarioByID(this.c.getId_comentario());
 				Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
 				img.setWidth("40px");
@@ -65,7 +65,7 @@ public class Lista_de_comentarios_Usuario_Registrado_item extends Lista_de_comen
 		} else {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darMeGustaComentario(Usuario.user.getId_usuario(), this.c.getId_comentario());
 			if (aux != null) {
-				Usuario.user = aux;
+				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 				this.c = Usuario.iUsuarioRegistrado.obtenerComentarioByID(this.c.getId_comentario());
 				Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
 				img.setWidth("40px");
