@@ -30,6 +30,8 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
 		
+		cargarImgButtons();
+		
 		this.getRetweetUserRegistradoBT().addClickListener(event -> RetweetVertweet());
 		this.getMeGustaUserRegistradoBT().addClickListener(event -> MegustaVertweet());
 		this.getPublicarComentarioUR().addClickListener(event -> Publicarcomentario());
