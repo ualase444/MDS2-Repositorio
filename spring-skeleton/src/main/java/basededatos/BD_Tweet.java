@@ -47,6 +47,7 @@ public class BD_Tweet {
 		int id_tweet = -1;
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
+		boolean committed = false;
 		try {
 			id_tweet = nuevoTweet(id_usuario, contenidoRetweet, fechaPublicacion, menciones);
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweetRetweeteado);
@@ -58,8 +59,16 @@ public class BD_Tweet {
 			retweet.setFechaPublicacion(fechaPublicacion);
 			RetweetDAO.save(retweet);
 			t.commit();
+			committed = true;
 		} catch (Exception e) {
-			t.rollback();
+			if (!committed) {
+				try {
+					t.rollback();
+				} catch (Exception e2) {
+					e2.printStackTrace();
+				}
+			}
+			e.printStackTrace();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 		return id_tweet;
