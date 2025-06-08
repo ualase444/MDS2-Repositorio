@@ -40,15 +40,14 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		for (int i = 0; i < usuariosBloqueados.length; i++) {
 			if (this.u.getId_usuario() == usuariosBloqueados[i].getId_usuario()) {
 				tengoBloqueado = true;
-				System.out.println("tus muertos");
 				break;
 			}
 		}
-		System.out.println(tengoBloqueado);
+
 		if (tengoBloqueado) {
-			this.getBloquearUsuario_BT().setText("Bloquear");
-		} else {
 			this.getBloquearUsuario_BT().setText("Desbloquear");
+		} else {
+			this.getBloquearUsuario_BT().setText("Bloquear");
 		}
 		
 		ListadodeUsuarios();
@@ -72,17 +71,17 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		}
 
 		if (tengoBloqueado) {
-			Usuario.iUsuarioRegistrado.bloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
-			
-			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
-			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
-			this.getBloquearUsuario_BT().setText("Desbloquear");
-		} else {
 			Usuario.iUsuarioRegistrado.desbloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			
 			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 			this.getBloquearUsuario_BT().setText("Bloquear");
+		} else {
+			Usuario.iUsuarioRegistrado.bloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
+			
+			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
+			this.getBloquearUsuario_BT().setText("Desbloquear");
 		}
 	}
 }
