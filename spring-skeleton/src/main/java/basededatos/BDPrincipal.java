@@ -302,4 +302,5 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		}
 		return null;
 	}
+	
 }

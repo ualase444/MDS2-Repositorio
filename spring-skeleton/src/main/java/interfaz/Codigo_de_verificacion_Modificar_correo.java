@@ -1,6 +1,9 @@
 package interfaz;
 
+import com.vaadin.flow.component.notification.Notification;
+
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaCodigodeverificacionmodificarcorreo;
 
 public class Codigo_de_verificacion_Modificar_correo extends VistaCodigodeverificacionmodificarcorreo{
@@ -33,8 +36,21 @@ public class Codigo_de_verificacion_Modificar_correo extends VistaCodigodeverifi
 	
 	public void Validarcambiodecorreo() {
 		this.getMensajeError_LY().setVisible(false);
-		if (this.getCodigoVerificacionTextField().getValue().equals(this._correo.getCodigo())) {
-			Modificadoperfilconexito();
+		if (this.getCodigoVerificacionTextField().getValue().trim().equals(this._correo.getCodigo())) {
+			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.modificarPerfilCompleto(Usuario.user.getId_usuario(),
+					this._modificarperfil.getNick_TF().getValue().trim(),
+					this._modificarperfil.getDescripcion_TF().getValue().trim(),
+					this._modificarperfil.getImagenDeFondoURL_TF().getValue().trim(),
+					this._modificarperfil.getFotoDePerfilURL_TF().getValue().trim(),
+					this._modificarperfil.getEmail_TF().getValue().trim(),
+					this._modificarperfil.getContrasenaPF().getValue().trim());
+			if (aux != null) {
+				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+				Modificadoperfilconexito();
+			} else {
+				Notification.show("Ha habido un problema al modificar el perfil");
+			}
+			
 		} else
 			this.getMensajeError_LY().setVisible(true);
 	}
