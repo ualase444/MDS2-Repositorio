@@ -84,6 +84,7 @@ public class BD_Tweet {
 		try {
 			System.out.println("Oyeeee id: " + id_tweet);
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
+			System.out.println("Oyeeee id: " + tweet.getId_tweet());
 			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
 		} catch (Exception e) {
