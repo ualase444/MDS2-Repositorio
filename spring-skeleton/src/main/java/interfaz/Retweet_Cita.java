@@ -47,7 +47,7 @@ public class Retweet_Cita extends VistaRetweetcita{
 		if (this.getTextoTweet_TA().getValue().isBlank() && tipoDocumento == null) {
 			Notification.show("Ingrese texto o documento para poder publicar un comentario");
 		} else {
-			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.publicarRetweet(Usuario.user.getId_usuario(),
+			Usuario.iUsuarioRegistrado.publicarRetweet(Usuario.user.getId_usuario(),
 					this._retweetcomun.t.getId_tweet(),
 					this.getTextoTweet_TA().getValue(),	
 					this.getuRLImagenVideo_TA().getValue(),
@@ -55,14 +55,11 @@ public class Retweet_Cita extends VistaRetweetcita{
 					new Date(),
 					hashtags,
 					menciones);
-			if (aux != null) {
-				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
-				Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
-				Pantalla.MainView.removeAll();
-				Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
-			} else {
-				Notification.show("Error al publicar el retweet");
-			}
+			
+			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
 			
 		}
 	}
