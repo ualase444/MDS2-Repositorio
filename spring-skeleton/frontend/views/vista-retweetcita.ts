@@ -2,8 +2,8 @@ import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/text-area/src/vaadin-text-area.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/button/src/vaadin-button.js';
-import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 
 @customElement('vista-retweetcita')
 export class VistaRetweetcita extends LitElement {
@@ -31,7 +31,9 @@ export class VistaRetweetcita extends LitElement {
     <vaadin-text-area placeholder="¿Que te cuentas?" style="margin-top: var(--lumo-space-m); width: 100%; height: 70%; align-self: center; margin-right: var(--lumo-space-s);" id="textoTweet_TA"></vaadin-text-area>
    </vaadin-vertical-layout>
   </vaadin-horizontal-layout>
-  <vaadin-vertical-layout style="width: 100%; align-items: center;" id="tweetRetweeteadoContent"></vaadin-vertical-layout>
+  <vaadin-horizontal-layout style="width: 100%; justify-content: center;">
+   <vaadin-vertical-layout style="width: 100%; align-items: center;" id="tweetRetweeteadoContent"></vaadin-vertical-layout>
+  </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%;">
    <vaadin-horizontal-layout style="width: 43%; height: 100%;"></vaadin-horizontal-layout>
    <vaadin-text-area placeholder="URL de Imagen o Vídeo" id="URLImagenVideo_TA" style="width: 20%; height: 80%;"></vaadin-text-area>
