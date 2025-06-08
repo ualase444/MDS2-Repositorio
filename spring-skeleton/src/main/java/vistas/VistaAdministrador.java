@@ -13,11 +13,8 @@ public class VistaAdministrador extends LitTemplate {
 
     @Id("encabezadoContent")
 	private HorizontalLayout encabezadoContent;
-	@Id("ListaTweets1Content")
-	private Element listaTweets1Content;
-	@Id("ListaTweets2Content")
-	private Element listaTweets2Content;
-
+	@Id("ListaTweetsContent")
+	private Element listaTweetsContent;
 	public VistaAdministrador() {
         // You can initialise any data required for the connected UI components here.
     }
@@ -30,19 +27,12 @@ public class VistaAdministrador extends LitTemplate {
 		this.encabezadoContent = encabezadoContent;
 	}
 
-	public Element getListaTweets1Content() {
-		return listaTweets1Content;
+	public Element getListaTweetsContent() {
+		return listaTweetsContent;
 	}
 
-	public void setListaTweets1Content(Element listaTweets1Content) {
-		this.listaTweets1Content = listaTweets1Content;
+	public void setListaTweetsContent(Element listaTweetsContent) {
+		this.listaTweetsContent = listaTweetsContent;
 	}
 
-	public Element getListaTweets2Content() {
-		return listaTweets2Content;
-	}
-
-	public void setListaTweets2Content(Element listaTweets2Content) {
-		this.listaTweets2Content = listaTweets2Content;
-	}
 }

@@ -1,5 +1,9 @@
 package interfaz;
 
+import twitter.MainView;
+import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
+
 public class Ver_tweet_Administrador extends Ver_tweet_comun {
 //	private Button _eliminarTweet;
 //	private Image _meGustaI;
@@ -35,6 +39,10 @@ public class Ver_tweet_Administrador extends Ver_tweet_comun {
 	}
 	
 	public void Eliminartweet() {
-		throw new UnsupportedOperationException();
+		Usuario.iAdministrador.eliminarTweet(this.t.getId_tweet());
+		Administrador inicioAdmin = new Administrador((MainView) (Pantalla.MainView));
+		Pantalla.MainView.removeAll();
+		Pantalla.MainView.add(inicioAdmin);
+		Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 	}
 }
