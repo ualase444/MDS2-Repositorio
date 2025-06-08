@@ -8,7 +8,7 @@ import org.orm.PersistentException;
 import org.orm.PersistentTransaction;
 
 public class BD_Usuario_Registrado {
-	public BDPrincipal _bd_prin_userR = new BDPrincipal();
+	public BDPrincipal _bd_prin_userR;
 	public Vector<Usuario_Registrado> _contiene_userR = new Vector<Usuario_Registrado>();
 
 	public Usuario_Registrado login(String nombreUsuario, String contrasena) throws PersistentException {
@@ -177,12 +177,14 @@ public class BD_Usuario_Registrado {
 			
 			Tweet[] tweets = user.tweets.toArray();
 			for (int i = 0; i < tweets.length; i++) {
-				this._bd_prin_userR.bd_tweet.eliminarTweet(tweets[i].getId_tweet());
+				BD_Tweet bd_tweet = new BD_Tweet();
+				bd_tweet.eliminarTweet(tweets[i].getId_tweet());
 			}
 			
 			Comentario[] comentarios = user.comentarios_publicados.toArray();
 			for (int i = 0; i < comentarios.length; i++) {
-				this._bd_prin_userR.bd_comentario.eliminarComentario(comentarios[i].getId_comentario());
+				BD_Comentario bd_comentario = new BD_Comentario();
+				bd_comentario.eliminarComentario(comentarios[i].getId_comentario());
 			}
 			
 			Usuario_RegistradoDAO.deleteAndDissociate(user);
