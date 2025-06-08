@@ -21,6 +21,10 @@ public class Lista_de_comentarios_comun_item extends VistaListadecomentarioscomu
 		this._listadecomentarioscomun = listadecomentarioscomun;
 		this.c = c;
 		this.getDocumentoContent_LY().setVisible(false);
+		Image imgAdminMG = new Image("https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&pid=Api&P=0&h=180", null);
+		imgAdminMG.setWidth("40px");
+		imgAdminMG.setHeight("40px");
+		this.getMeGustaImagenAdminIMG().add(imgAdminMG); // getMeGustaImagenAdminIMG en verdad es un LY Horizontal
 		
 		Image img = new Image(this.c.getPublicado_por().getFotoPerfilURL(), null);
 		img.setWidth("50px");

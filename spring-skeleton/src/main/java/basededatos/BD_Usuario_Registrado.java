@@ -291,4 +291,36 @@ public class BD_Usuario_Registrado {
 		return user;
 	}
 	
+	public Usuario_Registrado desbloquear(int id_usuario, int id_usuario_desbloqueado) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			Usuario_Registrado usuarioDesbloqueado = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario_desbloqueado);
+			user.bloqueados.remove(usuarioDesbloqueado);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
+	}
+	
+	public Usuario_Registrado quitarSeguimiento(int id_usuario, int id_usuario_quitadoSeguimiento) throws PersistentException {
+		Usuario_Registrado user = null;
+		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
+				.getSession().beginTransaction();
+		try {
+			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			PropiedadesSeguidos ps = PropiedadesSeguidosDAO.loadPropiedadesSeguidosByQuery("Usuario_RegistradoUsuario_AutentificadoId_usuario = '" + id_usuario + "' Usuario_RegistradoUsuario_AutentificadoId_usuario2 = '" + id_usuario_quitadoSeguimiento + "'", null);
+			PropiedadesSeguidosDAO.delete(ps);
+			t.commit();
+		} catch (Exception e) {
+			t.rollback();
+		}
+		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
+		return user;
+	}
+	
 }

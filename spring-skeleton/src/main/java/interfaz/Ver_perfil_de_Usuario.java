@@ -32,7 +32,17 @@ public class Ver_perfil_de_Usuario {
 	}
 	
 	public Ver_perfil_de_Usuario_comun redirigirVerPerfilUsuario() {
-		if (Usuario.user != null && Usuario.user.meTienenBloqueado.contains(this.u)) {
+		boolean estaBloqueado = false;
+		if (Usuario.user != null) {
+			basededatos.Usuario_Registrado[] usuariosMeHanBLoqueado = Usuario.user.meTienenBloqueado.toArray();
+			for (int i = 0; i < usuariosMeHanBLoqueado.length; i++) {
+				if (this.u.getId_usuario() == usuariosMeHanBLoqueado[i].getId_usuario()) {
+					estaBloqueado = true;
+					break;
+				}
+			}
+		}
+		if (estaBloqueado) {
 			return VerperfildeUsuarioquemehaBloqueado();
 		} else
 			return VerperfildeUsuarioNRREAdmin();

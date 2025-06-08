@@ -38,4 +38,13 @@ public interface iUsuarioRegistrado {
 	public Usuario_Registrado eliminarMgComentario(int id_usuario, int id_comentario);
 	
 	public Tweet obtenerTweetByID(int id_tweet);
+	
+	public Comentario obtenerComentarioByID(int id_comentario);
+	
+	public Usuario_Registrado obtenerUsuarioByID(int id_usuario);
+	
+	public Usuario_Registrado desbloquear(int id_usuario, int id_usuario_desbloqueado);
+	
+	public Usuario_Registrado quitarSeguimiento(int id_usuario, int id_usuario_quitadoSeguimiento);
+	
 }

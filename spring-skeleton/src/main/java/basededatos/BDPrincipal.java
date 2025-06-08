@@ -266,5 +266,40 @@ public class BDPrincipal implements iUsuarioNoRegistrado, iUsuarioRegistrado, iA
 		}
 		return null;
 	}
+
+	public Comentario obtenerComentarioByID(int id_comentario) {
+		try {
+			return this.bd_comentario.obtenerComentarioByID(id_comentario);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public Usuario_Registrado obtenerUsuarioByID(int id_usuario) {
+		try {
+			return this.bd_userR.obtenerUsuarioByID(id_usuario);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
+
+	public Usuario_Registrado desbloquear(int id_usuario, int id_usuario_desbloqueado) {
+		try {
+			return this.bd_userR.desbloquear(id_usuario, id_usuario_desbloqueado);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
 	
+	public Usuario_Registrado quitarSeguimiento(int id_usuario, int id_usuario_quitadoSeguimiento) {
+		try {
+			return this.bd_userR.quitarSeguimiento(id_usuario, id_usuario_quitadoSeguimiento);
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return null;
+	}
 }

@@ -36,7 +36,15 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 	}
 	
 	public void MegustaVertweet() {
-		if (Usuario.user.me_gusta_tweets.contains(this.t)) {
+		boolean estaMeGusta = false;
+		basededatos.Tweet[] tweetsMg = Usuario.user.me_gusta_tweets.toArray();
+		for (int i = 0; i < tweetsMg.length; i++) {
+			if (this.t.getId_tweet() == tweetsMg[i].getId_tweet()) {
+				estaMeGusta = true;
+				break;
+			}
+		}
+		if (estaMeGusta) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.eliminarMgTweet(Usuario.user.getId_usuario(), this.t.getId_tweet());
 			if (aux != null) {
 				Usuario.user = aux;
@@ -135,6 +143,50 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 			} else {
 				Notification.show("Error al publicar el comentario");
 			}
+		}
+	}
+	
+	private void cargarImgButtons() {
+		boolean verde = false;
+		basededatos.Tweet[] tweets = Usuario.user.getRetweet_hechosTweets();
+		for (int i = 0; i < tweets.length; i++) {
+			if (tweets[i].getId_tweet() == this.t.getId_tweet()) {
+				verde = true;
+				break;
+			}
+		}
+		
+		if (verde) {
+			Image img = new Image("https://cdn-icons-png.freepik.com/512/11417/11417893.png", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getRetweetUserRegistradoBT().setIcon(img);
+		} else {
+			Image img = new Image("https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getRetweetUserRegistradoBT().setIcon(img);
+		}
+		
+		boolean estaMeGusta = false;
+		basededatos.Tweet[] tweetsMg = Usuario.user.me_gusta_tweets.toArray();
+		for (int i = 0; i < tweetsMg.length; i++) {
+			if (this.t.getId_tweet() == tweetsMg[i].getId_tweet()) {
+				estaMeGusta = true;
+				break;
+			}
+		}
+		
+		if (estaMeGusta) {
+			Image img = new Image("https://static.vecteezy.com/system/resources/previews/011/729/444/non_2x/red-heart-icon-free-png.png", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getMeGustaUserRegistradoBT().setIcon(img);
+		} else {
+			Image img = new Image("https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg", null);
+			img.setWidth("40px");
+			img.setHeight("40px");
+			this.getMeGustaUserRegistradoBT().setIcon(img);
 		}
 	}
 }
