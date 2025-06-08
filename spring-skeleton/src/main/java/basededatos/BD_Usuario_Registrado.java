@@ -219,6 +219,11 @@ public class BD_Usuario_Registrado {
 				ComentarioDAO.deleteAndDissociate(comentario);
 			}
 			
+			Usuario_Autentificado userAux = Usuario_AutentificadoDAO.loadUsuario_AutentificadoByQuery(
+					"Nickname = '" + user.getNickname() + "' AND Contrasena = '" + user.getContrasena() + "'", null);
+			
+			Usuario_AutentificadoDAO.delete(userAux);
+			
 			Usuario_RegistradoDAO.deleteAndDissociate(user);
 			t.commit();
 		} catch (Exception e) {
