@@ -17,6 +17,8 @@ public class Ver_tweet_Administrador extends Ver_tweet_comun {
 		this.getuRLImagenVideoTF().setVisible(false);
 		this.getPublicarComentarioUR().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
+		
+		this.getPapeleraBT().addClickListener(event -> Eliminartweet());
 	}
 	
 	public void Eliminartweet() {

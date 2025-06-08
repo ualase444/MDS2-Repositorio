@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.notification.Notification;
 
 import twitter.MainView;
@@ -32,6 +33,10 @@ public class Publicar_un_tweet extends VistaPublicaruntweet{
 	}
 	
 	private void inicializar() {
+		Image img = new Image(Usuario.user.getFotoPerfilURL(), null);
+		img.setWidth("40px");
+		img.setHeight("40px");
+		this.getImagenUser_LY().add(img);
 		EncabezadoUsuarioRegistrado();
 		this.getPublicarBT().addClickListener(event -> Publicartweet());
 	}
