@@ -2,9 +2,9 @@ import { LitElement, html, css, customElement } from 'lit-element';
 import '@vaadin/vaadin-ordered-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/vertical-layout/src/vaadin-vertical-layout.js';
 import '@vaadin/text-field/src/vaadin-text-field.js';
-import '@polymer/iron-icon/iron-icon.js';
 import '@vaadin/button/src/vaadin-button.js';
 import '@vaadin/horizontal-layout/src/vaadin-horizontal-layout.js';
+import '@polymer/iron-icon/iron-icon.js';
 
 @customElement('vista-vertweetcomun')
 export class VistaVertweetcomun extends LitElement {
@@ -41,23 +41,19 @@ export class VistaVertweetcomun extends LitElement {
       <vaadin-horizontal-layout theme="spacing-l" id="documentoContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
       <vaadin-horizontal-layout id="retweetContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
       <vaadin-horizontal-layout style="width: 100%; align-items: center;" theme="spacing">
-       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="comentariosBT">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="comentariosBT" style="width: 50px; height: 40px;">
         <iron-icon src="https://icons.getbootstrap.com/assets/icons/chat.svg"></iron-icon>
        </vaadin-button>
        <label id="numComentariosLabel">numCom</label>
-       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="retweetUserRegistradoBT">
-        <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
-       </vaadin-button>
-       <img style="width: 24px; height: 24px;" src="https://tse2.mm.bing.net/th?id=OIP.GOGrfhrchOFHyYcvx8i38gHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="imagenRetweetAdminIMG">
-       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="retweetUserNoRegistradoBT">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="retweetUserRegistradoBT" style="width: 50px; height: 40px;"></vaadin-button>
+       <img style="width: 40px; height: 40px;" src="https://tse2.mm.bing.net/th?id=OIP.GOGrfhrchOFHyYcvx8i38gHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="imagenRetweetAdminIMG">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="retweetUserNoRegistradoBT" style="width: 50px; height: 40px;">
         <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
        </vaadin-button>
        <label id="numRTLabel">numRT</label>
-       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="meGustaUserRegistradoBT">
-        <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
-       </vaadin-button>
-       <img style="width: 24px; height: 24px;" src="https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="meGustaImagenAdminIMG">
-       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="meGustaUserNoRegistradoBT">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="meGustaUserRegistradoBT" style="width: 50px; height: 40px;"></vaadin-button>
+       <img style="width: 40px; height: 40px;" src="https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="meGustaImagenAdminIMG">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="meGustaUserNoRegistradoBT" style="width: 50px; height: 40px;">
         <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
        </vaadin-button>
        <label id="numMeGustaLabel">numMG</label>
