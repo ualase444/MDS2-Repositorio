@@ -38,12 +38,12 @@ public class Codigo_de_verificacion_Registro extends VistaCodigodeverificacionre
 	public void ValidacionverificacionRegistro() {
 		this.getMensajeError_LY().setVisible(false);
 		if (this.getCodigoDeVerificacionTextField().getValue().equals(this._correo.getCodigo())) {
-			Usuario.iUsuarioNoRegistrado.registrar(this._registrarse.getNickTF().getValue(),
-					this._registrarse.getDescripcionTF().getValue(), 
-					this._registrarse.getuRLImagenDeFondoTF().getValue(), 
-					this._registrarse.getuRLFotoDePerfilTF().getValue(), 
-					this._registrarse.getEmailTF().getValue(), 
-					this._registrarse.getContrasenaPF().getValue(),
+			Usuario.iUsuarioNoRegistrado.registrar(this._registrarse.getNickTF().getValue().trim(),
+					this._registrarse.getDescripcionTF().getValue().trim(), 
+					this._registrarse.getuRLImagenDeFondoTF().getValue().trim(), 
+					this._registrarse.getuRLFotoDePerfilTF().getValue().trim(), 
+					this._registrarse.getEmailTF().getValue().trim(), 
+					this._registrarse.getContrasenaPF().getValue().trim(),
 					new Date());
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(new Usuario_No_Registrado());

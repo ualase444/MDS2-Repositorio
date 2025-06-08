@@ -1,6 +1,7 @@
 package interfaz;
 
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaModificadoperfilconexito;
 
 public class Modificado_perfil_con_exito extends VistaModificadoperfilconexito{
@@ -25,7 +26,8 @@ public class Modificado_perfil_con_exito extends VistaModificadoperfilconexito{
 	private void inicializar() {
 		this.getAceptarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
-			Pantalla.MainView.add(Pantalla.Anterior);
+			Pantalla.MainView.add(new Ver_mi_perfil((Encabezado_Usuario_Registrado) null, Usuario.user));
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
 		});
 	}
 }
