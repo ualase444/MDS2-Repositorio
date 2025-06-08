@@ -223,6 +223,7 @@ public class BD_Usuario_Registrado {
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
+			e.printStackTrace();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 	}
