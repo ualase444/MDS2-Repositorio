@@ -25,7 +25,7 @@ export class VistaVertweetcomun extends LitElement {
   <vaadin-vertical-layout style="width: 50%;">
    <vaadin-vertical-layout id="tweetContenido" style="width: 100%; height: 60%;">
     <vaadin-horizontal-layout style="width: 100%;">
-     <vaadin-horizontal-layout id="fotoPerfil_LY" style="margin-left: var(--lumo-space-l); margin-right: var(--lumo-space-l); width: 20%;"></vaadin-horizontal-layout>
+     <vaadin-horizontal-layout id="fotoPerfil_LY" style="margin-left: var(--lumo-space-l); width: 20%; align-self: center;"></vaadin-horizontal-layout>
      <vaadin-button style="align-self: center; width: 20%; padding: var(--lumo-space-l); height: 20%;" tabindex="0" id="nickBT">
        Nick 
      </vaadin-button>
@@ -34,36 +34,35 @@ export class VistaVertweetcomun extends LitElement {
       <iron-icon src="https://icons.getbootstrap.com/assets/icons/trash-fill.svg"></iron-icon>
      </vaadin-button>
     </vaadin-horizontal-layout>
-    <vaadin-horizontal-layout style="width: 100%; height: 35%;">
-     <vaadin-horizontal-layout style="width: 30%;"></vaadin-horizontal-layout>
-     <vaadin-vertical-layout theme="spacing-l" style="width: 100%;">
-      <label style="width: 70%;" id="contenidoTweetLabel">CONTENIDO TWEET</label>
+    <vaadin-horizontal-layout style="width: 100%; flex-grow: 1;">
+     <vaadin-horizontal-layout style="width: 20%; flex-shrink: 0;"></vaadin-horizontal-layout>
+     <vaadin-vertical-layout theme="spacing-l" style="width: 70%; flex-grow: 1;">
+      <label style="width: 100%;" id="contenidoTweetLabel">CONTENIDO TWEET</label>
       <vaadin-horizontal-layout theme="spacing-l" id="documentoContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
       <vaadin-horizontal-layout id="retweetContent_LY" style="width: 100%;"></vaadin-horizontal-layout>
+      <vaadin-horizontal-layout style="width: 100%; align-items: center;" theme="spacing">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="comentariosBT">
+        <iron-icon src="https://icons.getbootstrap.com/assets/icons/chat.svg"></iron-icon>
+       </vaadin-button>
+       <label id="numComentariosLabel">numCom</label>
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="retweetUserRegistradoBT">
+        <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
+       </vaadin-button>
+       <img style="width: 24px; height: 24px;" src="https://tse2.mm.bing.net/th?id=OIP.GOGrfhrchOFHyYcvx8i38gHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="imagenRetweetAdminIMG">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="retweetUserNoRegistradoBT">
+        <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
+       </vaadin-button>
+       <label id="numRTLabel">numRT</label>
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="meGustaUserRegistradoBT">
+        <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
+       </vaadin-button>
+       <img style="width: 24px; height: 24px;" src="https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="meGustaImagenAdminIMG">
+       <vaadin-button theme="icon" aria-label="Add new" tabindex="0" id="meGustaUserNoRegistradoBT">
+        <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
+       </vaadin-button>
+       <label id="numMeGustaLabel">numMG</label>
+      </vaadin-horizontal-layout>
      </vaadin-vertical-layout>
-    </vaadin-horizontal-layout>
-    <vaadin-horizontal-layout style="margin-top: var(--lumo-space-m); width: 100%; height: 20%; flex-grow: 0; flex-shrink: 1;">
-     <vaadin-horizontal-layout style="width: 30%;"></vaadin-horizontal-layout>
-     <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-m); margin-top: var(--lumo-space-l);" tabindex="0" id="comentariosBT">
-      <iron-icon src="https://icons.getbootstrap.com/assets/icons/chat.svg"></iron-icon>
-     </vaadin-button>
-     <label style="margin-top: var(--lumo-space-l);" id="numComentariosLabel">numCom</label>
-     <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l);" tabindex="0" id="retweetUserRegistradoBT">
-      <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
-     </vaadin-button>
-     <img style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l); width: 20%; height: 40%;" src="https://tse2.mm.bing.net/th?id=OIP.GOGrfhrchOFHyYcvx8i38gHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="imagenRetweetAdminIMG">
-     <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l);" tabindex="0" id="retweetUserNoRegistradoBT">
-      <iron-icon src="https://icons.getbootstrap.com/assets/icons/arrow-repeat.svg"></iron-icon>
-     </vaadin-button>
-     <label style="margin-top: var(--lumo-space-l);" id="numRTLabel">numRT</label>
-     <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l);" tabindex="0" id="meGustaUserRegistradoBT">
-      <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
-     </vaadin-button>
-     <img style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l); width: 10%; height: 35%;" src="https://tse2.mm.bing.net/th?id=OIP.VcofcgNgYt2Cb1PW5K-VhgHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="meGustaImagenAdminIMG">
-     <vaadin-button theme="icon" aria-label="Add new" style="margin-right: var(--lumo-space-m); margin-left: var(--lumo-space-xl); margin-top: var(--lumo-space-l);" tabindex="0" id="meGustaUserNoRegistradoBT">
-      <iron-icon src="https://icons.getbootstrap.com/assets/icons/suit-heart-fill.svg"></iron-icon>
-     </vaadin-button>
-     <label style="margin-top: var(--lumo-space-l);" id="numMeGustaLabel">numMG</label>
     </vaadin-horizontal-layout>
    </vaadin-vertical-layout>
    <vaadin-vertical-layout style="width: 100%; height: 40%;">
@@ -81,15 +80,10 @@ export class VistaVertweetcomun extends LitElement {
   </vaadin-vertical-layout>
   <vaadin-vertical-layout style="width: 50%; align-items: center;">
    <h3 style="align-self: center; margin-top: var(--lumo-space-xl);">Sección de comentarios</h3>
-   <vaadin-vertical-layout style="width: 70%; height: 100%; align-items: center;" id="comentariosContent"></vaadin-vertical-layout>
+   <vaadin-vertical-layout style="width: 70%; height: 100%; align-items: flex-start; align-self: center;" id="comentariosContent"></vaadin-vertical-layout>
   </vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
 `;
-  }
-
-  // Remove this method to render the contents of this view inside Shadow DOM
-  createRenderRoot() {
-    return this;
   }
 }
