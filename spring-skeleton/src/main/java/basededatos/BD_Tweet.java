@@ -83,6 +83,11 @@ public class BD_Tweet {
 				.getSession().beginTransaction();
 		try {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
+			Comentario[] comentarios = tweet.tiene.toArray();
+			for (int i = 0; i < comentarios.length; i++) {
+				Comentario comentario = ComentarioDAO.getComentarioByORMID(comentarios[i].getId_comentario());
+				ComentarioDAO.deleteAndDissociate(comentario);
+			}
 			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
 		} catch (Exception e) {
