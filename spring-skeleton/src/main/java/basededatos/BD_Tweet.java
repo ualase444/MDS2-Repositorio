@@ -83,7 +83,7 @@ public class BD_Tweet {
 				.getSession().beginTransaction();
 		try {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
-			TweetDAO.delete(tweet);
+			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
 		} catch (Exception e) {
 			t.rollback();
