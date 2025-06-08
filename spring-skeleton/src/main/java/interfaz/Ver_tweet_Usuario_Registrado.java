@@ -30,6 +30,21 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
 		
+		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
+		if (tweetRT != null) {
+			Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(null, tweetRT);
+			this.getRetweetContent_LY().add(item);
+			this.getRetweetContent_LY().setVisible(true);
+		}
+		
+		if (this.t.getPublicado_por().equals(Usuario.user)) {
+			this.getRetweetUserRegistradoBT().setVisible(false);
+			this.getMeGustaUserRegistradoBT().setVisible(false);
+		} else {
+			this.getImagenRetweetAdminIMG().setVisible(false);
+			this.getMeGustaImagenAdminIMG().setVisible(false);
+		}
+		
 		cargarImgButtons();
 		
 		this.getRetweetUserRegistradoBT().addClickListener(event -> RetweetVertweet());

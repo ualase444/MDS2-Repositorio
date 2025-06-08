@@ -31,6 +31,12 @@ public class Modificar_perfil extends VistaModificarperfil {
 		this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
 		this._vermiperfil = vermiperfil;
 		
+		this.getNick_TF().setValue(Usuario.user.getNickname());
+		this.getDescripcion_TF().setValue(Usuario.user.getDescripcion());
+		this.getFotoDePerfilURL_TF().setValue(Usuario.user.getFotoPerfilURL());
+		this.getImagenDeFondoURL_TF().setValue(Usuario.user.getImagenFondoURL());
+		this.getEmail_TF().setValue(Usuario.user.getCorreoElectronico());
+		
 		EncabezadoUsuarioRegistrado();
 		this.getGuardarCambios_BT().addClickListener(event -> Validarcambiodedatos());
 	}
