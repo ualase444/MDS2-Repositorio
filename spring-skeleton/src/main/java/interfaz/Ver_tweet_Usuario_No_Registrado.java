@@ -25,6 +25,8 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
 		if (tweetRT != null) {
 			Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(null, tweetRT);
+			item.getRetweet_UNR_BT().setVisible(false);
+			item.getMeGusta_UNR_BT().setVisible(false);
 			this.getRetweetContent_LY().add(item);
 			this.getRetweetContent_LY().setVisible(true);
 		}
