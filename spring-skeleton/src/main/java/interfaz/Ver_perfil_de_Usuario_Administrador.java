@@ -35,6 +35,10 @@ public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_N
 		this.getModificarPerfil_BT().setVisible(false);
 		this.getEliminarPerfil_BT().setVisible(false);
 		
+		if (this.u.getPropiedadesBaneo() == null) {
+			this.getBanearUsuario_BT().setVisible(false);
+		}
+		
 		this.getBanearUsuario_BT().addClickListener(event -> Banearusuario());
 		this.getEliminarUsuario_BT().addClickListener(event -> Eliminarusuario());
 	}
@@ -98,6 +102,7 @@ public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_N
 		    
 		    if (duracionDias > 0) {
 		    	Usuario.iAdministrador.banear(Usuario.admin.getId_usuario(), this.u.getId_usuario(), duracionDias, new Date());
+		    	this.getBanearUsuario_BT().setVisible(false);
 		        dialog.close();
 		    }
 		});
@@ -153,9 +158,7 @@ public class Ver_perfil_de_Usuario_Administrador extends Ver_perfil_de_Usuario_N
 	    eliminarButton.getStyle().set("color", "white").set("background-color", "red");
 	    eliminarButton.addClickListener(e -> {
 	        // Aquí puedes añadir la lógica para eliminar el perfil
-	    	Usuario.iAdministrador.eliminarUsuario(Usuario.user.getId_usuario());
-	    	Usuario.user = null;
-	    	Usuario.tipoUsuario = TipoUsuario.NO_REGISTRADO;
+	    	Usuario.iAdministrador.eliminarUsuario(this.u.getId_usuario());
 	    	Administrador inicioAdmin = new Administrador((MainView) (Pantalla.MainView));
 			Pantalla.MainView.removeAll();
 	        dialog.close();  
