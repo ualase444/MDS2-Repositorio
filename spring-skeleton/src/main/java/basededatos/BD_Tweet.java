@@ -149,12 +149,12 @@ public class BD_Tweet {
 						}
 						Hashtag[] hgs = tweet.tiene_hashtag.toArray();
 						for (int j = 0; j < hgs.length; j++) {
-							if (hgs[i].pertenece.size() == 1) {
+							if (hgs[j].pertenece.size() == 1) {
 								HashtagDAO.deleteAndDissociate(hgs[j]);	
 							}
 						}	
 						PropiedadesMencion[] pm = tweet.propiedadesMencions.toArray();
-						for (int j = 0; i < pm.length; i++) {
+						for (int j = 0; j < pm.length; j++) {
 							PropiedadesMencionDAO.delete(pm[j]);
 						}
 						
