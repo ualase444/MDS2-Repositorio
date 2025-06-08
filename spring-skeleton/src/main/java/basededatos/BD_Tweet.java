@@ -96,7 +96,12 @@ public class BD_Tweet {
 				if (hgs[i].pertenece.size() == 1) {
 					HashtagDAO.deleteAndDissociate(hgs[i]);	
 				}
+			}	
+			PropiedadesMencion[] pm = tweet.propiedadesMencions.toArray();
+			for (int i = 0; i < pm.length; i++) {
+				PropiedadesMencionDAO.delete(pm[i]);
 			}
+			
 			Documento doc = tweet.getDocumento();
 			if (doc != null) {
 				DocumentoDAO.delete(doc);
