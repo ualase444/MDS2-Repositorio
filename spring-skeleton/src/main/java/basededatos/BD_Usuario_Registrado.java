@@ -128,8 +128,8 @@ public class BD_Usuario_Registrado {
 			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
 			Usuario_Registrado usuario_seguido = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuarioSeguido);
 			PropiedadesSeguidos cp = PropiedadesSeguidosDAO.createPropiedadesSeguidos();
-			cp.setSeguidoresUsuario_registrado(usuario_seguido);
-			cp.setSeguidosUsuario_registrado(user);
+			cp.setSeguidoresUsuario_registrado(user);
+			cp.setSeguidosUsuario_registrado(usuario_seguido);
 			cp.setFecha(fechaSeguimiento);
 			PropiedadesSeguidosDAO.save(cp);
 			t.commit();

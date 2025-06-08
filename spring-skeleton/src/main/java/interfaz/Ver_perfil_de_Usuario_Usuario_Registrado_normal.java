@@ -1,5 +1,6 @@
 package interfaz;
 
+import java.util.Arrays;
 import java.util.Date;
 
 import twitter.MainView.Pantalla;
@@ -55,7 +56,9 @@ public class Ver_perfil_de_Usuario_Usuario_Registrado_normal extends Ver_perfil_
 				break;
 			}
 		}
-		
+		System.out.println(sigoAlUsuario);
+		System.out.println("Usuario.user.getSeguidosUsuario_registrados()" + Arrays.toString(usuariosSeguidos));
+		System.out.println("Usuario.user.getSeguidoresUsuario_registrados()" + Arrays.toString(Usuario.user.getSeguidoresUsuario_registrados()));
 		if (sigoAlUsuario) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.quitarSeguimiento(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			if (aux != null) {
