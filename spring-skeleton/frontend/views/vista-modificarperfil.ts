@@ -61,7 +61,7 @@ export class VistaModificarperfil extends LitElement {
      <vaadin-horizontal-layout style="height: 5%;"></vaadin-horizontal-layout>
      <img style="height: 12%; width: 100%;" src="https://icon-library.com/images/no-image-icon/no-image-icon-13.jpg" id="imagenDeFondo_IMG">
      <label>Imagen de fondo</label>
-     <vaadin-button style="align-self: flex-start; margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0">
+     <vaadin-button style="align-self: flex-start; margin-top: var(--lumo-space-l); background-color: white; color: black; border-radius: 50px; padding: 10px 20px; border: 2px solid #ccc; font-weight: bold; transition: 0.3s; font-size: 12px;" tabindex="0" id="guardarCambios_BT">
        Guardar Cambios 
      </vaadin-button>
     </vaadin-vertical-layout>
