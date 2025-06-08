@@ -25,9 +25,7 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);
 		this.getRetweetUserNoRegistradoBT().setVisible(false);
-		this.getImagenRetweetAdminIMG().setVisible(false);
 		this.getMeGustaUserNoRegistradoBT().setVisible(false);
-		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
 		
 		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
