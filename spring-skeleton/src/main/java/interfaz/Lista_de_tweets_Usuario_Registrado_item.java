@@ -24,6 +24,10 @@ public class Lista_de_tweets_Usuario_Registrado_item extends Lista_de_tweets_com
 			item.getMeGusta_UR_BT().setVisible(false);
 			item.getImagenRetweetAdminIMG().setVisible(false);
 			item.getMeGustaImagenAdminIMG().setVisible(false);
+			item.getComentariosBT().setVisible(false);
+			item.getNumCom().setVisible(false);
+			item.getNumRT().setVisible(false);
+			item.getNumMG().setVisible(false);
 			
 			this.getRetweetContent_LY().add(item);
 			this.getRetweetContent_LY().setVisible(true);

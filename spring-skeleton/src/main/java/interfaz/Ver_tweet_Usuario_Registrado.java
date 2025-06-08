@@ -35,6 +35,10 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 			item.getMeGusta_UR_BT().setVisible(false);
 			item.getImagenRetweetAdminIMG().setVisible(false);
 			item.getMeGustaImagenAdminIMG().setVisible(false);
+			item.getComentariosBT().setVisible(false);
+			item.getNumCom().setVisible(false);
+			item.getNumRT().setVisible(false);
+			item.getNumMG().setVisible(false);
 			this.getRetweetContent_LY().add(item);
 			this.getRetweetContent_LY().setVisible(true);
 		}

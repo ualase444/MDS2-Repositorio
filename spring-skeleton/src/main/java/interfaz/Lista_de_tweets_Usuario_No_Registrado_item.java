@@ -22,6 +22,10 @@ public class Lista_de_tweets_Usuario_No_Registrado_item extends Lista_de_tweets_
 			Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(this._listadetweetsUsuarioNoRegistrado, tweetRT);
 			item.getRetweet_UNR_BT().setVisible(false);
 			item.getMeGusta_UNR_BT().setVisible(false);
+			item.getComentariosBT().setVisible(false);
+			item.getNumCom().setVisible(false);
+			item.getNumRT().setVisible(false);
+			item.getNumMG().setVisible(false);
 			this.getRetweetContent_LY().add(item);
 			this.getRetweetContent_LY().setVisible(true);
 		}
