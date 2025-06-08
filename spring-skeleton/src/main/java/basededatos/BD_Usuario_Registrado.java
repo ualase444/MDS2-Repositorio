@@ -8,7 +8,7 @@ import org.orm.PersistentException;
 import org.orm.PersistentTransaction;
 
 public class BD_Usuario_Registrado {
-	public BDPrincipal _bd_prin_userR;
+	public BDPrincipal _bd_prin_userR = new BDPrincipal();
 	public Vector<Usuario_Registrado> _contiene_userR = new Vector<Usuario_Registrado>();
 
 	public Usuario_Registrado login(String nombreUsuario, String contrasena) throws PersistentException {
@@ -149,6 +149,42 @@ public class BD_Usuario_Registrado {
 				.getSession().beginTransaction();
 		try {
 			user = Usuario_RegistradoDAO.getUsuario_RegistradoByORMID(id_usuario);
+			
+			PropiedadesBaneo pb = user.getPropiedadesBaneo();
+			if (pb != null) {
+				PropiedadesBaneoDAO.delete(pb);
+			}
+			
+			PropiedadesSeguidos[] ps = user.seguidosPropiedadesseguidoss.toArray();
+			for (int i = 0; i < ps.length; i++) {
+				PropiedadesSeguidosDAO.delete(ps[i]);
+			}
+			
+			PropiedadesSeguidos[] ps2 = user.seguidosPropiedadesseguidoss.toArray();
+			for (int i = 0; i < ps2.length; i++) {
+				PropiedadesSeguidosDAO.delete(ps[i]);
+			}
+			
+			PropiedadesMencion[] pm = user.propiedadesMencions.toArray();
+			for (int i = 0; i < pm.length; i++) {
+				PropiedadesMencionDAO.delete(pm[i]);
+			}
+			
+			Retweet[] rts = user.retweets.toArray();
+			for (int i = 0; i < rts.length; i++) {
+				RetweetDAO.delete(rts[i]);
+			}
+			
+			Tweet[] tweets = user.tweets.toArray();
+			for (int i = 0; i < tweets.length; i++) {
+				this._bd_prin_userR.bd_tweet.eliminarTweet(tweets[i].getId_tweet());
+			}
+			
+			Comentario[] comentarios = user.comentarios_publicados.toArray();
+			for (int i = 0; i < comentarios.length; i++) {
+				this._bd_prin_userR.bd_comentario.eliminarComentario(comentarios[i].getId_comentario());
+			}
+			
 			Usuario_RegistradoDAO.deleteAndDissociate(user);
 			t.commit();
 		} catch (Exception e) {

@@ -8,7 +8,7 @@ import org.orm.PersistentTransaction;
 
 
 public class BD_Tweet {
-	public BDPrincipal _bd_prin_tweet;
+	public BDPrincipal _bd_prin_tweet = new BDPrincipal();
 	public Vector<Tweet> _contiene_tweet = new Vector<Tweet>();
 
 	public int nuevoTweet(int id_usuario, String contenidoTweet, Date fechaPublicacion, String[] menciones) throws PersistentException {
@@ -85,7 +85,7 @@ public class BD_Tweet {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
 			Comentario[] comentarios = tweet.tiene.toArray();
 			for (int i = 0; i < comentarios.length; i++) {
-				ComentarioDAO.deleteAndDissociate(comentarios[i]);
+				this._bd_prin_tweet.bd_comentario.eliminarComentario(comentarios[i].getId_comentario());
 			}
 			Retweet[] rts = tweet.retweets.toArray();
 			for (int i = 0; i < rts.length; i++) {
@@ -129,7 +129,7 @@ public class BD_Tweet {
 				for (int i = 0; i < citas.length; i++) {
 					Tweet tweetAux = citas[i];
 					if (tweetAux.getPublicado_por().equals(user) && tweetAux.getFechaPublicacion().equals(retweet.getFechaPublicacion())) {
-						TweetDAO.deleteAndDissociate(tweetAux);
+						this.eliminarTweet(tweetAux.getId_tweet());
 						break;
 					}
 				}
