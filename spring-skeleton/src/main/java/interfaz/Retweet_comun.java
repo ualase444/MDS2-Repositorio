@@ -33,7 +33,7 @@ public class Retweet_comun extends VistaRetweetcomun{
 	public void Simple() {
 		basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.darRetweet(Usuario.user.getId_usuario(), this.t.getId_tweet(), new Date());
 		if (aux != null) {
-			Usuario.user = aux;
+			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 		}
 	}
 

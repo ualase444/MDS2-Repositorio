@@ -63,7 +63,7 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		if (this.tengoBloqueado) {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.bloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			if (aux != null) {
-				Usuario.user = aux;
+				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 				this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 				this.getBloquearUsuario_BT().setText("Desbloquear");
 			}
@@ -71,7 +71,7 @@ public class Ver_perfil_de_Usuario_que_me_ha_Bloqueado extends Ver_perfil_de_Usu
 		} else {
 			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.desbloquear(Usuario.user.getId_usuario(), this.u.getId_usuario());
 			if (aux != null) {
-				Usuario.user = aux;
+				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
 				this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
 				this.getBloquearUsuario_BT().setText("Bloquear");
 			}
