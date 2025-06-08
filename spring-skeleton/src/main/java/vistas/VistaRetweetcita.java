@@ -16,8 +16,6 @@ public class VistaRetweetcita extends LitTemplate {
 
     @Id("encabezadoContent")
 	private HorizontalLayout encabezadoContent;
-	@Id("fotoPerfil_IMG")
-	private Image fotoPerfil_IMG;
 	@Id("textoTweet_TA")
 	private TextArea textoTweet_TA;
 	@Id("URLImagenVideo_TA")
@@ -28,6 +26,8 @@ public class VistaRetweetcita extends LitTemplate {
 	private Button publicarBT;
 	@Id("cancelarBT")
 	private Button cancelarBT;
+	@Id("imagenUser_LY")
+	private HorizontalLayout imagenUser_LY;
 
 	public VistaRetweetcita() {
         // You can initialise any data required for the connected UI components here.
@@ -41,12 +41,12 @@ public class VistaRetweetcita extends LitTemplate {
 		this.encabezadoContent = encabezadoContent;
 	}
 
-	public Image getFotoPerfil_IMG() {
-		return fotoPerfil_IMG;
+	public HorizontalLayout getImagenUser_LY() {
+		return imagenUser_LY;
 	}
 
-	public void setFotoPerfil_IMG(Image fotoPerfil_IMG) {
-		this.fotoPerfil_IMG = fotoPerfil_IMG;
+	public void setImagenUser_LY(HorizontalLayout imagenUser_LY) {
+		this.imagenUser_LY = imagenUser_LY;
 	}
 
 	public TextArea getTextoTweet_TA() {
