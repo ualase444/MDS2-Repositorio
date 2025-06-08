@@ -60,19 +60,21 @@ public class Ver_perfil_de_Usuario_Usuario_Registrado_normal extends Ver_perfil_
 		System.out.println("Usuario.user.getSeguidosUsuario_registrados()" + Arrays.toString(usuariosSeguidos));
 		System.out.println("Usuario.user.getSeguidoresUsuario_registrados()" + Arrays.toString(Usuario.user.getSeguidoresUsuario_registrados()));
 		if (sigoAlUsuario) {
-			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.quitarSeguimiento(Usuario.user.getId_usuario(), this.u.getId_usuario());
-			if (aux != null) {
-				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
-				this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
-				this.getSeguirUsuario_BT().setText("Seguir usuario");
-			}
+			Usuario.iUsuarioRegistrado.quitarSeguimiento(Usuario.user.getId_usuario(), this.u.getId_usuario());
+			
+			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
+			this.getSeguirUsuario_BT().setText("Seguir usuario");
+			this.getNumSeguidores_LB().setText("" + this.u.getSeguidoresUsuario_registrados().length);
+			
 		} else {
-			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.seguir(Usuario.user.getId_usuario(), this.u.getId_usuario(), new Date());
-			if (aux != null) {
-				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
-				this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
-				this.getSeguirUsuario_BT().setText("Dejar de seguir");	
-			}			
+			Usuario.iUsuarioRegistrado.seguir(Usuario.user.getId_usuario(), this.u.getId_usuario(), new Date());
+			
+			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+			this.u = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(this.u.getId_usuario());
+			this.getSeguirUsuario_BT().setText("Dejar de seguir");
+			this.getNumSeguidores_LB().setText("" + this.u.getSeguidoresUsuario_registrados().length);
+					
 		}
 	}
 }
