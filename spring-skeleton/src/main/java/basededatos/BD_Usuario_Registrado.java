@@ -160,7 +160,7 @@ public class BD_Usuario_Registrado {
 				PropiedadesSeguidosDAO.delete(ps[i]);
 			}
 			
-			PropiedadesSeguidos[] ps2 = user.seguidosPropiedadesseguidoss.toArray();
+			PropiedadesSeguidos[] ps2 = user.seguidoresPropiedadesseguidoss.toArray();
 			for (int i = 0; i < ps2.length; i++) {
 				PropiedadesSeguidosDAO.delete(ps[i]);
 			}
