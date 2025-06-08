@@ -177,14 +177,46 @@ public class BD_Usuario_Registrado {
 			
 			Tweet[] tweets = user.tweets.toArray();
 			for (int i = 0; i < tweets.length; i++) {
-				BD_Tweet bd_tweet = new BD_Tweet();
-				bd_tweet.eliminarTweet(tweets[i].getId_tweet());
+				Tweet tweet = tweets[i];
+				Comentario[] comentarios = tweet.tiene.toArray();
+				for (int j = 0; j < comentarios.length; j++) {
+					Comentario comentario = comentarios[j];
+					Documento doc = comentario.getDocumento();
+					if (doc != null) {
+						DocumentoDAO.delete(doc);
+					}
+					ComentarioDAO.deleteAndDissociate(comentario);
+				}
+				Retweet[] rts2 = tweet.retweets.toArray();
+				for (int j = 0; j < rts2.length; j++) {
+					RetweetDAO.delete(rts2[j]);
+				}
+				Hashtag[] hgs = tweet.tiene_hashtag.toArray();
+				for (int j = 0; j < hgs.length; j++) {
+					if (hgs[j].pertenece.size() == 1) {
+						HashtagDAO.deleteAndDissociate(hgs[j]);	
+					}
+				}	
+				PropiedadesMencion[] pm2 = tweet.propiedadesMencions.toArray();
+				for (int j = 0; j < pm2.length; j++) {
+					PropiedadesMencionDAO.delete(pm2[j]);
+				}
+				
+				Documento doc = tweet.getDocumento();
+				if (doc != null) {
+					DocumentoDAO.delete(doc);
+				}
+				TweetDAO.deleteAndDissociate(tweet);
 			}
 			
 			Comentario[] comentarios = user.comentarios_publicados.toArray();
 			for (int i = 0; i < comentarios.length; i++) {
-				BD_Comentario bd_comentario = new BD_Comentario();
-				bd_comentario.eliminarComentario(comentarios[i].getId_comentario());
+				Comentario comentario = comentarios[i];
+				Documento doc = comentario.getDocumento();
+				if (doc != null) {
+					DocumentoDAO.delete(doc);
+				}
+				ComentarioDAO.deleteAndDissociate(comentario);
 			}
 			
 			Usuario_RegistradoDAO.deleteAndDissociate(user);
