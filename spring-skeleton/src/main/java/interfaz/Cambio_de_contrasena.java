@@ -33,7 +33,7 @@ public class Cambio_de_contrasena extends VistaCambiodecontrasena{
 		if (!this.getNuevaContrasenaPF().getValue().matches(regex)) {
 			this.getErrorFormatoContrasena_LY().setVisible(true);
 		} else if (!this.getNuevaContrasenaPF().getValue().equals(this.getRepetirContrasenaPF().getValue())) {
-			this.getErrorLasContrasenasNoCoinciden_LY().setVisible(false);
+			this.getErrorLasContrasenasNoCoinciden_LY().setVisible(true);
 		} else {
 			/*
 			 * Cambiar la contraseña en la base de datos
