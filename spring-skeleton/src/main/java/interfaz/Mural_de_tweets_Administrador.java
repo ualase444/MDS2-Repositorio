@@ -18,7 +18,7 @@ public class Mural_de_tweets_Administrador extends Lista_de_tweets_Administrador
 		this._administrador = administrador;
 		
 		basededatos.Tweet[] tweets = Usuario.iAdministrador.cargarTweets();
-		Arrays.sort(tweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+		Arrays.sort(tweets, Comparator.comparing(basededatos.Tweet::getFechaPublicacion).reversed());
 		for (int i = 0; i < tweets.length; i++) {
 			Mural_de_tweets_Administrador_item item = new Mural_de_tweets_Administrador_item(this, tweets[i]);
 			this.getContenido().as(VerticalLayout.class).add(item);

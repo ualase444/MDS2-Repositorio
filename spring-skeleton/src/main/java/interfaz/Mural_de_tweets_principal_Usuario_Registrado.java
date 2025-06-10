@@ -1,6 +1,7 @@
 package interfaz;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Vector;
 
@@ -25,7 +26,9 @@ public class Mural_de_tweets_principal_Usuario_Registrado extends Lista_de_tweet
 				tweets.add(tweetsAux[j]);
 			}
 		}
-		tweets.sort(Comparator.comparing(basededatos.Tweet::getFechaPublicacion));
+		
+		tweets.addAll(Arrays.asList(Usuario.user.tweets.toArray()));
+		tweets.sort(Comparator.comparing(basededatos.Tweet::getFechaPublicacion).reversed());
 		
 		for (basededatos.Tweet t : tweets) {
 			Mural_de_tweets_principal_Usuario_Registrado_item item = new Mural_de_tweets_principal_Usuario_Registrado_item(this, t);
