@@ -16,14 +16,14 @@ public class VistaPublicaruntweet extends LitTemplate {
 
     @Id("encabezadoContent")
 	private HorizontalLayout encabezadoContent;
-	@Id("imagenUser")
-	private Image imagenUser;
 	@Id("textoTweetTextArea")
 	private TextArea textoTweetTextArea;
 	@Id("URLImagenVideoTF")
 	private TextField uRLImagenVideoTF;
 	@Id("publicarBT")
 	private Button publicarBT;
+	@Id("imagenUser_LY")
+	private HorizontalLayout imagenUser_LY;
 
 	public VistaPublicaruntweet() {
         // You can initialise any data required for the connected UI components here.
@@ -37,12 +37,12 @@ public class VistaPublicaruntweet extends LitTemplate {
 		this.encabezadoContent = encabezadoContent;
 	}
 
-	public Image getImagenUser() {
-		return imagenUser;
+	public HorizontalLayout getImagenUser_LY() {
+		return imagenUser_LY;
 	}
 
-	public void setImagenUser(Image imagenUser) {
-		this.imagenUser = imagenUser;
+	public void setImagenUser_LY(HorizontalLayout imagenUser_LY) {
+		this.imagenUser_LY = imagenUser_LY;
 	}
 
 	public TextArea getTextoTweetTextArea() {

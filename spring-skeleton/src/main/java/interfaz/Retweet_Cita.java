@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
+import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 
@@ -27,9 +28,15 @@ public class Retweet_Cita extends VistaRetweetcita{
 		this._retweetcomun = retweetcomun;
 		EncabezadoUsuarioRegistrado();
 		
+		Image img = new Image(Usuario.user.getFotoPerfilURL(), null);
+		img.setWidth("40px");
+		img.setHeight("40px");
+		this.getImagenUser_LY().add(img);
+		
 		Lista_de_tweets_Administrador_item item = new Lista_de_tweets_Administrador_item(null, this._retweetcomun.t);
 		this.getTweetRetweeteadoContent().as(VerticalLayout.class).add(item);
 		
+		this.getPublicarBT().addClickListener(event -> Publicarretweet());
 		this.getCancelarBT().addClickListener(event -> {
 			Pantalla.MainView.removeAll();
 			Pantalla.MainView.add(Pantalla.Anterior);
@@ -46,7 +53,7 @@ public class Retweet_Cita extends VistaRetweetcita{
 		if (this.getTextoTweet_TA().getValue().isBlank() && tipoDocumento == null) {
 			Notification.show("Ingrese texto o documento para poder publicar un comentario");
 		} else {
-			basededatos.Usuario_Registrado aux = Usuario.iUsuarioRegistrado.publicarRetweet(Usuario.user.getId_usuario(),
+			Usuario.iUsuarioRegistrado.publicarRetweet(Usuario.user.getId_usuario(),
 					this._retweetcomun.t.getId_tweet(),
 					this.getTextoTweet_TA().getValue(),	
 					this.getuRLImagenVideo_TA().getValue(),
@@ -54,14 +61,11 @@ public class Retweet_Cita extends VistaRetweetcita{
 					new Date(),
 					hashtags,
 					menciones);
-			if (aux != null) {
-				Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
-				Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
-				Pantalla.MainView.removeAll();
-				Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
-			} else {
-				Notification.show("Error al publicar el retweet");
-			}
+			
+			Usuario.user = Usuario.iUsuarioRegistrado.obtenerUsuarioByID(Usuario.user.getId_usuario());
+			Pantalla.Anterior = Pantalla.MainView.getComponentAt(0);
+			Pantalla.MainView.removeAll();
+			Pantalla.MainView.add(new Usuario_Registrado((MainView) Pantalla.MainView));
 			
 		}
 	}

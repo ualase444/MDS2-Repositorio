@@ -18,11 +18,10 @@ export class VistaAdministrador extends LitElement {
 <vaadin-vertical-layout style="position: absolute; width: 100%; height: 100%;">
  <vaadin-horizontal-layout id="encabezadoContent" style="width: 100%; height: 15%;"></vaadin-horizontal-layout>
  <vaadin-horizontal-layout id="muralTweetsLabel" style="width: 100%; flex-grow: 0; align-items: center; justify-content: center;">
-  MURAL DE TWEETS 
+   MURAL DE TWEETS 
  </vaadin-horizontal-layout>
  <vaadin-horizontal-layout style="width: 100%; height: 100%;">
-  <vaadin-vertical-layout id="ListaTweets1Content" style="width: 50%; align-items: center;"></vaadin-vertical-layout>
-  <vaadin-vertical-layout id="ListaTweets2Content" style="width: 50%; align-items: center;"></vaadin-vertical-layout>
+  <vaadin-vertical-layout id="ListaTweetsContent" style="width: 100%; align-items: center;"></vaadin-vertical-layout>
  </vaadin-horizontal-layout>
 </vaadin-vertical-layout>
 `;

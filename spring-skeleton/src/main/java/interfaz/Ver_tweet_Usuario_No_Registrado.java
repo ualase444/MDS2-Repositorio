@@ -22,6 +22,19 @@ public class Ver_tweet_Usuario_No_Registrado extends Ver_tweet_comun {
 		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUR().setVisible(false);
 		
+		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
+		if (tweetRT != null) {
+			Lista_de_tweets_Usuario_No_Registrado_item item = new Lista_de_tweets_Usuario_No_Registrado_item(null, tweetRT);
+			item.getRetweet_UNR_BT().setVisible(false);
+			item.getMeGusta_UNR_BT().setVisible(false);
+			item.getComentariosBT().setVisible(false);
+			item.getNumCom().setVisible(false);
+			item.getNumRT().setVisible(false);
+			item.getNumMG().setVisible(false);
+			this.getRetweetContent_LY().add(item);
+			this.getRetweetContent_LY().setVisible(true);
+		}
+		
 		this.getRetweetUserNoRegistradoBT().addClickListener(event -> IniciarSesion());
 		this.getMeGustaUserNoRegistradoBT().addClickListener(event -> IniciarSesion());
 		this.getPublicarComentarioUNR().addClickListener(event -> IniciarSesion());

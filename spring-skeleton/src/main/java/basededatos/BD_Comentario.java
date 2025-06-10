@@ -39,6 +39,10 @@ public class BD_Comentario {
 				.getSession().beginTransaction();
 		try {
 			Comentario comentario = ComentarioDAO.getComentarioByORMID(id_comentario);
+			Documento doc = comentario.getDocumento();
+			if (doc != null) {
+				DocumentoDAO.delete(doc);
+			}
 			ComentarioDAO.deleteAndDissociate(comentario);
 			t.commit();
 		} catch (Exception e) {

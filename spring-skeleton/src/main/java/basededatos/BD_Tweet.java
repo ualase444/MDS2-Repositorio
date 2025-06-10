@@ -47,6 +47,7 @@ public class BD_Tweet {
 		int id_tweet = -1;
 		PersistentTransaction t = MDS12425PFMurilloSuanesPersistentManager.instance()
 				.getSession().beginTransaction();
+		boolean committed = false;
 		try {
 			id_tweet = nuevoTweet(id_usuario, contenidoRetweet, fechaPublicacion, menciones);
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweetRetweeteado);
@@ -58,8 +59,16 @@ public class BD_Tweet {
 			retweet.setFechaPublicacion(fechaPublicacion);
 			RetweetDAO.save(retweet);
 			t.commit();
+			committed = true;
 		} catch (Exception e) {
-			t.rollback();
+			if (!committed) {
+				try {
+					t.rollback();
+				} catch (Exception e2) {
+					e2.printStackTrace();
+				}
+			}
+			e.printStackTrace();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
 		return id_tweet;
@@ -83,9 +92,38 @@ public class BD_Tweet {
 				.getSession().beginTransaction();
 		try {
 			Tweet tweet = TweetDAO.getTweetByORMID(id_tweet);
+			Comentario[] comentarios = tweet.tiene.toArray();
+			for (int i = 0; i < comentarios.length; i++) {
+				Comentario comentario = comentarios[i];
+				Documento doc = comentario.getDocumento();
+				if (doc != null) {
+					DocumentoDAO.delete(doc);
+				}
+				ComentarioDAO.deleteAndDissociate(comentario);
+			}
+			Retweet[] rts = tweet.retweets.toArray();
+			for (int i = 0; i < rts.length; i++) {
+				RetweetDAO.delete(rts[i]);
+			}
+			Hashtag[] hgs = tweet.tiene_hashtag.toArray();
+			for (int i = 0; i < hgs.length; i++) {
+				if (hgs[i].pertenece.size() == 1) {
+					HashtagDAO.deleteAndDissociate(hgs[i]);	
+				}
+			}	
+			PropiedadesMencion[] pm = tweet.propiedadesMencions.toArray();
+			for (int i = 0; i < pm.length; i++) {
+				PropiedadesMencionDAO.delete(pm[i]);
+			}
+			
+			Documento doc = tweet.getDocumento();
+			if (doc != null) {
+				DocumentoDAO.delete(doc);
+			}
 			TweetDAO.deleteAndDissociate(tweet);
 			t.commit();
 		} catch (Exception e) {
+			e.printStackTrace();
 			t.rollback();
 		}
 		MDS12425PFMurilloSuanesPersistentManager.instance().disposePersistentManager();
@@ -100,12 +138,40 @@ public class BD_Tweet {
 			Retweet retweet = RetweetDAO.loadRetweetByQuery(
 					"Usuario_RegistradoUsuario_AutentificadoId_usuario = '" + id_usuario + "' AND TweetId_tweet = '" + id_tweet + "'", null);
 			if(retweet.getTipo().equals("Cita")) {
-				Tweet tweet = retweet.getTweet();
-				Tweet[] citas = tweet.retweets_Cita.toArray();
+				Tweet tweetAux = retweet.getTweet();
+				Tweet[] citas = tweetAux.retweets_Cita.toArray();
 				for (int i = 0; i < citas.length; i++) {
-					Tweet tweetAux = citas[i];
-					if (tweetAux.getPublicado_por().equals(user) && tweetAux.getFechaPublicacion().equals(retweet.getFechaPublicacion())) {
-						TweetDAO.deleteAndDissociate(tweetAux);
+					Tweet tweet = citas[i];
+					if (tweet.getPublicado_por().equals(user) && tweet.getFechaPublicacion().equals(retweet.getFechaPublicacion())) {
+						Comentario[] comentarios = tweet.tiene.toArray();
+						for (int j = 0; j < comentarios.length; j++) {
+							Comentario comentario = comentarios[j];
+							Documento doc = comentario.getDocumento();
+							if (doc != null) {
+								DocumentoDAO.delete(doc);
+							}
+							ComentarioDAO.deleteAndDissociate(comentario);
+						}
+						Retweet[] rts = tweet.retweets.toArray();
+						for (int j = 0; j < rts.length; j++) {
+							RetweetDAO.delete(rts[j]);
+						}
+						Hashtag[] hgs = tweet.tiene_hashtag.toArray();
+						for (int j = 0; j < hgs.length; j++) {
+							if (hgs[j].pertenece.size() == 1) {
+								HashtagDAO.deleteAndDissociate(hgs[j]);	
+							}
+						}	
+						PropiedadesMencion[] pm = tweet.propiedadesMencions.toArray();
+						for (int j = 0; j < pm.length; j++) {
+							PropiedadesMencionDAO.delete(pm[j]);
+						}
+						
+						Documento doc = tweet.getDocumento();
+						if (doc != null) {
+							DocumentoDAO.delete(doc);
+						}
+						TweetDAO.deleteAndDissociate(tweet);
 						break;
 					}
 				}

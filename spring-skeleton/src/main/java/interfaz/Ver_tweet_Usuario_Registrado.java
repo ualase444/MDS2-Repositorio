@@ -25,10 +25,31 @@ public class Ver_tweet_Usuario_Registrado extends Ver_tweet_comun {
 		this._vertweet = vertweet;
 		this.getPapeleraBT().setVisible(false);
 		this.getRetweetUserNoRegistradoBT().setVisible(false);
-		this.getImagenRetweetAdminIMG().setVisible(false);
 		this.getMeGustaUserNoRegistradoBT().setVisible(false);
-		this.getMeGustaImagenAdminIMG().setVisible(false);
 		this.getPublicarComentarioUNR().setVisible(false);
+		
+		basededatos.Tweet tweetRT = this.t.getTweet_retweeteado();
+		if (tweetRT != null) {
+			Lista_de_tweets_Usuario_Registrado_item item = new Lista_de_tweets_Usuario_Registrado_item(null, tweetRT);
+			item.getRetweet_UR_BT().setVisible(false);
+			item.getMeGusta_UR_BT().setVisible(false);
+			item.getImagenRetweetAdminIMG().setVisible(false);
+			item.getMeGustaImagenAdminIMG().setVisible(false);
+			item.getComentariosBT().setVisible(false);
+			item.getNumCom().setVisible(false);
+			item.getNumRT().setVisible(false);
+			item.getNumMG().setVisible(false);
+			this.getRetweetContent_LY().add(item);
+			this.getRetweetContent_LY().setVisible(true);
+		}
+		
+		if (this.t.getPublicado_por().equals(Usuario.user)) {
+			this.getRetweetUserRegistradoBT().setVisible(false);
+			this.getMeGustaUserRegistradoBT().setVisible(false);
+		} else {
+			this.getImagenRetweetAdminIMG().setVisible(false);
+			this.getMeGustaImagenAdminIMG().setVisible(false);
+		}
 		
 		cargarImgButtons();
 		

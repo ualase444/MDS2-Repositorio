@@ -47,4 +47,6 @@ public interface iUsuarioRegistrado {
 	
 	public Usuario_Registrado quitarSeguimiento(int id_usuario, int id_usuario_quitadoSeguimiento);
 	
+	public Usuario_Registrado validacionCorreo(String correoElectronico);
+	
 }

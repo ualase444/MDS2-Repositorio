@@ -26,7 +26,7 @@ export class VistaPublicaruntweet extends LitElement {
    <h2 style="margin-top: var(--lumo-space-m);">Publicar un tweet</h2>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%; height: 25%; justify-content: center;">
-   <img style="width: 5%; margin-bottom: var(--lumo-space-xl); margin-right: var(--lumo-space-l); flex-shrink: 1; align-self: center;" src="https://tse2.mm.bing.net/th?id=OIP.EhKlVZLzgrF0kHjzodRdIAHaHa&amp;pid=Api&amp;P=0&amp;h=180" id="imagenUser">
+   <vaadin-horizontal-layout id="imagenUser_LY" style="align-self: center; margin-right: var(--lumo-space-l); margin-bottom: var(--lumo-space-xl); width: 50px; height: 50px;"></vaadin-horizontal-layout>
    <vaadin-text-area placeholder="¿Que te cuentas?" style="margin-top: var(--lumo-space-xs); width: 20%; height: 70%; align-self: center; margin-right: var(--lumo-space-s);" id="textoTweetTextArea"></vaadin-text-area>
   </vaadin-horizontal-layout>
   <vaadin-horizontal-layout style="width: 100%;">
