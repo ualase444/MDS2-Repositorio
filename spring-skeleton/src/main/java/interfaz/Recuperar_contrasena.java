@@ -1,6 +1,7 @@
 package interfaz;
 
 import twitter.MainView.Pantalla;
+import twitter.MainView.Usuario;
 import vistas.VistaRecuperarcontrasena;
 
 public class Recuperar_contrasena extends VistaRecuperarcontrasena{
@@ -21,16 +22,19 @@ public class Recuperar_contrasena extends VistaRecuperarcontrasena{
 		this.getEnviarLinkBT().addClickListener(event -> ValidacionCorreoenBBDD());
 	}
 	
-	public void Codigodeverificacion() {
-		this._codigodeverificacion = new Codigo_de_verificacion(this);
+	public void Codigodeverificacion(basededatos.Usuario_Registrado usuario) {
+		this._codigodeverificacion = new Codigo_de_verificacion(this, usuario);
 		Pantalla.MainView.removeAll();
 		Pantalla.MainView.add(this._codigodeverificacion);
 	}
 
 	public void ValidacionCorreoenBBDD() {
-		/*
-		 * Ver si el correo introducido está en la base de datos
-		 * si lo está, pasar de pantalla: Codigodeverificacion()
-		 */
+		this.getMensajeError_Layout().setVisible(false);
+		basededatos.Usuario_Registrado usuario = Usuario.iUsuarioNoRegistrado.validacionCorreo(this.getEmailTF().getValue());
+		if (usuario != null) {
+			Codigodeverificacion(usuario);
+		} else {
+			this.getMensajeError_Layout().setVisible(true);
+		}
 	}
 }

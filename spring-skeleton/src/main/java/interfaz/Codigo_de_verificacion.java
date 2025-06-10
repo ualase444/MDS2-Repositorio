@@ -15,8 +15,10 @@ public class Codigo_de_verificacion extends VistaCodigodeverificacion{
 	public Correo _correo;
 	public Cambio_de_contrasena _cambiodecontrasena;
 
-	public Codigo_de_verificacion(Recuperar_contrasena recuperarcontrasena) {
+	basededatos.Usuario_Registrado usuario;
+	public Codigo_de_verificacion(Recuperar_contrasena recuperarcontrasena, basededatos.Usuario_Registrado usuario) {
 		this._recuperarcontrasena = recuperarcontrasena;
+		this.usuario = usuario;
 		this.getMensajeError_LY().setVisible(false);
 		this._correo = new Correo(this, this._recuperarcontrasena.getEmailTF().getValue());
 		this.getCancelar_BT().addClickListener(event -> {
@@ -39,7 +41,7 @@ public class Codigo_de_verificacion extends VistaCodigodeverificacion{
 	}
 
 	public void Cambiodecontrasena() {
-		this._cambiodecontrasena = new Cambio_de_contrasena(this);
+		this._cambiodecontrasena = new Cambio_de_contrasena(this, this.usuario);
 		Pantalla.MainView.removeAll();
 		Pantalla.MainView.add(this._cambiodecontrasena);
 	}
